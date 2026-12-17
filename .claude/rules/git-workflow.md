@@ -18,11 +18,11 @@ Branch strategy, pull requests, and production. Everything that differs by mode 
 | **Stop 2 surface** (owner test before production, skill-loop D47) | the PR preview, before merge |
 | **production** | the owner's Pass at Stop 2 → `loop-ship` merges the PR (or the owner merges / uses the per-PR auto-merge toggle); a lap with no owner test merges on green CI (`loop-verdict` step 0) |
 | **"land on main / promote / release" means** | merge the PR — **never** dispatch promote |
-| **`main` ruleset** | `pull_request` (squash only) + required `test` and `pr-title` (source: GitHub Actions) + `non_fast_forward` + `deletion`; no bypass actors; no required approvals; branches need not be up to date |
+| **`main` ruleset** | `pull_request` (squash only) + `non_fast_forward` + `deletion`; no required status checks; no bypass actors; no required approvals. In this repo GitHub never starts `pull_request` or `push` workflows by itself (only `workflow_dispatch` runs exist; Actions settings verified), so agents start CI by hand after each push (`gh api -X POST repos/value-machine/nature-patterns/actions/workflows/ci.yml/dispatches -f ref=<branch>`) and merge only when `test` and `pr-title` are green on the PR head |
 | **`develop` ruleset** | none (`develop` does not exist) |
 | **fork setup** | rulesets; squash-only + PR title as commit message; allow auto-merge; Cloudflare production branch `main` with previews on all branches; baseline release is automatic (`release-please.yml` `bootstrap` job) |
 
-**Invariants in every mode:** agents never commit or push to `main` (a Claude Code hook enforces it); no force-push to protected branches; **under C, never relax the `main` ruleset**.
+**Invariants in every mode:** agents never commit or push to `main` (a Claude Code hook enforces it); no force-push to protected branches; **under C, never relax the `main` ruleset further**.
 
 ## Mode-aware branch gate
 

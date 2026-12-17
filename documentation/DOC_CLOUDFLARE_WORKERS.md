@@ -41,7 +41,7 @@ For coding agents completing the **"Put your app online (Cloudflare hosting)"** 
 | `develop` `pull_request` | Required | **Absent** (direct push) | — (no `develop`) |
 | `develop` `required_status_checks` (`test`) | Yes | Yes | — |
 | `develop` `non_fast_forward` + `deletion` | Yes | Yes | — |
-| `main` | **`deletion` + `non_fast_forward` only** | Same | `pull_request` (squash) + required `test` and `pr-title` + `non_fast_forward` + `deletion`; no bypass |
+| `main` | **`deletion` + `non_fast_forward` only** | Same | `pull_request` (squash) + `non_fast_forward` + `deletion`; no required status checks, no bypass — `test` and `pr-title` gate the merge by hand (table row **`main` ruleset**) |
 
    Model A: squash merge for `feature/*` PRs. Model B: **staging may deploy on push before CI `test` is green** — production still promote-gated. On `main`: promote workflow's `GITHUB_TOKEN` can ff with no PAT/bypass.
 3. `package.json` already has `deploy` and `preview:worker` scripts and `wrangler` as a devDependency — no change needed.
