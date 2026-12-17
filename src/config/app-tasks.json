@@ -1,5 +1,17 @@
 [
   {
+    "title": "Pattern: leaf outlines from a sum of waves (Fourier leaf)",
+    "description": "New live pattern (one folder under src/features/nature-patterns/ + one catalog line). A leaf outline is a smooth oval radius plus a few harmonics, r(θ) = 1 + Σ aₖ·cos(kθ + φₖ) (elliptic Fourier descriptors, as botanists use to describe leaf shape): low harmonics set the overall shape (oval, heart, lance), a mid harmonic adds lobes (oak, maple), small high harmonics add a serrated edge. 5–20 terms, summed directly (no FFT needed). Sliders: a = lobe count, b = lobe depth. CPU pattern drawing a small scatter of leaves; Copy the maths gives the outline function. Building block for the jungle-from-above outcome. Size: S.",
+    "status": "to-do",
+    "outcome": "jungle-from-above"
+  },
+  {
+    "title": "Jungle canopy seen from above, as cheap as possible",
+    "description": "Owner goal: a dense jungle viewed from straight above, at the lowest per-frame cost. Ideas to weigh in loop-refine (cut into slices): (1) crowns placed by Poisson disc or blue noise with size variation (existing poisson-disc pattern), big emergent trees first, gaps filled smaller; (2) each crown a radial cluster of leaves in phyllotaxis order (existing phyllotaxis pattern) with Fourier leaf outlines (previous task), drawn once into a small atlas of crown sprites and reused with rotation/tint instead of drawing every leaf every frame; (3) the canopy height and colour field from spectral noise (cheap fBm in a shader, or a precomputed FFT tile that wraps seamlessly) for light/dark depth between crowns; (4) self-shadowing from the height field in one pass; (5) optional wind sway as a low-frequency noise offset per crown. Cost target and fallback for phones to be stated in the brief. Size: larger than M, loop-refine cuts it into slices.",
+    "status": "to-do",
+    "outcome": "jungle-from-above"
+  },
+  {
     "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
     "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
     "status": "to-do"
