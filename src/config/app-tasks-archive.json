@@ -169,5 +169,11 @@
     "description": "Left over from the remove-unused-backend lap because these files need owner consent: the stack-port-supabase rule in .dependency-cruiser.cjs, the supabase/ whitelist entry and AuthCallbackPage example in projectStructure.config.cjs, supabase/functions in eslint.ignores.js, supabase/.temp in .gitignore, createDefaultAuthContextValue in .claude/rules/testing.md and the Supabase variables in .claude/rules/platform.md. Nothing breaks while they stay; they describe a backend this app no longer has.",
     "status": "done",
     "outcome": "Supabase wording removed from the ten protected harness files with owner consent (PR 7)."
+  },
+  {
+    "title": "Update the git-workflow rule: main no longer requires status checks",
+    "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
+    "status": "done",
+    "outcome": "git-workflow.md main ruleset row updated with owner consent (PR 9). Left: onboarding.md Ruleset confirmation gate still expects required checks (protected, template file)."
   }
 ]
