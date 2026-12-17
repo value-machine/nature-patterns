@@ -11,12 +11,8 @@ Updated: 2026-12-17
 | D1 | View | closed | Top-down height field shaded with a fixed oblique eye and sun | loop-refine (clear winner) | The renderer draws `col(p)` per pixel in metres; a 3D mesh would need a new renderer |
 | D2 | Sliders | closed | A = crest sharpness (scales the 16 in the sharpness formula), B = wind spread (σ of the direction spread) | loop-refine | Task names both; the renderer has two slider slots |
 | D3 | Random directions | closed | Hash of the wave index, turned Gaussian (Box–Muller), so GLSL needs no array | loop-plan | Same picture live and copied |
+| D6 | Pattern count in copy; lone 13th tile | closed | No count in any copy ("Patterns from nature"); grid left as is | orchestrator | More patterns are coming; the vision treats twelve as the first version's size. Tests keep exact counts |
 
-## Open
-
-| id | topic | status | default | notes |
-|----|-------|--------|---------|-------|
-| Q1 | Heading count vs count-free; lone 13th tile in the grid | asked orchestrator | "Thirteen", leave the lone tile | |
 
 ## Build notes
 

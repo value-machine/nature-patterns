@@ -15,7 +15,7 @@ A thirteenth pattern, `wind-waves`, runs live on the GPU: ~20 sharpened sine wav
 ## In scope
 
 - New nested feature `src/features/nature-patterns/wind-waves/` (`api/windWavesPattern.ts`, `README.md`), modelled on `caustics/`.
-- Catalog entry (placed after caustics), toolbox row `live: true`, the "twelve" counts in copy and tests → thirteen.
+- Catalog entry (placed after caustics), toolbox row `live: true`, the "twelve" in copy dropped (count-free, D6); test counts → 13.
 
 ## Out of scope
 

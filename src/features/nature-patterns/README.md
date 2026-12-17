@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The playground on `/`: thirteen live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
+The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
 
 ## Structure
 
@@ -11,7 +11,7 @@ The playground on `/`: thirteen live procedural nature patterns (clouds, ridges,
 - `services/glslNoise.ts` — the shared GLSL noise library (`hash`, `hash2`, `noise`, `fbm`).
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
 - `services/webgl2PatternRenderer.ts` — one hidden WebGL2 context draws every GPU pattern and copies the picture into each visible 2D canvas (browsers allow few contexts per page); runs simulations as two float textures taking turns.
-- `services/patternCatalog.ts` — the thirteen in grid order, slider formatting, cost text. `pattern-export/` — nested feature for what "Copy the maths" gives at the current slider values (plain GLSL or a three.js `ShaderMaterial` for GPU patterns, plain TypeScript for CPU patterns); see its README.
+- `services/patternCatalog.ts` — every pattern in grid order, slider formatting, cost text. `pattern-export/` — nested feature for what "Copy the maths" gives at the current slider values (plain GLSL or a three.js `ShaderMaterial` for GPU patterns, plain TypeScript for CPU patterns); see its README.
 - `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
 - `hooks/` — `usePatternPlayground` (selection, values per pattern, pause; starts paused with reduced motion), `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
 - `components/NaturePatternsView.tsx` and its parts (thumbnail grid, controls, details, code panel).
