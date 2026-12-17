@@ -12,7 +12,7 @@ The app still wears the template's bronze "engraved plate" theme and ships no ap
 app — open the preview in light and dark: colours are the chosen palette, not bronze; the tab shows the seed-head icon; pasting the URL in a chat app shows the card.
 
 ## In scope
-- New palette in `light.tokens.json` / `dark.tokens.json` (owner picks from 2–3 options), flat primary button (no metallic bevel), Inter as the single font; `pnpm tokens:build`; `DOC_THEMING.md` default-theme section.
+- New palette in `light.tokens.json` / `dark.tokens.json` (owner picks from 2–3 options), flat primary button (no metallic bevel), Cinzel headings kept (D5); `pnpm tokens:build`; `DOC_THEMING.md` default-theme section.
 - `public/`: favicon.ico (16/32/48), apple-touch-icon (180), icon-192/512, manifest.json, og-image (1200×630), all rendered once from `public/favicon.svg` (no committed script, no new dependency).
 - `index.html`: icon/manifest links, light/dark `theme-color`, og + twitter tags with absolute URLs on the production origin `https://nature-patterns.tom-fab.workers.dev` (verified 200).
 
