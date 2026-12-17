@@ -6,7 +6,7 @@ The toolbox map lists "Sums of sines and Gerstner waves" (rolling swell, sharp c
 
 ## Success check
 
-A thirteenth pattern, `wind-waves`, runs live on the GPU: ~20 sharpened sine waves `2A·((sin(D·x·w + t·φ)+1)/2)^k` summed with closed-form normals, directions spread around one wind direction, amplitude ×0.9 and sharpness `round(16·(n−i)/n)` per wave; shaded with a Fresnel (Schlick) mix from deep water to sky white and a fake subsurface glow from the height above the trough. Two sliders (crest sharpness, wind spread). "Copy the maths" gives working GLSL and three.js for it; the toolbox row is marked live. Lint, type-check, arch:check, structure, tests and build pass.
+A thirteenth pattern, `wind-waves`, runs live on the GPU: ~20 sharpened sine waves `2A·((sin(D·x·w + t·φ)+1)/2)^k` summed with closed-form normals, directions spread around one wind direction, amplitude ×0.9 and sharpness `round(16·(n−i)/n)` per wave; shaded with a Fresnel (Schlick) mix from deep water to sky white and a fake subsurface glow from the height above the trough. Two sliders: crest sharpness (start 24) and wind spread (start 0.73), D7. "Copy the maths" gives working GLSL and three.js for it; the toolbox row is marked live. Lint, type-check, arch:check, structure, tests and build pass.
 
 ## Owner test
 
