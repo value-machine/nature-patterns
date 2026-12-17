@@ -31,12 +31,31 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   fractalCloudsPattern,
 ];
 
+/** Every pattern a visitor can pick: the thumbnails and their modes. */
+export const SELECTABLE_PATTERNS: readonly NaturePattern[] = NATURE_PATTERNS.flatMap((p) => [
+  p,
+  ...(p.modes ?? []),
+]);
+
 /** The pattern shown first. */
 export const DEFAULT_PATTERN_ID = voronoiCracksPattern.id;
 
-/** Finds a pattern by id; falls back to the first one. */
+/** Finds a pattern or mode by id; falls back to the first pattern. */
 export function findPattern(id: string): NaturePattern {
-  return NATURE_PATTERNS.find((p) => p.id === id) ?? NATURE_PATTERNS[0];
+  return SELECTABLE_PATTERNS.find((p) => p.id === id) ?? NATURE_PATTERNS[0];
+}
+
+/** The thumbnail pattern a pattern or mode belongs to; falls back to the first pattern. */
+export function findPatternGroup(id: string): NaturePattern {
+  return (
+    NATURE_PATTERNS.find((p) => p.id === id || p.modes?.some((m) => m.id === id)) ??
+    NATURE_PATTERNS[0]
+  );
+}
+
+/** The choices on a pattern's mode switch: the pattern itself, then its modes. Empty without modes. */
+export function listPatternModes(group: NaturePattern): NaturePattern[] {
+  return group.modes ? [group, ...group.modes] : [];
 }
 
 /** Step of a slider input: its own step, or 200 steps across the range. */

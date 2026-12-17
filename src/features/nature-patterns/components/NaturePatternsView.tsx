@@ -40,7 +40,7 @@ export const NaturePatternsView = () => {
       )}
       <PatternThumbnailGrid
         patterns={playground.patterns}
-        selectedId={pattern.id}
+        selectedId={playground.group.id}
         onSelect={selectAndShow}
       />
       <section
@@ -59,8 +59,10 @@ export const NaturePatternsView = () => {
           <p className="mb-3 font-serif text-xl italic">{pattern.text.formula}</p>
           <PatternControls
             pattern={pattern}
+            modes={playground.modes}
             values={values}
             paused={paused}
+            onSelectMode={playground.select}
             onValuesChange={playground.setValues}
             onPreset={playground.applyPreset}
             onReset={playground.reset}

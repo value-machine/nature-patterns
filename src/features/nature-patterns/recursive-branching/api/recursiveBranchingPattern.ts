@@ -4,6 +4,10 @@ import {
   growBranches,
   type Segment,
 } from "@/features/nature-patterns/recursive-branching/api/branchGrowth";
+import {
+  lsystemBushPattern,
+  lsystemTreePattern,
+} from "@/features/nature-patterns/recursive-branching/api/lsystemPlantPatterns";
 import algorithmSource from "@/features/nature-patterns/recursive-branching/api/branchGrowth.ts?raw";
 
 /** Branches, roots, river arms. */
@@ -13,6 +17,8 @@ export const recursiveBranchingPattern: CpuPattern<Segment[]> = {
   name: "Branches, roots, river arms",
   a: { label: "Fork angle (°)", min: 8, max: 50, initial: 25, step: 1 },
   b: { label: "Shrink per fork", min: 0.6, max: 0.86, initial: 0.78 },
+  modeLabel: "Fork",
+  modes: [lsystemBushPattern, lsystemTreePattern],
   text: {
     how: "Grow a piece, split in two, and repeat with shorter pieces. A little randomness stops it looking like a diagram.",
     formula: "thickness of each child = parent / √2",

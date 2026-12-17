@@ -8,19 +8,24 @@ import { RangeSlider } from "@/components/common/RangeSlider";
 
 interface PatternControlsProps {
   pattern: NaturePattern;
+  /** The mode switch: the thumbnail pattern and its modes (empty without modes). */
+  modes: readonly NaturePattern[];
   values: PatternValues;
   paused: boolean;
+  onSelectMode: (id: string) => void;
   onValuesChange: (values: PatternValues) => void;
   onPreset: (values: PatternValues) => void;
   onReset: () => void;
   onTogglePause: () => void;
 }
 
-/** Presets, the two sliders, reset, and pause for patterns that move. */
+/** Mode switch, presets, the two sliders, reset, and pause for patterns that move. */
 export const PatternControls = ({
   pattern,
+  modes,
   values,
   paused,
+  onSelectMode,
   onValuesChange,
   onPreset,
   onReset,
@@ -30,6 +35,23 @@ export const PatternControls = ({
   const sliders = usePatternSliders(pattern, values);
   return (
     <div className="flex flex-col gap-1">
+      {modes.length > 0 && (
+        <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Mode">
+          {modes.map((mode) => (
+            <Button
+              key={mode.id}
+              type="button"
+              variant={mode.id === pattern.id ? "default" : "outline"}
+              size="sm"
+              className="min-h-11"
+              aria-pressed={mode.id === pattern.id}
+              onClick={() => onSelectMode(mode.id)}
+            >
+              {mode.modeLabel ?? mode.name}
+            </Button>
+          ))}
+        </div>
+      )}
       {pattern.presets && (
         <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Presets">
           {pattern.presets.map((preset) => (
