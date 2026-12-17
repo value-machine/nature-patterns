@@ -2,12 +2,12 @@
 
 ## Purpose
 
-The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
+The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
 
 ## Structure
 
-- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `poisson-disc`, `phyllotaxis`, `recursive-branching`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
-- `types/naturePattern.types.ts` — `GpuPattern` (GLSL `col`, optional simulation) and `CpuPattern` (`make` + `draw`). A pattern may have `modes`: whole patterns (own sliders, texts, copy) that share its thumbnail and are picked on a mode switch; `modeLabel` names each on the switch.
+- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `poisson-disc`, `phyllotaxis`, `recursive-branching`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
+- `types/naturePattern.types.ts` — `GpuPattern` (GLSL `col`, optional simulation) and `CpuPattern` (`make` + `draw`). A pattern may have `modes`: whole patterns (own sliders, texts, copy) that share its thumbnail and are picked on a mode switch; `modeLabel` names each on the switch. The pattern itself is the first choice and the thumbnail (lap jungle-canopy D3).
 - `services/glslNoise.ts` — the shared GLSL noise library (`hash`, `hash2`, `noise`, `fbm`).
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
 - `services/webgl2PatternRenderer.ts` — one hidden WebGL2 context draws every GPU pattern and copies the picture into each visible 2D canvas (browsers allow few contexts per page); runs simulations as two float textures taking turns.
@@ -26,6 +26,7 @@ The playground on `/`: live procedural nature patterns (clouds, ridges, stirred 
 - Pattern modules live in nested features with an `api/` folder: the public seam the architecture checks allow across nested features (lap nature-patterns D2).
 - Renderer and noise library stay in this feature's `services/`: only this feature draws, and a game copies the file (D3).
 - "Copy the maths" gives self-contained code at the current slider values, built from the same GLSL and algorithm files the app runs: GLSL or three.js for GPU patterns, TypeScript for CPU patterns (lap pattern-copy-export D1–D3). Sliders become constants named after their label (`COVER`), with `A`/`B` defined to them.
-- GPU costs are measured on a Radeon RX 6600M at 824 × 889 px; CPU costs are measured live on the visitor's device.
+- GPU costs are measured on a Radeon RX 6600M at 824 × 889 px; CPU costs are measured live on the visitor's device. A GPU cost that could not be measured on that chip says so in the app: the pattern sets `costNote` with the estimate and how it was made (lap jungle-canopy D6).
 - Variants that need more than two numbers are modes of a pattern, not presets; modes keep the grid at one thumbnail per pattern (lap lsystem-branching D1).
+- Grid order keeps look-alikes apart: the canopy sits between the two water pictures, with no green neighbour (lap jungle-canopy D8).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.

@@ -72,8 +72,10 @@ export interface GpuPattern extends PatternBase {
   glsl: string;
   /** Whether the picture changes with time `T` (still pictures have no pause button). */
   animated: boolean;
-  /** Measured cost to fill 824 × 889 px, in milliseconds (Radeon RX 6600M). */
+  /** Cost to fill 824 × 889 px, in milliseconds: measured on a Radeon RX 6600M unless `costNote` says otherwise. */
   gpuMs: number;
+  /** Replaces the standard cost sentence, for a cost that was estimated and must say how. */
+  costNote?: string;
   simulation?: PatternSimulation;
 }
 

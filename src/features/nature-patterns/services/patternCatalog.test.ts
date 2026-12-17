@@ -10,9 +10,9 @@ import {
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
-  it("should hold thirteen patterns with unique ids when the catalog loads", () => {
-    expect(NATURE_PATTERNS).toHaveLength(13);
-    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(13);
+  it("should hold fourteen patterns with unique ids when the catalog loads", () => {
+    expect(NATURE_PATTERNS).toHaveLength(14);
+    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(14);
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {
@@ -26,7 +26,7 @@ describe("NATURE_PATTERNS", () => {
 
   it("should define col(vec2 p) in every GPU pattern when it runs on the graphics chip", () => {
     const gpu = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
-    expect(gpu).toHaveLength(10);
+    expect(gpu).toHaveLength(11);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
   });
 });
@@ -47,6 +47,20 @@ describe("pattern modes", () => {
     ]);
   });
 
+  it("should offer the canopy as leaves first, then the two clump modes, when its thumbnail is picked", () => {
+    const canopy = findPattern("crown-canopy");
+    expect(listPatternModes(canopy).map((m) => m.modeLabel)).toEqual([
+      "Leaves",
+      "Clumps",
+      "Sub-clumps",
+    ]);
+    expect(findPatternGroup("sub-clump-canopy").id).toBe("crown-canopy");
+    for (const mode of listPatternModes(canopy)) {
+      expect(mode.kind, mode.id).toBe("gpu");
+      if (mode.kind === "gpu") expect(mode.glsl, mode.id).toMatch(/vec3 col\(vec2 p\)/);
+    }
+  });
+
   it("should list no modes when a pattern has none", () => {
     expect(listPatternModes(findPattern("fractal-clouds"))).toEqual([]);
   });
@@ -65,6 +79,15 @@ describe("formatSliderValue", () => {
 describe("describePatternCost", () => {
   it("should report the measured time when a CPU pattern was just made", () => {
     expect(describePatternCost(findPattern("phyllotaxis"), 0.4)).toContain("under 1");
+  });
+
+  it("should say the figure is an estimate when a pattern was not timed on the graphics chip", () => {
+    for (const mode of listPatternModes(findPattern("crown-canopy"))) {
+      const cost = describePatternCost(mode, null);
+      expect(cost, mode.id).toContain("estimate");
+      expect(cost, mode.id).toContain("software renderer");
+      if (mode.kind === "gpu") expect(cost, mode.id).toContain(mode.gpuMs.toFixed(1));
+    }
   });
 
   it("should mention the step cost when the pattern is a simulation", () => {

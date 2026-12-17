@@ -108,7 +108,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
           "overlapping leaves, pebbles, petals, scales; bombing places them per cell in the shader",
         where: "frame",
         weight: 1,
-        live: false,
+        live: true,
       },
     ],
   },

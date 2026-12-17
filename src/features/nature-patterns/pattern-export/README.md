@@ -10,6 +10,7 @@ The copy is built from the same pattern GLSL, noise library, shader builder and 
 
 - `api/patternExport.ts` — public: `listPatternExportFormats(pattern)`, `buildPatternExport(pattern, values, format)`, `SHADER_DIVIDER` (starts each shader when a copy holds two). Builds the GLSL and TypeScript formats.
 - `api/patternExport.test.ts` — every copied shader stands on its own (version line, every called function and used name declared, balanced braces), the three.js snippets are valid TypeScript, and the copied TypeScript, run on its own, places exactly what the app places. It runs over every pattern and every mode (`SELECTABLE_PATTERNS`).
+  A pattern that calls a GLSL built-in the test does not know yet (the canopy added `fwidth`) adds it to the test's `GLSL_BUILTINS` list.
 - `services/patternExportThree.ts` — the three.js format, with the ping-pong simulation for reaction-diffusion.
 - `services/patternExportText.ts` — constant names, number formatting, the comment header, import stripping.
 
