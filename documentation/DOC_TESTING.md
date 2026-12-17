@@ -70,10 +70,10 @@ describe("moduleOrComponentName", () => {
 
 | Layer | Test type | Tools | Example in repo |
 |-------|-----------|-------|-----------------|
-| `shared/utils`, domain pure functions | Unit | `describe` / `it`, no render | `src/shared/utils/redirectUtils.test.ts` |
-| Feature `services/` | Unit + mocks | `vi.mock` for Supabase / APIs | `src/features/auth/services/authService.test.ts` |
-| Feature `hooks/` | Hook | `renderHookWithProviders` | `src/features/auth/hooks/useAuthRedirect.test.tsx` |
-| `components/`, `layouts/` | Component | `renderWithProviders` or plain `render` | `src/layouts/ProfileMenu/ProfileMenu.test.tsx` |
+| `shared/utils`, domain pure functions | Unit | `describe` / `it`, no render | `src/shared/utils/cn.test.ts` |
+| Feature `services/` | Unit (+ `vi.mock` for APIs) | `describe` / `it` | `src/features/nature-patterns/services/patternCatalog.test.ts` |
+| Feature `hooks/` | Hook | `renderHookWithProviders` | none in this app yet |
+| `components/`, `layouts/` | Component | `renderWithProviders` or plain `render` | `src/layouts/ColorModeToggle/ColorModeToggle.test.tsx` |
 | `scripts/` (tooling) | Unit | `node:test` + `assert` | `scripts/change-classify.test.cjs` |
 
 ---
@@ -83,16 +83,15 @@ describe("moduleOrComponentName", () => {
 Import via the Vitest alias:
 
 ```typescript
-import { renderWithProviders, renderHookWithProviders, createDefaultAuthContextValue } from "tests/test-utils";
+import { renderWithProviders, renderHookWithProviders } from "tests/test-utils";
 ```
 
 | Helper | When to use |
 |--------|-------------|
 | `renderWithProviders(ui)` | Component needs Router and/or QueryClient (default: both on) |
 | `renderHookWithProviders(hook)` | Hook needs Router and/or QueryClient |
-| `createDefaultAuthContextValue(overrides?)` | Mock `useAuthContext` return shape in component tests |
 | `createTestQueryClient()` | Custom QueryClient when you need specific cache behavior |
-| Plain `render()` from RTL | Component has no router/query deps (e.g. `SignInPanel` with mocked hooks only) |
+| Plain `render()` from RTL | Component has no router/query deps (e.g. a kit component) |
 
 Options: `{ withRouter: false }`, `{ withQueryClient: false }`, `{ initialEntries: ["/dashboard"] }`.
 

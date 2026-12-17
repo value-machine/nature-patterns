@@ -1,5 +1,7 @@
 # Mobile local development (physical device)
 
+> **nature-patterns has no backend.** The sign-in, database (Supabase) and error-reporting code was removed, so the Supabase and OAuth parts of this page apply only if a backend is added again.
+
 > **SSOT:** This file is the **only** place this harness documents how to open **local dev on a real phone** with working auth redirects. README Quick Start, the onboarding gates (`loop-backlog`), debug patterns, and feature READMEs **link here** — they do not duplicate adb or IdP steps.
 
 **Cross-repo porting:** [handoffs/MOBILE_LOCAL_DEV_ADOPTION_GUIDE.md](./handoffs/MOBILE_LOCAL_DEV_ADOPTION_GUIDE.md)
@@ -33,7 +35,7 @@
 5. **Supabase URL configuration** (Authentication → URL Configuration):
    - **Site URL:** `http://localhost:5173` (or your current **N**)
    - **Redirect URLs:** include `http://localhost:5173/**` (and production/staging hosts when deployed)
-6. **Google OAuth** (if using Sign in with Google): follow [DOC_SUPABASE_GOOGLE_OAUTH.md](./DOC_SUPABASE_GOOGLE_OAUTH.md) — **Authorized JavaScript origins** must include `http://localhost:5173` (not a LAN IP).
+6. **Google OAuth** (if using Sign in with Google): **Authorized JavaScript origins** must include `http://localhost:5173` (not a LAN IP).
 
 ---
 
@@ -132,7 +134,7 @@ Run in the phone browser console on a page with a fixed bottom control:
 |---------|--------------|-----|
 | Phone cannot reach PC at LAN IP | Firewall or wrong Wi‑Fi | Use adb reverse + `http://localhost:N` on Android; or tunnel on iOS |
 | Google sign-in works on desktop, fails on phone at LAN IP | IdP rejects private IP origins | Use adb reverse + localhost (Android) or HTTPS tunnel + allowlist |
-| OAuth returns to wrong URL / loop | Site URL or Redirect URLs mismatch | Supabase **Authentication → URL Configuration**; match [DOC_SUPABASE_GOOGLE_OAUTH.md](./DOC_SUPABASE_GOOGLE_OAUTH.md) origins |
+| OAuth returns to wrong URL / loop | Site URL or Redirect URLs mismatch | Supabase **Authentication → URL Configuration** origins |
 | `adb devices` empty or unauthorized | USB debugging off or prompt not accepted | Enable developer mode; accept RSA fingerprint on phone |
 | Port changed after restart | 5173 in use | Read terminal output; update `adb reverse tcp:N tcp:N` and bookmarks |
 | Auth works on device but layout wrong | Viewport / keyboard, not redirect | DevTools width is insufficient — keep testing on device; fix layout in feature code |
@@ -147,7 +149,5 @@ Run in the phone browser console on a page with a fixed bottom control:
 
 ## Related
 
-- [DOC_SUPABASE_GOOGLE_OAUTH.md](./DOC_SUPABASE_GOOGLE_OAUTH.md) — Google Cloud + Supabase dashboard setup
-- [src/features/auth/README.md](../src/features/auth/README.md) — auth feature; mobile OAuth testing
 - [.agents/skills/spec-debug-runtime/references/patterns.md](../.agents/skills/spec-debug-runtime/references/patterns.md) — mobile layout / DevTools mismatch pattern
 - [MOBILE_LOCAL_DEV_ADOPTION_GUIDE.md](./handoffs/MOBILE_LOCAL_DEV_ADOPTION_GUIDE.md) — port this pattern to other repos

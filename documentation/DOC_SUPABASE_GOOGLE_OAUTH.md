@@ -1,5 +1,7 @@
 # Sign in with Google (Supabase)
 
+> **nature-patterns has no backend.** The sign-in, database (Supabase) and error-reporting code was removed, so the sign-in and Supabase examples on this page apply only if a backend is added again.
+
 > **SSOT:** This file is the **only** place this harness maintains step-by-step **dashboard** setup for Google OAuth with Supabase. The README Quick Start, the onboarding gates (`loop-backlog`), and setup wizard UI **link here** instead of copying these steps.
 
 Runtime behavior (for example `signInWithOAuth`) lives in code and feature docs; keep procedural onboarding here so wording stays in sync.
