@@ -175,5 +175,41 @@
     "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
     "status": "done",
     "outcome": "git-workflow.md main ruleset row updated with owner consent (PR 9). Left: onboarding.md Ruleset confirmation gate still expects required checks (protected, template file)."
+  },
+  {
+    "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
+    "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Make the interface yours",
+    "description": "Partly done in the nature-patterns lap: app renamed (tab title, top bar, package, Worker), home page = the pattern playground, harness overview card and /harness route removed, seed-head favicon. Still open: restyle the theme tokens away from the template bronze (src/shared/theme/tokens/, pnpm tokens:build, documentation/DOC_THEMING.md), app icons (favicon.ico, apple-touch-icon, icon-192/512, manifest.json, theme color) and a link-preview card (og-image, title, description). Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Configuration tasks gate (Interface).",
+    "status": "done",
+    "outcome": "Moss & paper theme (flat buttons, Inter), app icons and manifest, link-preview card (PR 6)."
+  },
+  {
+    "title": "Trim skill descriptions with trigger tests",
+    "description": "Context-cost audit follow-up (R11): shorten the .agents/skills/*/SKILL.md descriptions that are listed in every session (about 3.5k tokens; target about -0.8k) and verify with meta-write-skill trigger tests that the right skill still triggers. Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Let loop skills call Claude Code built-in review skills",
+    "description": "Context-cost audit follow-up (R12): have loop-check call the built-in /code-review and loop-build or spec-optimize-performance call /simplify instead of duplicating their checks; /loop and /batch do not overlap loop-orchestrate. Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Port feedback hooks to Cursor",
+    "description": "Feedback-hooks follow-up: check the current Cursor hooks docs (afterFileEdit, stop) and port the Claude Code PostToolUse lint/format hook and Stop type-check hook where Cursor supports equivalent behavior; document gaps.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Foundation: block feature components from importing shared services",
+    "description": "Found in lap lesson-home-ladder: a feature component importing @/shared/services/* passes pnpm lint and pnpm arch:check. eslint.config.js restricts only @/features/*/services for feature components, and the dependency-cruiser rules no-direct-service-in-components / no-direct-service-in-feature-components use ^src/(shared|features)/.*/services, which cannot match src/shared/services/..., at warn severity. Fix: add @/shared/services to the feature-components no-restricted-imports group (verified in a scratch copy: fails on the defect, passes on the clean tree) and correct the dependency-cruiser path. Protected configs: owner consent before editing. Lesson-scope: harness.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
   }
 ]
