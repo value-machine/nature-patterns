@@ -26,7 +26,8 @@
   --elevation-sm: 0px 1px 3px #0000001a, 0px 1px 2px -1px #0000001a;
   --elevation-xl: 0px 20px 25px -5px #0000001a, 0px 8px 10px -6px #0000001a;
   --foreground: #1b2214;
-  --heading-font: var(--body-font);
+  /* Engraved Roman capitals for headings. */
+  --heading-font: "Cinzel", serif;
   --info: #0277bd;
   --input: #1b22144d;
   --mono-font: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", monospace;

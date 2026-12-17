@@ -6,8 +6,8 @@
       "$value": ["Inter", "sans-serif"]
     },
     "heading-font": {
-      "$value": "{font.body-font}",
-      "$description": "Headings use the body font (Inter)."
+      "$value": ["Cinzel", "serif"],
+      "$description": "Engraved Roman capitals for headings."
     },
     "mono-font": {
       "$value": [

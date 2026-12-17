@@ -35,7 +35,7 @@ Components never use raw colors or one-off values for themeable aspects; they us
 ## Default theme: moss and paper
 
 The shipped tokens are "Moss and paper", chosen by the owner from three palettes (2026-12-17, lap `interface-yours`) over "Tide pool" and "Clay and lichen". It matches the seed-head icon (`public/favicon.svg`): a quiet field notebook.
-- **Type:** Inter for body and headings (`heading-font` aliases `body-font`).
+- **Type:** Cinzel headings (engraved Roman capitals) and Inter body. The owner kept Cinzel after trying Inter headings in this lap's preview.
 - **Shape:** 0.25rem corners; buttons follow `radius`.
 - **Primary:** moss green, flat fill: `primary-gradient-start` equals `primary`, so `bg-brand-gradient` paints one colour, and `elevation-brand` is a soft drop shadow. Light `#4f6a2a` on paper, dark `#a9bd5c` with dark text; button text is ≥ 5.8:1 in both modes (keep it at WCAG AA when changing these).
 - **Secondary:** water teal (`#2f6b73` light, `#6fb3b8` dark).
