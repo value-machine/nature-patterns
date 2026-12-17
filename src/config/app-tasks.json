@@ -38,10 +38,5 @@
     "title": "Foundation: block feature components from importing shared services",
     "description": "Found in lap lesson-home-ladder: a feature component importing @/shared/services/* passes pnpm lint and pnpm arch:check. eslint.config.js restricts only @/features/*/services for feature components, and the dependency-cruiser rules no-direct-service-in-components / no-direct-service-in-feature-components use ^src/(shared|features)/.*/services, which cannot match src/shared/services/..., at warn severity. Fix: add @/shared/services to the feature-components no-restricted-imports group (verified in a scratch copy: fails on the defect, passes on the clean tree) and correct the dependency-cruiser path. Protected configs: owner consent before editing. Lesson-scope: harness.",
     "status": "to-do"
-  },
-  {
-    "title": "Update the git-workflow rule: main no longer requires status checks",
-    "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
-    "status": "to-do"
   }
 ]
