@@ -1,19 +1,9 @@
 import type { CpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
-
-/** One leaf: distance from the centre (px), angle (radians), age (1 = oldest, outermost). */
-export type Leaf = [radius: number, angle: number, age: number];
-
-/**
- * Phyllotaxis: leaf i sits `turnDegrees` further round than leaf i − 1, at radius √i, so every
- * leaf covers the same area. Oldest (outermost) first, so younger leaves are drawn on top.
- */
-export function placeLeaves(count: number, turnDegrees: number, maxRadius: number): Leaf[] {
-  const leaves: Leaf[] = [];
-  for (let i = count; i >= 1; i--) {
-    leaves.push([Math.sqrt(i / count) * maxRadius, (i * turnDegrees * Math.PI) / 180, i / count]);
-  }
-  return leaves;
-}
+import {
+  placeLeaves,
+  type Leaf,
+} from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPlacement";
+import algorithmSource from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPlacement.ts?raw";
 
 /** Where leaves are drawn: the centre of the rosette and the width of one leaf, in pixels. */
 interface RosetteLayout {
@@ -77,6 +67,18 @@ export const phyllotaxisPattern: CpuPattern<Leaf[]> = {
     why: "137.5° is the golden angle. It is the turn that avoids lining up for longest, so no leaf sits in another's shade.",
     goodFor:
       "Sunflowers, pine cones, agaves and palm crowns, or spreading a group of animals or items around a centre.",
+  },
+  copy: {
+    algorithmSource,
+    usesRandom: false,
+    entry: "placeRosette",
+    example: ({
+      a,
+      b,
+    }) => `/** Leaves of one rosette that fits \`width\` × \`height\` pixels; each is [radius, angle, age]. */
+export function placeRosette(width: number, height: number): Leaf[] {
+  return placeLeaves(${b}, ${a}, Math.min(width, height) * 0.47);
+}`,
   },
   make(width, height, { a, b }) {
     return placeLeaves(b, a, Math.min(width, height) * 0.47);

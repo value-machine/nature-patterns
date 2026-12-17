@@ -6,8 +6,9 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Structure
 
-- `api/phyllotaxisPattern.ts` — the algorithm (`placeLeaves(count, turnDegrees, maxRadius)` returns `[radius, angle, age][]`), the drawing used in the app, slider specs and texts.
-- `api/phyllotaxisPattern.test.ts` — checks the maths.
+- `api/phyllotaxisPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeLeaves(count, turnDegrees, maxRadius)` returns `[radius, angle, age][]`.
+- `api/phyllotaxisPlacement.test.ts` — checks the maths.
+- `api/phyllotaxisPattern.ts` — the drawing used in the app, slider specs, texts and what the copy button adds (`copy`).
 
 ## Dependencies
 
@@ -15,7 +16,7 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Copy it into a game
 
-Press **Show the real code → Copy code** in the app: you get this module's TypeScript. Keep `placeLeaves` and drop the `draw` part: in a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
+Open **Copy the maths for your own project** in the app and press **Copy the maths**: you get plain TypeScript with no imports — the algorithm file (`api/phyllotaxisPlacement.ts`), the seeded random helper when it needs one, the sliders as named constants as you set them, and a `placeRosette(width, height)` function that returns the same pieces the app draws (a test checks this). In a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
 
 ### Bake once or run every frame?
 

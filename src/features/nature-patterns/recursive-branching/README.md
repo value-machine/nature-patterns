@@ -6,8 +6,9 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Structure
 
-- `api/recursiveBranchingPattern.ts` — the algorithm (`growBranches({ width, height, forkDegrees, shrink, random })` returns `[x1, y1, x2, y2, thickness, depth][]`), the drawing used in the app, slider specs and texts.
-- `api/recursiveBranchingPattern.test.ts` — checks the maths.
+- `api/branchGrowth.ts` — the algorithm, with no imports so it copies as it is: `growBranches({ width, height, forkDegrees, shrink, random })` returns `[x1, y1, x2, y2, thickness, depth][]`.
+- `api/branchGrowth.test.ts` — checks the maths.
+- `api/recursiveBranchingPattern.ts` — the drawing used in the app, slider specs, texts and what the copy button adds (`copy`).
 
 ## Dependencies
 
@@ -16,7 +17,7 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Copy it into a game
 
-Press **Show the real code → Copy code** in the app: you get this module's TypeScript plus the seeded random helper it imports. Keep `growBranches` and drop the `draw` part: in a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
+Open **Copy the maths for your own project** in the app and press **Copy the maths**: you get plain TypeScript with no imports — the algorithm file (`api/branchGrowth.ts`), the seeded random helper when it needs one, the sliders as named constants as you set them, and a `growTree(width, height)` function that returns the same pieces the app draws (a test checks this). In a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
 
 ### Bake once or run every frame?
 

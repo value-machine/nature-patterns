@@ -50,6 +50,10 @@ export interface PatternSimulation {
   stepsPerFrame: number;
   /** Measured cost of one step, in milliseconds (independent of the screen size). */
   stepMs: number;
+  /** Source of the file that makes `initialState` (no imports but the seeded random helper). */
+  seedSource: string;
+  /** Name of the function in `seedSource` that returns the start state. */
+  seedFunction: string;
 }
 
 /** A pattern each pixel can compute on its own: runs as a fragment shader every frame. */
@@ -66,12 +70,34 @@ export interface GpuPattern extends PatternBase {
   simulation?: PatternSimulation;
 }
 
+/** What the copy button gives for a CPU pattern (see `patternExport`). */
+export interface CpuPatternCopy {
+  /** Source of the algorithm file: no imports, so it pastes into any project. */
+  algorithmSource: string;
+  /** Whether the algorithm takes a `random` function (then the seeded helper is added). */
+  usesRandom: boolean;
+  /** Name of the function `example` defines: `(width, height) => pieces`. */
+  entry: string;
+  /**
+   * TypeScript that defines `entry` with the sliders read from the constants named `a` and `b`.
+   * Its result must equal what `make` places (a test runs both).
+   */
+  example(names: PatternValueNames): string;
+}
+
+/** Names the copy output gives the two slider constants. */
+export interface PatternValueNames {
+  a: string;
+  b: string;
+}
+
 /**
  * A pattern whose pieces depend on each other: placed or grown once on the processor.
  * `make` and `draw` use method syntax so any `CpuPattern<X>` fits in a list of `NaturePattern`.
  */
 export interface CpuPattern<Data = unknown> extends PatternBase {
   kind: "cpu";
+  copy: CpuPatternCopy;
   /** Place or grow the pieces for a canvas of `width` × `height` pixels. */
   make(width: number, height: number, values: PatternValues): Data;
   /** Paint the pieces made by `make` (the canvas size is `ctx.canvas`). */
