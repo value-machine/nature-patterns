@@ -1,5 +1,15 @@
 [
   {
+    "title": "Build the nature-patterns app",
+    "description": "Port the \"Twelve relatives from nature\" section of the Maths of duckweed explainer into this app: 12 live procedural nature patterns (one module per pattern, shared WebGL2 renderer and noise library), sliders, presets, copy-code, plus the 54-method toolbox map. Lap: documentation/jobs/temp_job_nature-patterns/. Result: merged in PR #1 (12 live patterns and the toolbox map) and PR #2 (copy the maths of each pattern); live on production.",
+    "status": "done"
+  },
+  {
+    "title": "Put your app online (Cloudflare hosting)",
+    "description": "Get your app live on the internet with Cloudflare (free tier is fine). Your coding agent does the setup — just ask it to \"do the hosting task\". What you need ready: a Cloudflare account, your Supabase keys already in .env, and (optional) a domain name you own. How it works once set up depends on your git workflow mode (see .claude/rules/git-workflow.md § Mode behavior table, rows staging and production) — by default every pull request gets its own preview link and merging the pull request ships to production. One step happens in the Cloudflare website (connecting your repo); the agent tells you what must be set there and why, waits for you, and checks the result. Agent playbook + troubleshooting: documentation/DOC_CLOUDFLARE_WORKERS.md (see \"Agent one-shot brief\"). If you explicitly say this app does not use Cloudflare, the agent offers to delete that hosting code (there is then no preview link). Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Shipped integrations and § Configuration tasks gate (Hosting). Result: Worker nature-patterns connected to Workers Builds; PR #1 and #2 got preview links and main deploys to production (verified 2026-12-17). No build variables needed: the app has no backend.",
+    "status": "done"
+  },
+  {
     "title": "Define app vision",
     "description": "Collaborate with the coding agent to fill documentation/DOC_APP_VISION.md (problem, persona, app role). Replace placeholder bullets with real prose and change Vision status from DRAFT to ACTIVE when complete. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § App vision & goals gate. Result: written for nature-patterns in the nature-patterns lap (vision ACTIVE).",
     "status": "done"
