@@ -4,7 +4,7 @@ Project memory for coding agents (Cursor, Claude Code, Codex, and other AGENTS.m
 
 ## Project
 
-**plate-harness** — Vite + React 19 + TypeScript + Tailwind/shadcn-ui + Supabase + TanStack Query harness (boilerplate + agent harness) with strict, enforced architecture.
+**plate-harness** — Vite + React 19 + TypeScript + Tailwind/shadcn-ui + TanStack Query harness (boilerplate + agent harness) with strict, enforced architecture.
 
 - **Stack and versions:** `package.json` (pinned).
 - **Package manager:** `pnpm@9.15.4` (enforced via `packageManager` field — do **not** use npm or yarn).

@@ -18,4 +18,4 @@ RLS policy syntax and performance (Supabase/Postgres): `.claude/rules/database.m
 
 ## Secrets
 
-- `VITE_*` variables are compiled into the browser bundle: only publishable values (Supabase URL and publishable/anon key). Server secrets live in Supabase Edge Function secrets or Cloudflare settings — catalog: `.claude/rules/platform.md`.
+- `VITE_*` variables are compiled into the browser bundle: only publishable values (for example a backend's public URL and anon key). Server secrets live in the backend's secret store or Cloudflare settings — catalog: `.claude/rules/platform.md`.
