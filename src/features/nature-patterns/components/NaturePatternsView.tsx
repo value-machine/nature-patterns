@@ -6,7 +6,7 @@ import { PatternControls } from "@/features/nature-patterns/components/PatternCo
 import { PatternDetails } from "@/features/nature-patterns/components/PatternDetails";
 import { PatternCodePanel } from "@/features/nature-patterns/components/PatternCodePanel";
 
-/** The playground: twelve thumbnails, a big live stage, sliders and the explanation. */
+/** The playground: the thumbnails, a big live stage, sliders and the explanation. */
 export const NaturePatternsView = () => {
   const playground = usePatternPlayground();
   const { pattern, values, paused } = playground;
@@ -24,7 +24,7 @@ export const NaturePatternsView = () => {
     <div className="flex w-full flex-col gap-5 py-4 text-left sm:py-6">
       <header className="max-w-[66ch]">
         <h1 className="mb-2 font-heading text-3xl font-semibold sm:text-4xl">
-          Twelve patterns from nature
+          Patterns from nature
         </h1>
         <p className="text-muted-foreground">
           Every picture is computed live from a short formula, with no photo or painting. Most use

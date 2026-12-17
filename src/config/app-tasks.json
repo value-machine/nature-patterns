@@ -1,10 +1,5 @@
 [
   {
-    "title": "Add a wind-driven waves pattern",
-    "description": "New water pattern from a sum of ~20 sharpened sine waves seeded from one wind direction, analytic normals, deep-to-white tint and fake subsurface glow (technique from jysandy.github.io/posts/gradient-water-rendering, GPU Gems ch.1; author code unlicensed, write our own). Sliders: wind spread, sharpness. Owner-approved 2026-12-17; thread lap wind-waves-pattern.",
-    "status": "in-progress"
-  },
-  {
     "title": "L-system trees and bushes for the branching pattern",
     "description": "Grammar mode for recursive-branching: bracketed turtle grammar, radius taper, leaf symbol that exports leaf attachment transforms; bush and tree presets; sliders turn angle and generations (idea from jysandy.github.io/posts/procedural-trees; author code unlicensed, write our own). Owner-approved 2026-12-17; thread lap lsystem-branching.",
     "status": "in-progress"

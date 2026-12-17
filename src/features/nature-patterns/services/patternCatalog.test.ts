@@ -7,9 +7,9 @@ import {
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
-  it("should hold twelve patterns with unique ids when the catalog loads", () => {
-    expect(NATURE_PATTERNS).toHaveLength(12);
-    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(12);
+  it("should hold thirteen patterns with unique ids when the catalog loads", () => {
+    expect(NATURE_PATTERNS).toHaveLength(13);
+    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(13);
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {
@@ -23,7 +23,7 @@ describe("NATURE_PATTERNS", () => {
 
   it("should define col(vec2 p) in every GPU pattern when it runs on the graphics chip", () => {
     const gpu = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
-    expect(gpu).toHaveLength(9);
+    expect(gpu).toHaveLength(10);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
   });
 });
