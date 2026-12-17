@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Rename before first deploy. Forks: use your own unique Worker name.
-  "name": "bronze-plate-harness",
+  // Worker name: the production URL is nature-patterns.<account subdomain>.workers.dev.
+  "name": "nature-patterns",
   "compatibility_date": "2026-06-23",
   "workers_dev": true,
   "preview_urls": true,

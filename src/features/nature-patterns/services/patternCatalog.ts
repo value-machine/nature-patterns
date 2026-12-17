@@ -1,0 +1,65 @@
+import type {
+  NaturePattern,
+  PatternSlider,
+} from "@/features/nature-patterns/types/naturePattern.types";
+import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/api/voronoiCracksPattern";
+import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
+import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
+import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
+import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
+import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
+import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
+import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
+import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
+import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
+import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
+import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
+
+/** Every pattern, in the order of the thumbnail grid (mixed so neighbours look different). */
+export const NATURE_PATTERNS: readonly NaturePattern[] = [
+  voronoiCracksPattern,
+  recursiveBranchingPattern,
+  curlFlowPattern,
+  reactionDiffusionPattern,
+  poissonDiscPattern,
+  phyllotaxisPattern,
+  causticsPattern,
+  sandRipplesPattern,
+  rainRingsPattern,
+  ridgedMountainsPattern,
+  domainWarpPattern,
+  fractalCloudsPattern,
+];
+
+/** The pattern shown first. */
+export const DEFAULT_PATTERN_ID = voronoiCracksPattern.id;
+
+/** Finds a pattern by id; falls back to the first one. */
+export function findPattern(id: string): NaturePattern {
+  return NATURE_PATTERNS.find((p) => p.id === id) ?? NATURE_PATTERNS[0];
+}
+
+/** Step of a slider input: its own step, or 200 steps across the range. */
+export function sliderStep(slider: PatternSlider): number {
+  return slider.step ?? (slider.max - slider.min) / 200;
+}
+
+/** Shows a slider value with as many decimals as its range needs. */
+export function formatSliderValue(value: number, slider: PatternSlider): string {
+  if (slider.step !== undefined && slider.step >= 1) return String(Math.round(value));
+  if (slider.step === 0.1) return value.toFixed(1);
+  return value.toFixed(slider.max < 0.2 ? 3 : 2);
+}
+
+/** The "What it costs" line for a pattern; `cpuMs` is the time `make` just took on this device. */
+export function describePatternCost(pattern: NaturePattern, cpuMs: number | null): string {
+  if (pattern.kind === "gpu") {
+    if (pattern.simulation) {
+      return `About ${pattern.simulation.stepMs.toFixed(2)} thousandths of a second per step, plus ${pattern.gpuMs.toFixed(2)} to show it. Standing still, it only needs storing.`;
+    }
+    return `${pattern.gpuMs.toFixed(2)} thousandths of a second to fill an 824 × 889 view on a laptop graphics chip, every frame. Stored as a picture: about 0.04.`;
+  }
+  if (cpuMs === null) return "Made once, on the processor.";
+  const ms = cpuMs < 1 ? "under 1" : String(Math.round(cpuMs));
+  return `Made once. On your device just now: ${ms} thousandth${cpuMs >= 1.5 ? "s" : ""} of a second.`;
+}

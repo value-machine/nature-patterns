@@ -1,0 +1,87 @@
+/** One slider of a pattern: what it is called, its range, its start value and (optional) step. */
+export interface PatternSlider {
+  label: string;
+  min: number;
+  max: number;
+  initial: number;
+  /** Omitted: 200 steps across the range. */
+  step?: number;
+}
+
+/** The four texts shown next to the stage. Plain text, no markup. */
+export interface PatternText {
+  how: string;
+  formula: string;
+  why: string;
+  goodFor: string;
+}
+
+/** A named pair of slider values worth trying. */
+export interface PatternPreset {
+  label: string;
+  a: number;
+  b: number;
+}
+
+interface PatternBase {
+  /** Folder name of the pattern module, e.g. `fractal-clouds`. */
+  id: string;
+  name: string;
+  a: PatternSlider;
+  b: PatternSlider;
+  text: PatternText;
+  presets?: PatternPreset[];
+}
+
+/**
+ * A small picture with memory: two float textures take turns as "before" and "after".
+ * The step shader reads `uSim` and writes the next state; the pattern's `col` reads it back.
+ */
+export interface PatternSimulation {
+  /** Width and height of the state textures, in cells. */
+  size: number;
+  /** Fragment body (after the shared header) that writes the next state to `o`. */
+  stepGlsl: string;
+  /** RGBA float state, `size * size * 4` values. */
+  initialState: () => Float32Array;
+  /** Steps run before the first picture, so there is something to see. */
+  warmupSteps: number;
+  /** Steps per animation frame while playing. */
+  stepsPerFrame: number;
+  /** Measured cost of one step, in milliseconds (independent of the screen size). */
+  stepMs: number;
+}
+
+/** A pattern each pixel can compute on its own: runs as a fragment shader every frame. */
+export interface GpuPattern extends PatternBase {
+  kind: "gpu";
+  /** Metres shown across the height of the canvas. */
+  span: number;
+  /** GLSL that defines `vec3 col(vec2 p)`; may use the shared noise library and `T`, `A`, `B`. */
+  glsl: string;
+  /** Whether the picture changes with time `T` (still pictures have no pause button). */
+  animated: boolean;
+  /** Measured cost to fill 824 × 889 px, in milliseconds (Radeon RX 6600M). */
+  gpuMs: number;
+  simulation?: PatternSimulation;
+}
+
+/**
+ * A pattern whose pieces depend on each other: placed or grown once on the processor.
+ * `make` and `draw` use method syntax so any `CpuPattern<X>` fits in a list of `NaturePattern`.
+ */
+export interface CpuPattern<Data = unknown> extends PatternBase {
+  kind: "cpu";
+  /** Place or grow the pieces for a canvas of `width` × `height` pixels. */
+  make(width: number, height: number, values: PatternValues): Data;
+  /** Paint the pieces made by `make` (the canvas size is `ctx.canvas`). */
+  draw(ctx: CanvasRenderingContext2D, data: Data): void;
+}
+
+export type NaturePattern = GpuPattern | CpuPattern;
+
+/** Current slider values of one pattern. */
+export interface PatternValues {
+  a: number;
+  b: number;
+}

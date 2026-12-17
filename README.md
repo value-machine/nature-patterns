@@ -1,10 +1,17 @@
-# plate-harness
+# nature-patterns
 
-A production-ready harness (boilerplate + agent harness) for building React applications with TypeScript, Vite, Tailwind CSS + shadcn/ui, and Supabase. It enforces strict architectural rules and includes authentication as an example feature.
+Twelve live procedural nature patterns to play with and copy into games: clouds and fog, mountain ridges, swirled stone, cracked mud, sand ripples, light nets under water, rain rings, currents, reaction-diffusion spots, trees that keep their distance, leaf spirals and branching. Each has two sliders, presets where they help, why it looks natural, what it costs, what it is good for in a game, and its real code behind a copy button. A second view (`/toolbox`) maps 54 procedural methods for nature in games.
 
-[![How work moves through the harness: request, brief, plan, build, check, ship, then your verdict, with helper skills and guardrails](public/harness-overview.png)](public/harness-overview.png)
+- **One module per pattern:** `src/features/nature-patterns/<pattern>/` — its `api/<name>Pattern.ts` holds the GLSL (or the processor algorithm), slider spec and texts; its `README.md` says how to copy it into a three.js or plain WebGL game (uniforms, bake once or run every frame).
+- **Shared pieces:** a GLSL noise library (`services/glslNoise.ts`) and one raw WebGL2 renderer (`services/webgl2PatternRenderer.ts`): a single hidden context draws every pattern and copies it into the visible canvases. No graphics library.
+- **Runs without configuration:** no `.env` and no backend needed. `pnpm install` then `pnpm dev`.
+- **Hosting:** Cloudflare Workers with static assets (`wrangler.jsonc`, [documentation/DOC_CLOUDFLARE_WORKERS.md](documentation/DOC_CLOUDFLARE_WORKERS.md)).
 
-_How work moves through the agent harness, in plain language. The running app serves the same page at `/harness`._
+The rest of this README describes the boilerplate and agent harness the app is built on (plate-harness).
+
+## Built on plate-harness
+
+A production-ready harness (boilerplate + agent harness) for building React applications with TypeScript, Vite, Tailwind CSS + shadcn/ui, and Supabase. It enforces strict architectural rules and includes authentication as an example feature (unused by nature-patterns).
 
 ## Features
 
