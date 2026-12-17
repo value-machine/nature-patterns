@@ -20,7 +20,8 @@ src/
 │   │   ├── hooks/       # React hooks for feature logic
 │   │   ├── services/    # Pure functions, API calls
 │   │   └── types/       # TypeScript types for feature
-│   ├── harness-overview/ # /harness overview route + home-page welcome card (deletable)
+│   ├── nature-patterns/  # / playground: renderer, noise library, one nested feature per pattern
+│   ├── toolbox-map/      # /toolbox: map of 54 procedural methods
 │   └── tasks/           # Dev-only task backlog (/tasks)
 ├── layouts/             # App shell: wires features into page chrome
 │   ├── MainLayout/      # Main layout component

@@ -1,12 +1,17 @@
 [
   {
+    "title": "Build the nature-patterns app",
+    "description": "Port the \"Twelve relatives from nature\" section of the Maths of duckweed explainer into this app: 12 live procedural nature patterns (one module per pattern, shared WebGL2 renderer and noise library), sliders, presets, copy-code, plus the 54-method toolbox map. Lap: documentation/jobs/temp_job_nature-patterns/.",
+    "status": "in-progress"
+  },
+  {
     "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
     "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
     "status": "to-do"
   },
   {
     "title": "Configure Supabase",
-    "description": "Set up the backend: one Supabase project with the auth providers you use enabled, its Site URL set to the app's primary origin, and its URL and publishable key available as VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (local .env, plus the hosting build variables for main and for previews). Before the app has real users, isolate staging from production with a Supabase Branching staging branch or a second project (documentation/DOC_CLOUDFLARE_WORKERS.md § Staging backend). Your coding agent lists the exact requirements, checks the result, and tells you what only you can do. For Google sign-in, requirements are in documentation/DOC_SUPABASE_GOOGLE_OAUTH.md. If you explicitly say this app does not use Supabase, Google sign-in, anonymous sessions, or error reporting, the agent offers to delete that code. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Shipped integrations and § Configuration tasks gate (Supabase).",
+    "description": "nature-patterns needs no backend (owner decision: no Supabase, runs without .env). Open choice for the owner: delete the unused auth, Supabase and error-reporting code, or keep it for later. Set up the backend: one Supabase project with the auth providers you use enabled, its Site URL set to the app's primary origin, and its URL and publishable key available as VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (local .env, plus the hosting build variables for main and for previews). Before the app has real users, isolate staging from production with a Supabase Branching staging branch or a second project (documentation/DOC_CLOUDFLARE_WORKERS.md § Staging backend). Your coding agent lists the exact requirements, checks the result, and tells you what only you can do. For Google sign-in, requirements are in documentation/DOC_SUPABASE_GOOGLE_OAUTH.md. If you explicitly say this app does not use Supabase, Google sign-in, anonymous sessions, or error reporting, the agent offers to delete that code. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Shipped integrations and § Configuration tasks gate (Supabase).",
     "status": "to-do"
   },
   {
@@ -15,13 +20,8 @@
     "status": "to-do"
   },
   {
-    "title": "Define app vision",
-    "description": "Collaborate with the coding agent to fill documentation/DOC_APP_VISION.md (problem, persona, app role). Replace placeholder bullets with real prose and change Vision status from DRAFT to ACTIVE when complete. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § App vision & goals gate.",
-    "status": "to-do"
-  },
-  {
     "title": "Make the interface yours",
-    "description": "Everything visible still shows the template. Your coding agent renames the app (browser tab title in index.html, top bar in src/layouts/Topbar/Topbar.tsx), walks through the home page and top bar with you (keep or change each), and removes the harness overview card (src/features/harness-overview/, src/pages/HarnessOverviewPage.tsx and its test, the /harness route in src/App.tsx, the card in src/pages/HomePage.tsx, public/harness-overview.png, plus its README.md image and documentation/DOC_INDEX.md row). Then restyle via the design token files in src/shared/theme/tokens/ and run pnpm tokens:build (documentation/DOC_THEMING.md); verify both modes with the theme icon in the profile menu. It also replaces the template icon and adds your app icons, theme color and link-preview card (title, description, image) in public/ and index.html; you supply a logo or approve a drawn one, and paste your preview link into a chat app to check the card. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Configuration tasks gate (Interface).",
+    "description": "Partly done in the nature-patterns lap: app renamed (tab title, top bar, package, Worker), home page = the pattern playground, harness overview card and /harness route removed, seed-head favicon. Still open: restyle the theme tokens away from the template bronze (src/shared/theme/tokens/, pnpm tokens:build, documentation/DOC_THEMING.md), app icons (favicon.ico, apple-touch-icon, icon-192/512, manifest.json, theme color) and a link-preview card (og-image, title, description). Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Configuration tasks gate (Interface).",
     "status": "to-do"
   },
   {

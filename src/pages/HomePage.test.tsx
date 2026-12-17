@@ -1,41 +1,43 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { HomePage } from "./HomePage";
-import { useAuthContext } from "@/shared/context/AuthContext";
-import { createDefaultAuthContextValue, renderWithProviders } from "tests/test-utils";
-
-vi.mock("@/shared/context/AuthContext");
-vi.mock("@/features/auth/hooks/useAuthCallbackHandler", () => ({
-  useAuthCallbackHandler: () => ({ isProcessing: false }),
-}));
-vi.mock("@/features/auth/components/SignInPanel", () => ({
-  SignInPanel: () => <div>sign-in panel</div>,
-}));
+import { renderWithProviders } from "tests/test-utils";
 
 describe("HomePage", () => {
-  beforeEach(() => {
-    vi.mocked(useAuthContext).mockReturnValue(createDefaultAuthContextValue());
-  });
-
-  it("should show the harness overview card when the visitor is signed out", () => {
+  it("should show twelve pattern buttons when the page opens", () => {
     renderWithProviders(<HomePage />);
 
-    expect(screen.getByRole("link", { name: /how the harness works/i })).toBeInTheDocument();
-    expect(screen.getByText("sign-in panel")).toBeInTheDocument();
+    const grid = screen.getByRole("group", { name: "Patterns" });
+    expect(grid.querySelectorAll("button")).toHaveLength(12);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Cracked mud, scales, foam" })
+    ).toBeInTheDocument();
   });
 
-  it("should show the harness overview card when the visitor is signed in", () => {
-    vi.mocked(useAuthContext).mockReturnValue(
-      createDefaultAuthContextValue({
-        user: { id: "u1", email: "a@b.co" } as ReturnType<
-          typeof createDefaultAuthContextValue
-        >["user"],
-      })
-    );
-
+  it("should show the chosen pattern's sliders, presets and code when a thumbnail is pressed", async () => {
+    const user = userEvent.setup();
     renderWithProviders(<HomePage />);
 
-    expect(screen.getByRole("link", { name: /how the harness works/i })).toBeInTheDocument();
-    expect(screen.getByText(/welcome back/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Spots, stripes, brain coral" }));
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Spots, stripes, brain coral" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Food" })).toHaveValue("0.0545");
+    expect(screen.getByRole("button", { name: "Brain coral" })).toBeInTheDocument();
+    expect(screen.getByText(/void main\(\)/)).toBeInTheDocument();
+  });
+
+  it("should put the slider back to its start value when reset is pressed", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<HomePage />);
+    await user.click(screen.getByRole("button", { name: "Seed heads and leaf rosettes" }));
+    await user.click(screen.getByRole("button", { name: "Half a degree less" }));
+    expect(screen.getByRole("slider", { name: "Turn per leaf (°)" })).toHaveValue("137");
+
+    await user.click(screen.getByRole("button", { name: "Reset sliders" }));
+
+    expect(screen.getByRole("slider", { name: "Turn per leaf (°)" })).toHaveValue("137.5");
   });
 });

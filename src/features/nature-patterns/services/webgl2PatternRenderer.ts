@@ -1,0 +1,255 @@
+import type {
+  GpuPattern,
+  PatternSimulation,
+  PatternValues,
+} from "@/features/nature-patterns/types/naturePattern.types";
+import {
+  PATTERN_VERTEX_SHADER,
+  buildPatternFragmentShader,
+  buildSimulationFragmentShader,
+} from "@/features/nature-patterns/services/patternShaderSource";
+
+/** What a pattern needs for one picture. */
+export interface PatternUniforms {
+  span: number;
+  a: number;
+  b: number;
+  /** Seconds. */
+  time: number;
+}
+
+/**
+ * One hidden WebGL2 context draws every GPU pattern; each picture is then copied into the visible
+ * 2D canvas. Browsers allow only a handful of WebGL contexts per page, so one shared context
+ * lets any number of canvases show live patterns.
+ */
+export interface Webgl2PatternRenderer {
+  /** Paint `pattern` into `canvas` at the canvas's own pixel size. */
+  draw: (canvas: HTMLCanvasElement, pattern: GpuPattern, uniforms: PatternUniforms) => void;
+  /** Advance the pattern's simulation (no-op for patterns without one). */
+  stepSimulation: (pattern: GpuPattern, steps: number, values: PatternValues) => void;
+  /** Put the simulation back to its start state. */
+  resetSimulation: (pattern: GpuPattern) => void;
+  /** Steps run since the last reset. */
+  simulationAge: (pattern: GpuPattern) => number;
+  /** False when the device cannot render to float textures (simulations then stay still). */
+  supportsSimulation: boolean;
+}
+
+interface Program {
+  program: WebGLProgram;
+  uniform: (name: string) => WebGLUniformLocation | null;
+}
+
+interface SimulationState {
+  buffers: { texture: WebGLTexture; framebuffer: WebGLFramebuffer }[];
+  current: number;
+  age: number;
+}
+
+function compileProgram(gl: WebGL2RenderingContext, fragmentSource: string): Program {
+  const program = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, PATTERN_VERTEX_SHADER],
+    [gl.FRAGMENT_SHADER, fragmentSource],
+  ] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error("Could not create a shader");
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader) ?? "Shader did not compile");
+    }
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    throw new Error(gl.getProgramInfoLog(program) ?? "Shader program did not link");
+  }
+  const cache = new Map<string, WebGLUniformLocation | null>();
+  return {
+    program,
+    uniform: (name) => {
+      if (!cache.has(name)) cache.set(name, gl.getUniformLocation(program, name));
+      return cache.get(name) ?? null;
+    },
+  };
+}
+
+function setSimulationFilter(
+  gl: WebGL2RenderingContext,
+  state: SimulationState,
+  filter: number
+): void {
+  for (const { texture } of state.buffers) {
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  }
+}
+
+function uploadSimulation(
+  gl: WebGL2RenderingContext,
+  sim: PatternSimulation,
+  state: SimulationState
+): void {
+  const data = sim.initialState();
+  // Premultiplied alpha would zero the state (alpha is 0), so the simulation would start empty.
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  for (const { texture, framebuffer } of state.buffers) {
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, sim.size, sim.size, 0, gl.RGBA, gl.FLOAT, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  state.age = 0;
+}
+
+/** Runs `steps` simulation steps, each reading one texture and writing the other. */
+function runSimulationSteps(
+  gl: WebGL2RenderingContext,
+  state: SimulationState,
+  steps: number
+): void {
+  for (let i = 0; i < steps; i++) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, state.buffers[1 - state.current].framebuffer);
+    gl.bindTexture(gl.TEXTURE_2D, state.buffers[state.current].texture);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    state.current = 1 - state.current;
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  state.age += steps;
+}
+
+function createSimulationState(
+  gl: WebGL2RenderingContext,
+  sim: PatternSimulation
+): SimulationState {
+  const state: SimulationState = {
+    buffers: [0, 1].map(() => ({
+      texture: gl.createTexture(),
+      framebuffer: gl.createFramebuffer(),
+    })),
+    current: 0,
+    age: 0,
+  };
+  uploadSimulation(gl, sim, state);
+  return state;
+}
+
+function setPatternUniforms(
+  gl: WebGL2RenderingContext,
+  { uniform }: Program,
+  u: PatternUniforms & { width: number; height: number }
+): void {
+  gl.uniform2f(uniform("uRes"), u.width, u.height);
+  gl.uniform1f(uniform("uSpan"), u.span);
+  gl.uniform1f(uniform("T"), u.time);
+  gl.uniform1f(uniform("A"), u.a);
+  gl.uniform1f(uniform("B"), u.b);
+}
+
+/** Creates the shared renderer, or `null` when the browser has no WebGL2. */
+export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
+  const hidden = document.createElement("canvas");
+  const gl = hidden.getContext("webgl2", {
+    antialias: false,
+    alpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: "high-performance",
+  });
+  if (!gl) return null;
+  const supportsSimulation = !!(
+    gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float")
+  );
+  const programs = new Map<string, Program>();
+  const simulations = new Map<string, SimulationState>();
+  // Phones drop the GPU context in the background; after it comes back, rebuild everything.
+  hidden.addEventListener("webglcontextlost", (event) => event.preventDefault());
+  hidden.addEventListener("webglcontextrestored", () => {
+    programs.clear();
+    simulations.clear();
+  });
+
+  const programFor = (key: string, source: () => string): Program => {
+    const found = programs.get(key) ?? compileProgram(gl, source());
+    programs.set(key, found);
+    return found;
+  };
+
+  const simulationFor = (pattern: GpuPattern): SimulationState | null => {
+    if (!pattern.simulation || !supportsSimulation) return null;
+    const state = simulations.get(pattern.id) ?? createSimulationState(gl, pattern.simulation);
+    simulations.set(pattern.id, state);
+    return state;
+  };
+
+  const stepSimulation = (pattern: GpuPattern, steps: number, values: PatternValues): void => {
+    const sim = pattern.simulation;
+    const state = simulationFor(pattern);
+    if (!sim || !state) return;
+    const { program, uniform } = programFor(`${pattern.id}:step`, () =>
+      buildSimulationFragmentShader(sim.stepGlsl)
+    );
+    gl.useProgram(program);
+    gl.activeTexture(gl.TEXTURE1);
+    setSimulationFilter(gl, state, gl.NEAREST);
+    gl.uniform1i(uniform("uSim"), 1);
+    gl.uniform1f(uniform("A"), values.a);
+    gl.uniform1f(uniform("B"), values.b);
+    gl.viewport(0, 0, sim.size, sim.size);
+    runSimulationSteps(gl, state, steps);
+  };
+
+  /** Binds the latest simulation state, smoothed, for the pattern's `col` to read. */
+  const bindSimulationForDisplay = (pattern: GpuPattern, program: Program): void => {
+    const state = simulationFor(pattern);
+    if (!state) return;
+    gl.activeTexture(gl.TEXTURE1);
+    setSimulationFilter(gl, state, gl.LINEAR);
+    gl.bindTexture(gl.TEXTURE_2D, state.buffers[state.current].texture);
+    gl.uniform1i(program.uniform("uSim"), 1);
+    gl.activeTexture(gl.TEXTURE0);
+  };
+
+  const draw = (canvas: HTMLCanvasElement, pattern: GpuPattern, u: PatternUniforms): void => {
+    const { width, height } = canvas;
+    if (!width || !height) return;
+    hidden.width = Math.max(hidden.width, width);
+    hidden.height = Math.max(hidden.height, height);
+    const program = programFor(pattern.id, () => buildPatternFragmentShader(pattern.glsl));
+    gl.useProgram(program.program);
+    gl.viewport(0, 0, width, height);
+    setPatternUniforms(gl, program, { ...u, width, height });
+    bindSimulationForDisplay(pattern, program);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // WebGL's origin is bottom-left: the picture sits in the bottom rows of the hidden canvas.
+    canvas
+      .getContext("2d")
+      ?.drawImage(hidden, 0, hidden.height - height, width, height, 0, 0, width, height);
+  };
+
+  return {
+    draw,
+    stepSimulation,
+    resetSimulation: (pattern) => {
+      const state = simulations.get(pattern.id);
+      if (pattern.simulation && state) uploadSimulation(gl, pattern.simulation, state);
+    },
+    simulationAge: (pattern) => simulations.get(pattern.id)?.age ?? 0,
+    supportsSimulation,
+  };
+}
+
+let shared: Webgl2PatternRenderer | null | undefined;
+
+/** The page-wide renderer, created on first use (`null` without WebGL2). */
+export function getSharedPatternRenderer(): Webgl2PatternRenderer | null {
+  if (shared === undefined) shared = createWebgl2PatternRenderer();
+  return shared;
+}
