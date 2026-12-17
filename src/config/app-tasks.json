@@ -8,10 +8,5 @@
     "title": "L-system trees and bushes for the branching pattern",
     "description": "Grammar mode for recursive-branching: bracketed turtle grammar, radius taper, leaf symbol that exports leaf attachment transforms; bush and tree presets; sliders turn angle and generations (idea from jysandy.github.io/posts/procedural-trees; author code unlicensed, write our own). Owner-approved 2026-12-17; thread lap lsystem-branching.",
     "status": "in-progress"
-  },
-  {
-    "title": "Update the git-workflow rule: main no longer requires status checks",
-    "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
-    "status": "to-do"
   }
 ]

@@ -123,7 +123,7 @@ Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT ta
 
 Every mode: agents never commit or push to `main` (a Claude Code hook enforces it).
 
-**Model C:** no `develop`. Protect `main` (PR + required `test` and `pr-title` checks), set squash-only merges and allow auto-merge — see the table row **fork setup**.
+**Model C:** no `develop`. Protect `main` (PR + `non_fast_forward` + `deletion`; no required status checks — merge only on green `test` and `pr-title`, table row **`main` ruleset**), set squash-only merges and allow auto-merge — see the table row **fork setup**.
 
 **Model A / B:** create `develop` once:
 
@@ -250,7 +250,7 @@ This project uses **GTS**, **ESLint**, and **Prettier** together for code qualit
 
 This starter targets **Cloudflare Workers** with static assets, deployed via **Workers Builds** (push-to-deploy). GitHub is the **CI/quality gate only** — it never deploys, and no `CLOUDFLARE_API_TOKEN` secret is needed.
 
-- **GitHub:** runs `ci.yml`; rulesets per mode (table rows **`main` ruleset** / **`develop` ruleset**). Under Model C, `main` requires a PR plus green `test` and `pr-title` checks; release-please opens release PRs.
+- **GitHub:** runs `ci.yml`; rulesets per mode (table rows **`main` ruleset** / **`develop` ruleset**). Under Model C, `main` requires a PR, and agents merge only on green `test` and `pr-title` (dispatched by hand in this repo); release-please opens release PRs.
 - **Cloudflare Workers Builds:** builds and deploys on push — `main` → production, every other branch → its own preview (Model A/B: `develop` is the stable staging preview).
 
 To connect a fork:

@@ -171,6 +171,12 @@
     "outcome": "Supabase wording removed from the ten protected harness files with owner consent (PR 7)."
   },
   {
+    "title": "Update the git-workflow rule: main no longer requires status checks",
+    "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
+    "status": "done",
+    "outcome": "git-workflow.md main ruleset row updated with owner consent (PR 9). Left: onboarding.md Ruleset confirmation gate still expects required checks (protected, template file)."
+  },
+  {
     "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
     "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
     "status": "done",
