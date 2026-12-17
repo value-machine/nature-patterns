@@ -16,7 +16,7 @@ import { constantName } from "@/features/nature-patterns/pattern-export/services
 /** GLSL ES 3.00 built-in functions and constructors the patterns may call. */
 const GLSL_BUILTINS = new Set(
   (
-    "abs acos asin atan ceil clamp cos cross distance dot exp exp2 floor fract inversesqrt length " +
+    "abs acos asin atan ceil clamp cos cross distance dot exp exp2 floor fract fwidth inversesqrt length " +
     "log log2 max min mix mod normalize pow reflect round sign sin smoothstep sqrt step tan " +
     "texture texelFetch textureSize float int vec2 vec3 vec4 ivec2 mat2 mat3 for if while return"
   ).split(" ")

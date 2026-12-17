@@ -9,6 +9,7 @@ import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-di
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
+import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
@@ -25,6 +26,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   poissonDiscPattern,
   phyllotaxisPattern,
   causticsPattern,
+  crownCanopyPattern,
   windWavesPattern,
   sandRipplesPattern,
   rainRingsPattern,
@@ -75,6 +77,7 @@ export function formatSliderValue(value: number, slider: PatternSlider): string 
 /** The "What it costs" line for a pattern; `cpuMs` is the time `make` just took on this device. */
 export function describePatternCost(pattern: NaturePattern, cpuMs: number | null): string {
   if (pattern.kind === "gpu") {
+    if (pattern.costNote) return pattern.costNote;
     if (pattern.simulation) {
       return `About ${pattern.simulation.stepMs.toFixed(2)} thousandths of a second per step, plus ${pattern.gpuMs.toFixed(2)} to show it. Standing still, it only needs storing.`;
     }
