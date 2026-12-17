@@ -214,7 +214,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "rolling swell; sharp crests when points circle",
         where: "frame",
         weight: 1,
-        live: false,
+        live: true,
       },
       {
         name: "FFT ocean",

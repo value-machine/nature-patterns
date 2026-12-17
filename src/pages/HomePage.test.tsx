@@ -5,11 +5,11 @@ import { HomePage } from "./HomePage";
 import { renderWithProviders } from "tests/test-utils";
 
 describe("HomePage", () => {
-  it("should show twelve pattern buttons when the page opens", () => {
+  it("should show thirteen pattern buttons when the page opens", () => {
     renderWithProviders(<HomePage />);
 
     const grid = screen.getByRole("group", { name: "Patterns" });
-    expect(grid.querySelectorAll("button")).toHaveLength(12);
+    expect(grid.querySelectorAll("button")).toHaveLength(13);
     expect(
       screen.getByRole("heading", { level: 2, name: "Cracked mud, scales, foam" })
     ).toBeInTheDocument();

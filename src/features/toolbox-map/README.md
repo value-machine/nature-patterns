@@ -17,5 +17,5 @@ The second view (`/toolbox`): a map of 54 methods games use to make nature from 
 
 ## Decisions
 
-- Methods marked `live` match a pattern in `nature-patterns`; keep them in step when a pattern is added.
+- Methods marked `live` match a pattern in `nature-patterns`; keep them in step when a pattern is added ("Sums of sines and Gerstner waves" → `wind-waves`).
 - Game-specific marks from the source explainer ("in Merantau") were dropped; the app is game-neutral.

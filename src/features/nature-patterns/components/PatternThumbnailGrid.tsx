@@ -7,7 +7,7 @@ interface PatternThumbnailGridProps {
   onSelect: (id: string) => void;
 }
 
-/** Twelve thumbnails: 3 across on a phone, 4 on a tablet, 6 on a wide screen. */
+/** The thumbnails: 3 across on a phone, 4 on a tablet, 6 on a wide screen. */
 export const PatternThumbnailGrid = ({
   patterns,
   selectedId,

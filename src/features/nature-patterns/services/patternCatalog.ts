@@ -9,6 +9,7 @@ import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-di
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
+import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
@@ -24,6 +25,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   poissonDiscPattern,
   phyllotaxisPattern,
   causticsPattern,
+  windWavesPattern,
   sandRipplesPattern,
   rainRingsPattern,
   ridgedMountainsPattern,
