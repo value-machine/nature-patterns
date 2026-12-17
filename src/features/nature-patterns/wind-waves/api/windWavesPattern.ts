@@ -13,8 +13,8 @@ export const windWavesPattern: GpuPattern = {
   animated: true,
   /** Estimated, not measured: 2–5× caustics and ridges in a software renderer (lap wind-waves-pattern D4). */
   gpuMs: 0.7,
-  a: { label: "Crest sharpness", min: 1, max: 32, initial: 16, step: 1 },
-  b: { label: "Wind spread", min: 0, max: 1, initial: 0.2 },
+  a: { label: "Crest sharpness", min: 1, max: 32, initial: 24, step: 1 },
+  b: { label: "Wind spread", min: 0, max: 1, initial: 0.73 },
   presets: [
     { label: "Long swell", a: 2, b: 0.08 },
     { label: "Choppy cross sea", a: 24, b: 0.9 },

@@ -12,6 +12,7 @@ Updated: 2026-12-17
 | D2 | Sliders | closed | A = crest sharpness (scales the 16 in the sharpness formula), B = wind spread (σ of the direction spread) | loop-refine | Task names both; the renderer has two slider slots |
 | D3 | Random directions | closed | Hash of the wave index, turned Gaussian (Box–Muller), so GLSL needs no array | loop-plan | Same picture live and copied |
 | D6 | Pattern count in copy; lone 13th tile | closed | No count in any copy ("Patterns from nature"); grid left as is | orchestrator | More patterns are coming; the vision treats twelve as the first version's size. Tests keep exact counts |
+| D7 | Default sliders | closed | Crest sharpness 24, wind spread 0.73 (also the thumbnail) | owner (Change verdict, round 2, via orchestrator) | "Looks more like waves"; replaces the post's 16 / 0.2. Presets unchanged |
 
 
 ## Build notes

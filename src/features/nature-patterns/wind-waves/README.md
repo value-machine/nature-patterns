@@ -32,8 +32,8 @@ By hand: paste `GLSL_NOISE` and then the pattern's `glsl` above your own `main`,
 
 Uniforms it reads:
 
-- `A` = crest sharpness, 1–32 (start 16)
-- `B` = wind spread, 0–1 (start 0.2)
+- `A` = crest sharpness, 1–32 (start 24)
+- `B` = wind spread, 0–1 (start 0.73)
 - `T` — seconds; this pattern moves with `T`
 
 For real swell on a mesh, call `sea(position.xz)` in the vertex shader too and lift each vertex by its `x` (height); the slope in `yz` gives the normal. The eye and sun directions in `col` are fixed for a top-down view: in 3D, use the real view and light vectors.
