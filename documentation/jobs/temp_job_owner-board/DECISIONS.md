@@ -1,0 +1,10 @@
+# Decisions — owner-board
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope | closed | Every owner ask goes on the board where artifacts exist: decisions (Stop 1, true ties, stop-list items, protected-file consent, lessons gate), owner-only jobs and tests; chat carries status and the `Open: X decisions, Y tests · <url>` line. Without artifacts the question tool and chat stay; an answer in chat always counts | owner ("all gaps, decisions too") | Supersedes standing-board D1's "questions only when parked or visual" and the rule's "consent is asked in chat" (merge-is-pass D3 keeps: a Pass or merge never approves a protected change) |
+| D2 | Rename | closed | `Test board · <repo>` → `Owner board · <repo>`; files `owner-board.md`, `owner-board-page.md`; "visual question" → "visual decision" | agent (code-style F1, F4) | Named for its role now that it holds decisions and jobs. No board existed yet, so no data or link moves. History (decision log, changelog, archive) keeps the old name |
+| D3 | Board URL in the repo | closed | Not recorded; sessions find it by title with `Artifact list` | agent | clear-winner: the repo is a template, so a stored URL would point every fork at the template owner's private board; the title lookup already works per repo |
+| D4 | Card shapes | closed | `cards/<id>`: `<lap>` for a PR card, `<lap>--<what>` for `kind: decision` / `job`, `backlog--<what>` before a lap exists; entries carry `card`; new entry kind `done`; `outcome: moot: …` and `answered in chat: …` | agent | Keeps one writer per record (standing-board D2): a lap can hold a PR card and a consent card at once without sharing a document |
+| D5 | Open count on the page | closed | Counts cards with `state: ready` per tab, same as the chat Open line | agent | One definition for both surfaces |
+| D6 | Send queue | closed | The page keeps unsent entries in memory and mirrors them to browser storage | agent | Found in the smoke test: with storage blocked the old page dropped the answer silently |

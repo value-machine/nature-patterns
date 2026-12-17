@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Path-scope src-only guidance into its own rule",
+    "description": "Context-cost audit follow-up (R10): move src-only guidance (architecture code placement and edge-case placement, code-style TypeScript and styling, debugging API troubleshooting) out of always-on rules into a rule with paths: [\"src/**\"], saving about 1.7k tokens on non-src tasks. Keep the folder meanings in architecture.md § Folder structure. Protected files: owner consent per edit. Result: merged in PR #86 (.claude/rules/app-code.md with paths: src/**; always-on rules 43,793 → 37,656 bytes).",
+    "status": "done"
+  },
+  {
+    "title": "Capture app errors to the database",
+    "description": "Global window error and unhandledrejection handler, error boundary reporting, and the existing logError path, all writing through the deduplicating upsert from the signals backend task. Tag each error with the environment (local, staging, production). Depends on: Signals backend task. Result: merged in PR #28 (src/features/error-reporting; live on production).",
+    "status": "done"
+  },
+  {
+    "title": "Signals backend: error logs, feedback and bugs tables",
+    "description": "Add supabase/migrations with error_logs (clustered by hash, upsert_error_log function), app_feedback and bugs tables, RLS, and a db:push-staging script, so the signal adapter in .agents/skills/loop-backlog/references/signal-adapter.md has data to read. Forks get this by default. Admin = a role claim in the user's auth app_metadata (never user_metadata, which users can edit); admins and local dev can read, signed-in users can insert their own rows. Test it on a scratch Postgres, then apply it to the project; with isolated staging, staging first and production after merge. Result: merged in PR #27 (tables, upsert_error_log, RLS; Google sign-in and production build verified; one shared Supabase project by default, D10).",
+    "status": "done"
+  },
+  {
+    "title": "Onboarding states requirements, not methods",
+    "description": "Rewrite the onboarding gates and the seeded Supabase and hosting tasks so they state setup requirements (end state, why, how the agent verifies, who acts) instead of vendor click paths, and add the staging Supabase project requirement. Decisions: documentation/DOC_DECISION_LOG.md § onboarding-requirements. Result: merged in PR #26 (onboarding.md states requirements; Supabase and hosting requirement tables; signals epic queued).",
+    "status": "done"
+  },
+  {
+    "title": "Run the loop skill evals against the v0.42.0 baseline",
+    "description": "Deferred from the skill-loop rework (skill-loop D59) to save usage. Run the eval cases under .agents/skills/router/evals/ and .agents/skills/loop-*/evals/ (15 cases), once with the new skill and once with the v0.42.0 skills it replaced (baseline = commit a920c0d), using the skill-creator workflow or `claude plugin eval`. Report pass rates per skill, and fix the skills where the new version loses behavior. Context: documentation/DOC_DECISION_LOG.md § skill-loop. Result: 45/45 graders passed on new skills vs 39/45 on v0.42.0 baseline (composer-2.5); 0 regressions.",
+    "status": "done"
+  },
+  {
+    "title": "Show the harness overview on the app's home page and README",
+    "description": "Publish the designed harness flowchart as an app route (/harness) built from kit components and the bronze theme tokens, with a PNG preview (public/harness-overview.png). Show a welcome card on the home page so visitors on the preview URL and on a fresh first run see it, and put the image at the top of README.md so people arriving from GitHub or Google see it. Result: merged in PR #32 (src/features/harness-overview, route /harness, public/harness-overview.png).",
+    "status": "done"
+  },
+  {
+    "title": "Fix Google sign-in returning to the wrong site with a PKCE error",
+    "description": "Seen on the production site after signing in with Google from a preview: 'PKCE code verifier not found in storage'. Supabase auth logs show the sign-in started on the preview origin, Supabase redirected to the Site URL (production) because the app's bare-origin redirect address did not match the '/**' allow-list pattern, and production then failed with bad_code_verifier. The app also exchanges the code twice (supabase-js does it during client init, then the callback hook again), which would show a false error even when sign-in works. Decisions: documentation/DOC_DECISION_LOG.md § google-signin-return. Result: merged in PR #29 (0817eac, fix(auth): return Google sign-in to the app root and skip a redundant code exchange).",
+    "status": "done"
+  },
+  {
+    "title": "Orchestrator for parallel laps",
+    "description": "An optional orchestrator role (skill) the owner talks to: it owns the backlog and task state, watches the app vision, runs several laps at once in separate threads, relays questions between threads and the owner, and verifies and merges their work. Backlog/state work moves out of the per-lap loop into it. With one task, the plain loop runs without it. Keep the instructions lean: name outcomes, not procedure.",
+    "status": "done"
+  },
+  {
+    "title": "Deny reading nested secrets files",
+    "description": "Widen .claude/settings.json permissions.deny from root-only ./.env* and ./.dev.vars* to recursive **/ patterns so nested secrets (e.g. supabase/functions/.env) are never read or sent to the model provider; .env.example stays readable via a negated deny rule. From the Claude Code video-lessons review.",
+    "status": "done"
+  },
+  {
+    "title": "Replace architecture.md folder tree with pointer and folder meanings",
+    "description": "The src/ tree in .claude/rules/architecture.md § Folder structure had drifted (listed routes/ store/ lib/ that do not exist, missed whitelisted api/ and shared/config/) and duplicated ARCHITECTURE.md. Replaced with a pointer to ls src/, projectStructure.config.cjs, pnpm validate:structure and ARCHITECTURE.md, keeping four one-line folder meanings the tools cannot express. From the Claude Code video-lessons review (option B, owner-approved).",
+    "status": "done"
+  },
+  {
+    "title": "Feedback hooks: lint after edit, type-check before turn end",
+    "description": "Claude Code hooks replace remember-to-run instructions: a PostToolUse hook runs ESLint --fix on each edited .ts/.tsx file and returns remaining errors to the agent; a Stop hook runs type-check when TypeScript files changed and blocks the turn end once per failing state. Shared hook-input reader in scripts/hook-input.cjs; push-safety.md lint paragraph trimmed. From the Claude Code video-lessons review (owner picked both, Stop hook type-check only).",
+    "status": "done"
+  },
+  {
+    "title": "Context-cost audit: slim always-on rules",
+    "description": "meta-audit-harness context-cost lens (R1-R9): moved Model A/B promote and PR procedures from git-workflow.md into loop-ship references, cut Related Rules footers (DOC_RULES_INDEX is SSOT), moved Windows-only shell text to documentation/DOC_WINDOWS_SHELL.md, and trimmed testing, agent-behavior, code-style and architecture to pointers. Always-on context about 17.6k to 14.5k tokens (-18%), no information lost (ledger in the lap folder). Follow-ups R10-R12 are separate backlog tasks. From the Claude Code video-lessons review.",
+    "status": "done"
+  },
+  {
+    "title": "No Pass question for laps the owner cannot test in the app",
+    "description": "Lesson from the first orchestrated run: Stop 2 asked Pass/Change/Drop on rule, skill and settings PRs whose preview looked like main, so the owner clicked blind. BRIEF.md now records an owner test (app or none); with none, loop-verdict merges on green CI without a question and posts one Watch for line; the earlier consent is the Pass (owner-test D1).",
+    "status": "done"
+  },
+  {
+    "title": "Adopt Compound Engineering learnings: fresh-eyes claim check in loop-refine",
+    "description": "Bring the strongest ideas from Every's Compound Engineering plugin (v3.38.2) into this harness. Comparison and candidate list: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. This lap is scoped with CE's ce-brainstorm method instead of loop-refine (owner request). Protected files (.agents/skills/**, .claude/rules/**): owner consent per change. Result: lap 1 (claim check in loop-refine) in PR #58; remaining pieces are separate backlog tasks.",
+    "status": "done"
+  },
+  {
+    "title": "Order lesson homes so the harness compounds",
+    "description": "From the compound-engineering comparison: meta-learn-lessons picks a lesson home by a cheapest-first ladder (check, path-scoped rule, always-on rule or skill edit, note in a home with a fixed reader), proves a new check fails on the defect, and tags each lesson repo-local or harness-general so harness lessons reach other forks through meta-write-adoption-guide. Protected files: owner consent given in chat.",
+    "status": "done"
+  },
+  {
+    "title": "Orchestrator test board for Stop 2",
+    "description": "loop-orchestrate keeps every PR waiting at Stop 2 on one private test board artifact (steps, owner ticks and notes, Pass / Change / Drop, messages) instead of restating test steps in chat. Owner picked verdicts on the board and gave consent for the loop-orchestrate, loop-verdict and agent-behavior edits in chat.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: one-piece-of-work check (from Compound Engineering)",
+    "description": "Before scoping, check whether a request bundles separately valuable outcomes; if so, propose the split and ask which one this lap owns (CE ce-brainstorm coherent-work gate). Adds a Stop 1 question only when a request bundles outcomes. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: loop-refine step 2 runs references/one-piece.md before drafting (lap one-piece-check).",
+    "status": "done"
+  },
+  {
+    "title": "Stronger skill evals (from Compound Engineering)",
+    "description": "Nine loop skills already have behavioral eval cases (.agents/skills/*/evals/, run by hand with meta-write-skill/scripts/run-evals.sh). Extend them with CE tests/skill-eval-cell/ lessons: grade the artifacts a run leaves, check reproducibility, cover the other 13 skills, and decide whether any eval runs in CI. Each run uses paid model calls: cost decision for the owner. Source: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. Follow-up lap of compound-engineering-adoption (D1). Protected files: owner consent. dropped: covered by existing skills (owner, 2026-11-24). Contract tests would freeze intentional skill changes that already need owner consent; testing a skill change is meta-write-skill step 5, and stale copies are found by the meta-audit-harness coherence lens.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: ready-for-planning check (from Compound Engineering)",
+    "description": "Before the restatement, check the brief is complete (no placeholders), consistent (no section contradicts another), focused (one work unit) and usable by loop-plan without inventing behavior (CE ce-brainstorm Ready for Planning Check). Agent-only. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
+    "status": "done"
+  },
+  {
+    "title": "Lesson refresh pass and sizing test (from Compound Engineering)",
+    "description": "The cheapest-form order landed in lap lesson-home-ladder (meta-learn-lessons home ladder). Remaining: a refresh pass that audits saved lessons (feature README lines, path-scoped rules, debug patterns) against the current code (CE ce-compound refresh), and CE's sizing test (build an unrequested safeguard only when a contract needs it, harm lands unnoticed, or adding it later is expensive) in loop-plan. Source: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. Follow-up lap of compound-engineering-adoption (D1). Protected files: owner consent. Result: meta-learn-lessons refresh job (references/refresh.md) and loop-plan fork-checklist § Sizing test, lap lesson-refresh-sizing.",
+    "status": "done"
+  },
+  {
+    "title": "loop-orchestrate: retitle a thread's task when it reports a split",
+    "description": "When a thread's loop-refine reports a split (loop-refine/references/one-piece.md § After the answer), loop-orchestrate step 3 Backlog retitles that task in app-tasks.json to the chosen piece and writes the other pieces; Set then renames the session. Review warning 6 from refine-ready-check (D6). Protected files: owner consent. Result: lap refine-progress-retitle.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: visible progress list (from Compound Engineering)",
+    "description": "Show the owner the refine steps as a task list while Stop 1 runs (CE ce-brainstorm workflow spine). Agent-only cost; useful only if the owner finds it helpful. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: lap refine-progress-retitle.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: silent pressure test (from Compound Engineering)",
+    "description": "Agent applies CE's product pressure test (evidence, who exactly, today's workaround, smallest version) to the draft brief itself and raises a question only when it changes scope. Asking these out loud would conflict with agent-behavior § When to ask: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: adopted as the intake check (loop-refine/references/intake-check.md), lap refine-intake-check.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: show alternatives for visible choices (from Compound Engineering)",
+    "description": "Show the owner the plausible directions for choices they would see in the app before a clear winner is picked (CE ce-brainstorm approaches). Evidence: harness-overview-page D1 was reversed at Stop 2. Changes the always-on asking rule: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: adopted as ready-check § 5 (alternatives named) and the fork-checklist visible-choice clause, lap refine-alternatives-check; no new asking reason.",
+    "status": "done"
+  }
+]
