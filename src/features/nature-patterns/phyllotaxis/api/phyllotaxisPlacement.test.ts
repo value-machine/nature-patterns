@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeLeaves } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
+import { placeLeaves } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPlacement";
 
 describe("placeLeaves", () => {
   it("should place each leaf at radius √i and angle i · turn when given a count", () => {

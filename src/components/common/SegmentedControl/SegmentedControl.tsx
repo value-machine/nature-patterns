@@ -10,6 +10,8 @@ export interface SegmentedControlProps<TValue extends string> {
   value: TValue;
   onValueChange: (value: TValue) => void;
   className?: string;
+  /** Names the group for screen readers when no visible label sits next to it. */
+  "aria-label"?: string;
 }
 
 /** Single-select row of toggle buttons (each a `button` with `aria-pressed`). */
@@ -18,9 +20,14 @@ export const SegmentedControl = <TValue extends string>({
   value,
   onValueChange,
   className,
+  "aria-label": ariaLabel,
 }: SegmentedControlProps<TValue>) => {
   return (
-    <div role="group" className={cn("flex w-full rounded-input border border-input", className)}>
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cn("flex w-full rounded-input border border-input", className)}
+    >
       {options.map((option) => {
         const selected = option.value === value;
         return (

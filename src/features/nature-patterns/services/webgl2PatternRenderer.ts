@@ -148,7 +148,7 @@ function setPatternUniforms(
   u: PatternUniforms & { width: number; height: number }
 ): void {
   gl.uniform2f(uniform("uRes"), u.width, u.height);
-  gl.uniform1f(uniform("uSpan"), u.span);
+  gl.uniform1f(uniform("SPAN"), u.span);
   gl.uniform1f(uniform("T"), u.time);
   gl.uniform1f(uniform("A"), u.a);
   gl.uniform1f(uniform("B"), u.b);

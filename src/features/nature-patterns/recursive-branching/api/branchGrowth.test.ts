@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { growBranches } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
+import { growBranches } from "@/features/nature-patterns/recursive-branching/api/branchGrowth";
 import { createSeededRandom } from "@/features/nature-patterns/services/seededRandom";
 
 describe("growBranches", () => {

@@ -6,8 +6,9 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Structure
 
-- `api/poissonDiscPattern.ts` — the algorithm (`placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`), the drawing used in the app, slider specs and texts.
-- `api/poissonDiscPattern.test.ts` — checks the maths.
+- `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.
+- `api/poissonDiscPlacement.test.ts` — checks the maths.
+- `api/poissonDiscPattern.ts` — the drawing used in the app, slider specs, texts and what the copy button adds (`copy`).
 
 ## Dependencies
 
@@ -16,7 +17,7 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 ## Copy it into a game
 
-Press **Show the real code → Copy code** in the app: you get this module's TypeScript plus the seeded random helper it imports. Keep `placeSpacedPoints` and drop the `draw` part: in a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
+Open **Copy the maths for your own project** in the app and press **Copy the maths**: you get plain TypeScript with no imports — the algorithm file (`api/poissonDiscPlacement.ts`), the seeded random helper when it needs one, the sliders as named constants as you set them, and a `placeTrees(width, height)` function that returns the same pieces the app draws (a test checks this). In a game you place meshes or sprites at the returned positions instead of painting a canvas. It has no browser or WebGL dependency, so it also runs in a worker or on a server.
 
 ### Bake once or run every frame?
 

@@ -67,7 +67,7 @@ export const NaturePatternsView = () => {
             onTogglePause={playground.togglePause}
           />
           <PatternDetails pattern={pattern} cost={stage.cost} />
-          <PatternCodePanel pattern={pattern} />
+          <PatternCodePanel pattern={pattern} values={values} />
         </div>
       </section>
     </div>

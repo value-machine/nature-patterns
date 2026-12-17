@@ -29,7 +29,7 @@ A game maker who builds several games keeps needing natural-looking surfaces and
 
 ## North-star goals
 
-- **Copyable:** any pattern can be moved into a three.js or plain WebGL game by copying one module (or pressing "Copy code") and reading its README.
+- **Copyable:** any pattern can be moved into a three.js or plain WebGL game by pressing "Copy the maths" (self-contained GLSL, a three.js material or plain TypeScript at the current slider values) or by copying one module and reading its README.
 - **Growable:** adding a pattern means adding one folder under `src/features/nature-patterns/` and one line in the catalog.
 
 ---

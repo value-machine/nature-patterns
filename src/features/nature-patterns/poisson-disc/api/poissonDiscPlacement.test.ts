@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeSpacedPoints } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
+import { placeSpacedPoints } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPlacement";
 import { createSeededRandom } from "@/features/nature-patterns/services/seededRandom";
 
 describe("placeSpacedPoints", () => {

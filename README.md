@@ -1,6 +1,6 @@
 # nature-patterns
 
-Twelve live procedural nature patterns to play with and copy into games: clouds and fog, mountain ridges, swirled stone, cracked mud, sand ripples, light nets under water, rain rings, currents, reaction-diffusion spots, trees that keep their distance, leaf spirals and branching. Each has two sliders, presets where they help, why it looks natural, what it costs, what it is good for in a game, and its real code behind a copy button. A second view (`/toolbox`) maps 54 procedural methods for nature in games.
+Twelve live procedural nature patterns to play with and copy into games: clouds and fog, mountain ridges, swirled stone, cracked mud, sand ripples, light nets under water, rain rings, currents, reaction-diffusion spots, trees that keep their distance, leaf spirals and branching. Each has two sliders, presets where they help, why it looks natural, what it costs, what it is good for in a game, and its maths behind a copy button: self-contained GLSL, a three.js material or plain TypeScript, at the slider values you chose. A second view (`/toolbox`) maps 54 procedural methods for nature in games.
 
 - **One module per pattern:** `src/features/nature-patterns/<pattern>/` — its `api/<name>Pattern.ts` holds the GLSL (or the processor algorithm), slider spec and texts; its `README.md` says how to copy it into a three.js or plain WebGL game (uniforms, bake once or run every frame).
 - **Shared pieces:** a GLSL noise library (`services/glslNoise.ts`) and one raw WebGL2 renderer (`services/webgl2PatternRenderer.ts`): a single hidden context draws every pattern and copies it into the visible canvases. No graphics library.
@@ -27,13 +27,13 @@ A production-ready harness (boilerplate + agent harness) for building React appl
 
 ## Tech stack (pinned in `package.json`)
 
-| Area | Version |
-|------|---------|
-| Runtime / UI | React 19, Tailwind CSS 4 + shadcn/ui (Radix, lucide-react), React Router 7 |
-| Build | Vite 8, TypeScript 6 |
-| Data | TanStack Query 5, Supabase JS 2 |
-| Quality | ESLint 10, Vitest 4, Prettier 3, dependency-cruiser 17 |
-| Agent onboarding | Root `AGENTS.md` (see [ARCHITECTURE.md](./ARCHITECTURE.md)) |
+| Area             | Version                                                                    |
+| ---------------- | -------------------------------------------------------------------------- |
+| Runtime / UI     | React 19, Tailwind CSS 4 + shadcn/ui (Radix, lucide-react), React Router 7 |
+| Build            | Vite 8, TypeScript 6                                                       |
+| Data             | TanStack Query 5, Supabase JS 2                                            |
+| Quality          | ESLint 10, Vitest 4, Prettier 3, dependency-cruiser 17                     |
+| Agent onboarding | Root `AGENTS.md` (see [ARCHITECTURE.md](./ARCHITECTURE.md))                |
 
 ## Prerequisites
 
@@ -78,11 +78,13 @@ pnpm format:check
 #### Editor Integration
 
 **Recommended:** Configure VS Code/Cursor to:
+
 - Format on save using Prettier
 - Show ESLint errors in real-time
 - Install the ESLint and Prettier extensions
 
 **If you see many linting errors after cloning:**
+
 - Run `pnpm format` to auto-fix formatting issues
 - Run `pnpm lint:fix` to auto-fix linting issues
 
@@ -116,11 +118,11 @@ pnpm install
 
 Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT table in `.claude/rules/git-workflow.md` § Mode behavior table. The onboarding gates (`.agents/skills/loop-backlog/references/onboarding.md`) walk the setup.
 
-| Mode | Daily work | Production | Config |
-|------|------------|------------|--------|
-| **Model C** (default — Claude Code defaults) | any branch (one per task / worktree session) → squash PR → `main` | you merge the PR | `"mode": "model-c"` |
-| **Model A** (feature branches + `develop`) | `feature/*` → squash PR → `develop` | **Promote to production** (ff `main` ← `develop`) | `"mode": "model-a"` |
-| **Model B** (direct `develop`) | commit/push on `develop` | **Promote to production** | `"mode": "model-b"` |
+| Mode                                         | Daily work                                                        | Production                                        | Config              |
+| -------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------- | ------------------- |
+| **Model C** (default — Claude Code defaults) | any branch (one per task / worktree session) → squash PR → `main` | you merge the PR                                  | `"mode": "model-c"` |
+| **Model A** (feature branches + `develop`)   | `feature/*` → squash PR → `develop`                               | **Promote to production** (ff `main` ← `develop`) | `"mode": "model-a"` |
+| **Model B** (direct `develop`)               | commit/push on `develop`                                          | **Promote to production**                         | `"mode": "model-b"` |
 
 Every mode: agents never commit or push to `main` (a Claude Code hook enforces it).
 
@@ -173,7 +175,7 @@ Or work through the dev task backlog at `/tasks` yourself (or edit `src/config/a
 
 - [ ] The dev server was restarted after the change (`pnpm dev`)
 - [ ] `/login` shows the sign-in panel and a sign-in works
-- [ ] *Google sign-in, if you want it:* a Google OAuth client allows Supabase's callback URL. Requirements: [DOC_SUPABASE_GOOGLE_OAUTH.md](./documentation/DOC_SUPABASE_GOOGLE_OAUTH.md)
+- [ ] _Google sign-in, if you want it:_ a Google OAuth client allows Supabase's callback URL. Requirements: [DOC_SUPABASE_GOOGLE_OAUTH.md](./documentation/DOC_SUPABASE_GOOGLE_OAUTH.md)
 
 With the Supabase connector connected, your agent reads these values from your project itself; without it, the agent tells you which page shows them. (`VITE_SUPABASE_ANON_KEY` still works as the older name for the key.)
 
@@ -224,25 +226,28 @@ For detailed installation instructions, see the [Quick Start Guide](#quick-start
 
 The app runs without Supabase. Set it up anytime: ask your agent, or follow [Step 5 § Supabase](#supabase-sign-in-and-database-optional-).
 
-
 ### Troubleshooting
 
 **Dev task backlog not visible?**
+
 - `/tasks` is dev-only — use the floating button when running `pnpm dev`
 - Production builds show an info message instead of the task list
 
 **Supabase connection failing?**
+
 - Verify your credentials are correct (check for typos)
 - Ensure your `.env` file is in the project root (not in `src/`)
 - Make sure you've restarted the dev server after creating `.env`
 - Check that your Supabase project is active and not paused
 
 **Environment variables not working?**
+
 - Vite requires environment variables to start with `VITE_`
 - Restart the dev server after changing `.env` file
 - Don't commit `.env` to git (it should be in `.gitignore`)
 
 **TypeScript errors during installation or when running `pnpm dev`?**
+
 - TypeScript compilation errors are normal and won't prevent the app from running
 - Vite handles TypeScript transpilation on the fly for the dev server
 - These errors are typically related to type definitions in node_modules and can be ignored during development
@@ -271,11 +276,13 @@ This project uses **GTS**, **ESLint**, and **Prettier** together for code qualit
 - **Prettier** - Formats code automatically for consistency
 
 **Quick Start:**
+
 - Format code: `pnpm format`
 - Check for issues: `pnpm lint`
 - Auto-fix issues: `pnpm lint:fix`
 
 **Editor Setup:**
+
 - Configure your editor to format on save using Prettier
 - ESLint will provide real-time feedback in your IDE
 - See [ARCHITECTURE.md](./ARCHITECTURE.md#code-quality-tools) for detailed documentation
@@ -345,10 +352,12 @@ src/
 See **[documentation/DOC_TESTING.md](./documentation/DOC_TESTING.md)** for runners, file placement, naming, shared utilities, and examples.
 
 Tests use Vitest and React Testing Library. Example tests are included for:
+
 - Service functions (unit tests)
 - React components (component tests)
 
 Run tests:
+
 ```bash
 pnpm test
 pnpm test:classify   # classifier + executor unit tests
@@ -360,6 +369,7 @@ pnpm test:staged:live # run the same tests as pre-commit without committing
 ## CI/CD
 
 GitHub Actions workflow runs on every push/PR:
+
 - Type checking
 - Linting
 - Format checking
@@ -375,4 +385,3 @@ See [documentation/DOC_CONTRIBUTING.md](./documentation/DOC_CONTRIBUTING.md) for
 3. **Documentation index** – [documentation/DOC_INDEX.md](./documentation/DOC_INDEX.md) for all docs
 4. Ensure all checks pass (`pnpm lint`, `pnpm format:check`, `pnpm test:classify`, `pnpm test:run`, `pnpm validate:version-sync`)
 5. Update CHANGELOG.md for significant changes
-
