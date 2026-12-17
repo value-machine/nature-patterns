@@ -28,7 +28,7 @@ Pre-commit and `pnpm test:staged(:live)` are fast feedback, **not** merge-safe; 
 This repo is **not** test-first by default: add meaningful automated tests **alongside** implementation when the plan or § What to test and how applies.
 
 - **Use TDD (red → green → refactor)** for pure functions, parsers, classifiers and algorithms, deterministic tooling under `scripts/`, and regression-prone logic whose expected output is known from specs, fixtures or shipped sibling code.
-- **Not by default** for UI flows, kit components and layout (browser validation, the phase gates in `loop-build`), for Supabase RLS, auth and Edge Functions (manual, § Edge Functions testing), or while the spec is still ambiguous (`.agents/skills/loop-refine/SKILL.md`).
+- **Not by default** for UI flows, kit components and layout (browser validation, the phase gates in `loop-build`), for database policies, auth and Edge Functions (manual, § Edge Functions testing), or while the spec is still ambiguous (`.agents/skills/loop-refine/SKILL.md`).
 
 Cross-link: `.agents/skills/loop-plan/SKILL.md` § Steps 5 (acceptance test first).
 
@@ -36,7 +36,7 @@ Cross-link: `.agents/skills/loop-plan/SKILL.md` § Steps 5 (acceptance test firs
 
 - **Colocate** unit tests: `Module.ts` → `Module.test.ts(x)` in the same folder. `tests/` holds shared setup only (`setup.ts`, `test-utils.tsx`, future `integration/`, `e2e/`) — not a mirror of `src/`.
 - **Mandatory name pattern:** `"should [expected behavior] when [condition]"` for Vitest `it()` and `scripts/*.test.cjs` `test()` names.
-- Shared helpers from `tests/test-utils`: `renderWithProviders`, `renderHookWithProviders`, `createDefaultAuthContextValue` (`documentation/DOC_TESTING.md` § Shared utilities).
+- Shared helpers from `tests/test-utils`: `renderWithProviders`, `renderHookWithProviders` (`documentation/DOC_TESTING.md` § Shared utilities).
 
 ## Edge Functions testing
 

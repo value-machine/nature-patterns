@@ -14,7 +14,7 @@ Branch strategy, pull requests, and production. Everything that differs by mode 
 | **commit timing** | `loop-ship` commits on its own once `loop-check` passes (skill-loop D25) |
 | **version source** | release-please release PR built from conventional PR titles; no per-PR bump |
 | **CI watcher** | Claude Code desktop PR monitor / Auto-fix (no `gh run watch`) |
-| **staging** | per-PR preview URL; Supabase is one shared project until the app has real users, then an isolated staging (see `documentation/DOC_CLOUDFLARE_WORKERS.md` § Staging backend) |
+| **staging** | per-PR preview URL; no backend (if one is added, its staging model: `documentation/DOC_CLOUDFLARE_WORKERS.md` § Staging backend) |
 | **Stop 2 surface** (owner test before production, skill-loop D47) | the PR preview, before merge |
 | **production** | the owner's Pass at Stop 2 → `loop-ship` merges the PR (or the owner merges / uses the per-PR auto-merge toggle); a lap with no owner test merges on green CI (`loop-verdict` step 0) |
 | **"land on main / promote / release" means** | merge the PR — **never** dispatch promote |
