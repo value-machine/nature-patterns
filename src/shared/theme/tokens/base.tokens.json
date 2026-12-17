@@ -32,7 +32,7 @@
     },
     "button-radius": {
       "$value": "{shape.radius}",
-      "$description": "Plate buttons: follow the base radius."
+      "$description": "Buttons follow the base radius."
     }
   },
   "spacing": {

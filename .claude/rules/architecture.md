@@ -41,7 +41,7 @@ Allowed paths: `projectStructure.config.cjs`; check a new one with `pnpm validat
 - `shared/` — reused by 2+ features.
 - `layouts/` — app shell; may compose features.
 
-Backend: Supabase Edge Functions in `supabase/functions/<name>/index.ts` (shared code in `_shared/`); other runtimes in `cloud-functions/<service>/` (see `.claude/rules/cloud-functions.md`).
+Backend: none in this app; a lap that adds one also whitelists its folder (protected). Convention: Supabase Edge Functions in `supabase/functions/<name>/index.ts` (shared code in `_shared/`); other runtimes in `cloud-functions/<service>/` (see `.claude/rules/cloud-functions.md`).
 
 **Path aliases (SSOT):** `@/*` → `src/*` is the only alias (`tsconfig.app.json`). Mirror the filesystem (`@/shared/utils/<module>`, `@/features/<feature>/hooks/<hook>`). No `../` parent imports, no bare aliases like `@shared`.
 

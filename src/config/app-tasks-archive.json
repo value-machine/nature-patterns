@@ -1,5 +1,35 @@
 [
   {
+    "title": "Remove the unused sign-in, database and error-reporting code",
+    "description": "Owner decision on the owner board (2026-12-17): delete it. Removes Supabase, auth, error reporting and their routes, docs and dependency; the top bar keeps only the theme button. Lap: documentation/jobs/temp_job_remove-unused-backend/. Result: removed in the remove-unused-backend lap.",
+    "status": "done"
+  },
+  {
+    "title": "Configure Supabase",
+    "description": "nature-patterns has no backend. Owner chose \"Delete it\" on the owner board (2026-12-17): the sign-in, Supabase and error-reporting code was removed in the remove-unused-backend lap.",
+    "status": "done"
+  },
+  {
+    "title": "In-app feedback widget",
+    "description": "A signed-in feedback form writing to app_feedback. dropped: the backend it depends on was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Admin signals view and switch the signal adapter on",
+    "description": "An admin-only view to triage error clusters and feedback. dropped: the backend it depends on was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Add a db:push-staging script or fix the adapter reference",
+    "description": "The signal adapter names a pnpm run db:push-staging script that does not exist. dropped: the database it would push to was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Decide whether the app uses anonymous sign-ins",
+    "description": "The app asked Supabase for an anonymous session on every visit. dropped: sign-in code was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
     "title": "Build the nature-patterns app",
     "description": "Port the \"Twelve relatives from nature\" section of the Maths of duckweed explainer into this app: 12 live procedural nature patterns (one module per pattern, shared WebGL2 renderer and noise library), sliders, presets, copy-code, plus the 54-method toolbox map. Lap: documentation/jobs/temp_job_nature-patterns/. Result: merged in PR #1 (12 live patterns and the toolbox map) and PR #2 (copy the maths of each pattern); live on production.",
     "status": "done"
@@ -133,5 +163,53 @@
     "title": "loop-refine: show alternatives for visible choices (from Compound Engineering)",
     "description": "Show the owner the plausible directions for choices they would see in the app before a clear winner is picked (CE ce-brainstorm approaches). Evidence: harness-overview-page D1 was reversed at Stop 2. Changes the always-on asking rule: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: adopted as ready-check § 5 (alternatives named) and the fork-checklist visible-choice clause, lap refine-alternatives-check; no new asking reason.",
     "status": "done"
+  },
+  {
+    "title": "Clean the last Supabase mentions out of protected harness files",
+    "description": "Left over from the remove-unused-backend lap because these files need owner consent: the stack-port-supabase rule in .dependency-cruiser.cjs, the supabase/ whitelist entry and AuthCallbackPage example in projectStructure.config.cjs, supabase/functions in eslint.ignores.js, supabase/.temp in .gitignore, createDefaultAuthContextValue in .claude/rules/testing.md and the Supabase variables in .claude/rules/platform.md. Nothing breaks while they stay; they describe a backend this app no longer has.",
+    "status": "done",
+    "outcome": "Supabase wording removed from the ten protected harness files with owner consent (PR 7)."
+  },
+  {
+    "title": "Update the git-workflow rule: main no longer requires status checks",
+    "description": "The owner removed \"Require status checks\" from the main ruleset on 2026-12-17 because GitHub never starts pull_request or push workflows in this repository (only workflow_dispatch runs exist; settings verified). .claude/rules/git-workflow.md § Mode behavior table, main ruleset row, still says required test + pr-title. Update it and note that CI is dispatched by hand before each merge. Protected file: owner consent.",
+    "status": "done",
+    "outcome": "git-workflow.md main ruleset row updated with owner consent (PR 9). Left: onboarding.md Ruleset confirmation gate still expects required checks (protected, template file)."
+  },
+  {
+    "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
+    "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Make the interface yours",
+    "description": "Partly done in the nature-patterns lap: app renamed (tab title, top bar, package, Worker), home page = the pattern playground, harness overview card and /harness route removed, seed-head favicon. Still open: restyle the theme tokens away from the template bronze (src/shared/theme/tokens/, pnpm tokens:build, documentation/DOC_THEMING.md), app icons (favicon.ico, apple-touch-icon, icon-192/512, manifest.json, theme color) and a link-preview card (og-image, title, description). Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Configuration tasks gate (Interface).",
+    "status": "done",
+    "outcome": "Moss & paper theme (flat buttons, Inter), app icons and manifest, link-preview card (PR 6)."
+  },
+  {
+    "title": "Trim skill descriptions with trigger tests",
+    "description": "Context-cost audit follow-up (R11): shorten the .agents/skills/*/SKILL.md descriptions that are listed in every session (about 3.5k tokens; target about -0.8k) and verify with meta-write-skill trigger tests that the right skill still triggers. Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Let loop skills call Claude Code built-in review skills",
+    "description": "Context-cost audit follow-up (R12): have loop-check call the built-in /code-review and loop-build or spec-optimize-performance call /simplify instead of duplicating their checks; /loop and /batch do not overlap loop-orchestrate. Protected files: owner consent.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Port feedback hooks to Cursor",
+    "description": "Feedback-hooks follow-up: check the current Cursor hooks docs (afterFileEdit, stop) and port the Claude Code PostToolUse lint/format hook and Stop type-check hook where Cursor supports equivalent behavior; document gaps.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
+  },
+  {
+    "title": "Foundation: block feature components from importing shared services",
+    "description": "Found in lap lesson-home-ladder: a feature component importing @/shared/services/* passes pnpm lint and pnpm arch:check. eslint.config.js restricts only @/features/*/services for feature components, and the dependency-cruiser rules no-direct-service-in-components / no-direct-service-in-feature-components use ^src/(shared|features)/.*/services, which cannot match src/shared/services/..., at warn severity. Fix: add @/shared/services to the feature-components no-restricted-imports group (verified in a scratch copy: fails on the defect, passes on the clean tree) and correct the dependency-cruiser path. Protected configs: owner consent before editing. Lesson-scope: harness.",
+    "status": "done",
+    "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
   }
 ]

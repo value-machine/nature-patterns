@@ -11,7 +11,7 @@ How to restyle the whole app: light/dark mode, brand colors, corner radius, dens
 | Tailwind mapping | `src/index.css` (imports the generated CSS) → `@theme inline` | Exposes tokens as utilities (`bg-primary`, `rounded-button`, `font-heading`, …). Values are `var()` references, so runtime overrides reach every utility. |
 | Token contract | `src/shared/theme/themeTokens.ts` + `dtcgTokens.test.ts` | Typed list of token names (`THEME_TOKENS`). The test checks every token file against the official DTCG JSON Schemas (`scripts/dtcg-schemas-2025.10.json`), that the generated CSS matches a fresh build, and that its names match `THEME_TOKENS`. |
 | Color mode | `src/shared/theme/colorMode.ts`, `src/shared/context/ColorModeContext.tsx`, inline script in `index.html` | Light / Dark / System. Follows the OS by default, remembers the choice per device, syncs across tabs, no flash on load. |
-| Mode control | `src/layouts/ProfileMenu/ColorModeToggle.tsx` | Icon at the bottom right of the profile menu that cycles Light → Dark → System (tooltip names current and next). |
+| Mode control | `src/layouts/ColorModeToggle/ColorModeToggle.tsx` | Icon button in the top bar that cycles Light → Dark → System (tooltip names current and next). |
 | Runtime overrides | `applyTheme()` / `clearTheme()` in `themeTokens.ts` | Restyle at runtime (e.g. per login) on top of the active mode. |
 
 Components never use raw colors or one-off values for themeable aspects; they use token utilities. The lint rule in `eslint.config.js` warns on hardcoded colors.
@@ -32,15 +32,15 @@ Components never use raw colors or one-off values for themeable aspects; they us
 
 **Workflow:** edit a `*.tokens.json` file → `pnpm tokens:build` → commit the JSON and `tokens.generated.css` together. If you forget the build, the test suite fails and names the fix. `pnpm tokens:check` lints the files with Terrazzo.
 
-## Default theme: bronze plate
+## Default theme: moss and paper
 
-The shipped tokens are the "Engraved plate" bronze identity, chosen by the owner from live previews (2026-10-20) over "Classic foundry" and "Modern metal":
+The shipped tokens are "Moss and paper", chosen by the owner from three palettes (2026-12-17, lap `interface-yours`) over "Tide pool" and "Clay and lichen". It matches the seed-head icon (`public/favicon.svg`): a quiet field notebook.
 - **Type:** Cinzel headings (engraved Roman capitals) and Inter body.
-- **Shape:** 0.25rem plate corners; buttons follow `radius`.
-- **Primary:** bronze, with a bevelled metallic gradient button (`elevation-brand` uses inset highlight and shade).
-  Dark mode uses the lighter bronze `#d4a05e` (gradient start `#a87238`) on purpose: the darker first pick failed WCAG AA for button text (2.49:1 → 4.52:1). Keep button text at AA when changing these.
-- **Secondary:** verdigris.
-- **Surfaces:** warm paper in light mode, warm charcoal in dark mode.
+- **Shape:** 0.25rem corners; buttons follow `radius`.
+- **Primary:** moss green, flat fill: `primary-gradient-start` equals `primary`, so `bg-brand-gradient` paints one colour, and `elevation-brand` is a soft drop shadow. Light `#4f6a2a` on paper, dark `#a9bd5c` with dark text; button text is ≥ 5.8:1 in both modes (keep it at WCAG AA when changing these).
+- **Secondary:** water teal (`#2f6b73` light, `#6fb3b8` dark).
+- **Surfaces:** pale green-grey paper (`#f4f5ee`) in light mode, deep moss black (`#11150e`) in dark mode.
+- **Same colours elsewhere:** `public/manifest.json` (`theme_color`, `background_color`) and the `theme-color` tags in `index.html` use the `background` tokens; `src/shared/theme/appIdentity.test.ts` fails when they drift.
 
 Fonts load from Google Fonts in `index.html`. When you change `font.*` tokens, update that link too.
 

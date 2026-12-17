@@ -15,11 +15,8 @@ Shell trigger and local environment configuration for this repo.
 - What may be a `VITE_*` value and where secrets live: `.claude/rules/security.md` § Secrets.
 - Real values live in the local environment and CI; `.env.example` holds structure only.
 
-**Supabase Environment Variables (Current):**
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY` (legacy name: `VITE_SUPABASE_ANON_KEY`)
-- Access in code: `import { getSupabase, isSupabaseConfigured } from "@/shared/services/supabaseService"`
+**App variables:** none. The app has no backend and no `.env` (`documentation/DOC_APP_VISION.md`).
 
-**Server-side secrets:** Edge Function secrets: Supabase Dashboard → Project Settings → Edge Functions → Secrets.
+**Server-side secrets:** Cloudflare Worker settings (Variables and Secrets).
 
 **Hidden files:** some files (for example `.env`) are not visible to the agent. When an issue involves one, ask the user to confirm the relevant values or paste safe snippets (keys, not secrets).
