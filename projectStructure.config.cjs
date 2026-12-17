@@ -79,7 +79,7 @@ module.exports = {
         {
           name: "pages",
           children: [
-            { name: "*.tsx" }, // PREFERRED: Named page components directly in pages (e.g., AuthCallbackPage.tsx)
+            { name: "*.tsx" }, // PREFERRED: Named page components directly in pages (e.g., HomePage.tsx)
             {
               name: "*",
               children: [
@@ -563,66 +563,6 @@ module.exports = {
             { name: "*.xml" },
             { name: "*" }, // Allow files without extension in subdirectories
           ],
-        },
-      ],
-    },
-    // Supabase
-    {
-      name: "supabase",
-      children: [
-        { name: "*.toml" },
-        { name: "*.md" },
-        { name: "*.ps1" },
-        { name: ".gitignore" },
-        {
-          name: "backups",
-          children: [
-            {
-              name: "*",
-              children: [{ name: "*.sql" }, { name: "*.md" }],
-            },
-          ],
-        },
-        {
-          name: "functions",
-          children: [
-            { name: "*.ts" },
-            { name: "*.md" },
-            {
-              name: "*",
-              children: [{ name: "*.ts" }, { name: "*.md" }, { name: "index.ts" }],
-            },
-            {
-              name: "_backups",
-              children: [
-                {
-                  name: "*",
-                  children: [
-                    { name: "*.ts" },
-                    { name: "*.md" },
-                    { name: "*" }, // Allow any files in backup subdirectories
-                  ],
-                },
-              ],
-            },
-            {
-              name: "_shared",
-              children: [
-                { name: "*.ts" },
-                {
-                  name: "*",
-                  children: [
-                    { name: "*.ts" },
-                    { name: "*" }, // Allow any files in _shared subdirectories
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          name: "migrations",
-          children: [{ name: "*.sql" }],
         },
       ],
     },

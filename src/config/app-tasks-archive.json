@@ -165,6 +165,12 @@
     "status": "done"
   },
   {
+    "title": "Clean the last Supabase mentions out of protected harness files",
+    "description": "Left over from the remove-unused-backend lap because these files need owner consent: the stack-port-supabase rule in .dependency-cruiser.cjs, the supabase/ whitelist entry and AuthCallbackPage example in projectStructure.config.cjs, supabase/functions in eslint.ignores.js, supabase/.temp in .gitignore, createDefaultAuthContextValue in .claude/rules/testing.md and the Supabase variables in .claude/rules/platform.md. Nothing breaks while they stay; they describe a backend this app no longer has.",
+    "status": "done",
+    "outcome": "Supabase wording removed from the ten protected harness files with owner consent (PR 7)."
+  },
+  {
     "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
     "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
     "status": "done",
