@@ -1,27 +1,7 @@
 [
   {
-    "title": "Configure Supabase",
-    "description": "nature-patterns needs no backend (owner decision: no Supabase, runs without .env). Open choice for the owner: delete the unused auth, Supabase and error-reporting code, or keep it for later. Set up the backend: one Supabase project with the auth providers you use enabled, its Site URL set to the app's primary origin, and its URL and publishable key available as VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (local .env, plus the hosting build variables for main and for previews). Before the app has real users, isolate staging from production with a Supabase Branching staging branch or a second project (documentation/DOC_CLOUDFLARE_WORKERS.md § Staging backend). Your coding agent lists the exact requirements, checks the result, and tells you what only you can do. For Google sign-in, requirements are in documentation/DOC_SUPABASE_GOOGLE_OAUTH.md. If you explicitly say this app does not use Supabase, Google sign-in, anonymous sessions, or error reporting, the agent offers to delete that code. Agent gate: .agents/skills/loop-backlog/references/onboarding.md § Shipped integrations and § Configuration tasks gate (Supabase).",
-    "status": "to-do"
-  },
-  {
-    "title": "In-app feedback widget",
-    "description": "A small signed-in feedback form that writes to app_feedback with the page and environment. Depends on: Signals backend task.",
-    "status": "to-do"
-  },
-  {
-    "title": "Admin signals view and switch the signal adapter on",
-    "description": "An admin-only view (role claim) to triage error clusters and feedback, and turn on loop-backlog's signal adapter so open signals become ranked backlog tasks. Depends on: Signals backend, error capture and feedback widget tasks.",
-    "status": "to-do"
-  },
-  {
-    "title": "Add a db:push-staging script or fix the adapter reference",
-    "description": "The signal adapter (.agents/skills/loop-backlog/references/signal-adapter.md) tells the agent to run `pnpm run db:push-staging`, which does not exist. Either add a script that applies supabase/migrations to the staging project with a pinned Supabase CLI (needs project linking, which the owner must set up), or change the adapter to say the connector or CLI applies migrations. Protected file edit: needs owner approval. Context: documentation/DOC_DECISION_LOG.md § signals-backend D8.",
-    "status": "to-do"
-  },
-  {
-    "title": "Decide whether the app uses anonymous sign-ins",
-    "description": "The app asks Supabase for an anonymous session on every visit and Supabase refuses (anonymous_provider_disabled, HTTP 422), twice per page load. Either enable anonymous sign-ins in the project (anonymous users get the authenticated role, so the feedback policy would admit them; review RLS first) or remove the call. Auth permission model: needs an owner decision.",
+    "title": "Clean the last Supabase mentions out of protected harness files",
+    "description": "Left over from the remove-unused-backend lap because these files need owner consent: the stack-port-supabase rule in .dependency-cruiser.cjs, the supabase/ whitelist entry and AuthCallbackPage example in projectStructure.config.cjs, supabase/functions in eslint.ignores.js, supabase/.temp in .gitignore, createDefaultAuthContextValue in .claude/rules/testing.md and the Supabase variables in .claude/rules/platform.md. Nothing breaks while they stay; they describe a backend this app no longer has.",
     "status": "to-do"
   }
 ]

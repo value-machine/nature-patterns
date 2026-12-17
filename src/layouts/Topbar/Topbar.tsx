@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { cn } from "@/shared/utils/cn";
-import { ProfileMenu } from "@/layouts/ProfileMenu";
+import { ColorModeToggle } from "@/layouts/ColorModeToggle";
 
 const NAV_LINKS = [
   { to: "/", label: "Patterns" },
@@ -42,7 +42,7 @@ export const Topbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ProfileMenu />
+          <ColorModeToggle />
         </div>
       </div>
     </header>

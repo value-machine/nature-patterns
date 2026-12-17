@@ -1,5 +1,7 @@
 # Cloudflare Workers deployment
 
+> **nature-patterns has no backend.** The sign-in, database (Supabase) and error-reporting code was removed, so the Supabase and OAuth parts of this page apply only if a backend is added again.
+
 Deploy this Vite + React SPA to **Cloudflare Workers** with static assets, using **Workers Builds** for CI/CD. GitHub is the **quality gate only** — it never deploys. This replaces the older Cloudflare **Pages** flow.
 
 **Official migration reference:** [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)

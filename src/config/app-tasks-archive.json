@@ -1,5 +1,35 @@
 [
   {
+    "title": "Remove the unused sign-in, database and error-reporting code",
+    "description": "Owner decision on the owner board (2026-12-17): delete it. Removes Supabase, auth, error reporting and their routes, docs and dependency; the top bar keeps only the theme button. Lap: documentation/jobs/temp_job_remove-unused-backend/. Result: removed in the remove-unused-backend lap.",
+    "status": "done"
+  },
+  {
+    "title": "Configure Supabase",
+    "description": "nature-patterns has no backend. Owner chose \"Delete it\" on the owner board (2026-12-17): the sign-in, Supabase and error-reporting code was removed in the remove-unused-backend lap.",
+    "status": "done"
+  },
+  {
+    "title": "In-app feedback widget",
+    "description": "A signed-in feedback form writing to app_feedback. dropped: the backend it depends on was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Admin signals view and switch the signal adapter on",
+    "description": "An admin-only view to triage error clusters and feedback. dropped: the backend it depends on was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Add a db:push-staging script or fix the adapter reference",
+    "description": "The signal adapter names a pnpm run db:push-staging script that does not exist. dropped: the database it would push to was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
+    "title": "Decide whether the app uses anonymous sign-ins",
+    "description": "The app asked Supabase for an anonymous session on every visit. dropped: sign-in code was removed (owner decision 2026-12-17, remove-unused-backend lap).",
+    "status": "done"
+  },
+  {
     "title": "Build the nature-patterns app",
     "description": "Port the \"Twelve relatives from nature\" section of the Maths of duckweed explainer into this app: 12 live procedural nature patterns (one module per pattern, shared WebGL2 renderer and noise library), sliders, presets, copy-code, plus the 54-method toolbox map. Lap: documentation/jobs/temp_job_nature-patterns/. Result: merged in PR #1 (12 live patterns and the toolbox map) and PR #2 (copy the maths of each pattern); live on production.",
     "status": "done"

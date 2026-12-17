@@ -23,7 +23,7 @@ A game maker who builds several games keeps needing natural-looking surfaces and
 
 - **In one sentence, this app:** is a public playground of procedural nature patterns, each a small copyable module with live sliders, a plain explanation, its cost and its real code, plus a map of the wider toolbox of methods.
 - **It is not:** a game, an engine or a library to install; not an editor that saves your settings; not tied to one game (texts say what a pattern is "good for" in games in general).
-- **Integrates with / assumes:** nothing. Static site on Cloudflare Workers, raw WebGL2 (no graphics library), no backend, no `.env`. The boilerplate's Supabase auth code is present but unused.
+- **Integrates with / assumes:** nothing. Static site on Cloudflare Workers, raw WebGL2 (no graphics library), no backend, no `.env`.
 
 ---
 
@@ -37,4 +37,3 @@ A game maker who builds several games keeps needing natural-looking surfaces and
 ## Open questions
 
 - Which next patterns to add from the toolbox map (dead leaves, signed distance fields, Gerstner waves, cellular automata are cheap candidates).
-- Whether to remove the unused auth / Supabase / error-reporting code from the boilerplate.

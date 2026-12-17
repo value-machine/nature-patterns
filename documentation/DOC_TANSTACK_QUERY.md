@@ -1,5 +1,7 @@
 # TanStack Query – Server State Management
 
+> **nature-patterns has no backend.** The sign-in, database (Supabase) and error-reporting code was removed, so the sign-in and Supabase examples on this page apply only if a backend is added again.
+
 ## Overview
 
 TanStack Query manages server state with caching, deduplication, and stale-while-revalidate. This addresses the following problems:
@@ -335,4 +337,3 @@ This repo uses **TanStack Query** for server state (`@tanstack/react-query`). Th
 - Mutation pattern: § Example mutation above (not shipped; mutations get their own category name in the owning feature). Prefer `setQueryData` from the mutation result over invalidation for the same key.
 - `src/shared/utils/queryClient.ts` — shared `QueryClient` defaults (`createQueryClient`, app singleton).
 - `src/shared/utils/queryKeys.ts` — shared key helpers; per-feature keys follow the factory pattern above (e.g. `features/<feature>/api/keys.ts` when a feature adds queries).
-- `src/features/auth/services/userProfileService.ts` — example of a **canonical return**: `updateUserProfile` uses `.select(...)` so the caller can patch cache without an extra round-trip.
