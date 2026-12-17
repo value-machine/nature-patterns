@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   NATURE_PATTERNS,
+  SELECTABLE_PATTERNS,
   describePatternCost,
   findPattern,
+  findPatternGroup,
+  listPatternModes,
   formatSliderValue,
 } from "@/features/nature-patterns/services/patternCatalog";
 
@@ -13,7 +16,7 @@ describe("NATURE_PATTERNS", () => {
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {
-    for (const p of NATURE_PATTERNS) {
+    for (const p of SELECTABLE_PATTERNS) {
       for (const s of [p.a, p.b]) {
         expect(s.initial, `${p.id} ${s.label}`).toBeGreaterThanOrEqual(s.min);
         expect(s.initial, `${p.id} ${s.label}`).toBeLessThanOrEqual(s.max);
@@ -25,6 +28,27 @@ describe("NATURE_PATTERNS", () => {
     const gpu = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
     expect(gpu).toHaveLength(10);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
+  });
+});
+
+describe("pattern modes", () => {
+  it("should give every pattern and mode a unique id when modes are added", () => {
+    const ids = SELECTABLE_PATTERNS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("should find a mode and its thumbnail pattern when a mode id is chosen", () => {
+    expect(findPattern("lsystem-tree").id).toBe("lsystem-tree");
+    expect(findPatternGroup("lsystem-tree").id).toBe("recursive-branching");
+    expect(listPatternModes(findPattern("recursive-branching")).map((m) => m.modeLabel)).toEqual([
+      "Fork",
+      "Bush",
+      "Tree",
+    ]);
+  });
+
+  it("should list no modes when a pattern has none", () => {
+    expect(listPatternModes(findPattern("fractal-clouds"))).toEqual([]);
   });
 });
 

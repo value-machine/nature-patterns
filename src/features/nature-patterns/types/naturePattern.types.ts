@@ -24,13 +24,20 @@ export interface PatternPreset {
 }
 
 interface PatternBase {
-  /** Folder name of the pattern module, e.g. `fractal-clouds`. */
+  /** Folder name of the pattern module, e.g. `fractal-clouds`; for a mode, a unique name. */
   id: string;
   name: string;
   a: PatternSlider;
   b: PatternSlider;
   text: PatternText;
   presets?: PatternPreset[];
+  /** Name on the mode switch, for a pattern that has modes or is one. */
+  modeLabel?: string;
+  /**
+   * Other ways to grow the same thing, each a whole pattern with its own sliders, texts and copy.
+   * They share this pattern's thumbnail and are chosen with a switch above the sliders.
+   */
+  modes?: NaturePattern[];
 }
 
 /**

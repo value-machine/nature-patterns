@@ -6,17 +6,24 @@ import type {
 import {
   DEFAULT_PATTERN_ID,
   NATURE_PATTERNS,
+  SELECTABLE_PATTERNS,
   findPattern,
+  findPatternGroup,
+  listPatternModes,
 } from "@/features/nature-patterns/services/patternCatalog";
 import { getSharedPatternRenderer } from "@/features/nature-patterns/services/webgl2PatternRenderer";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 const startValues = (): Record<string, PatternValues> =>
-  Object.fromEntries(NATURE_PATTERNS.map((p) => [p.id, { a: p.a.initial, b: p.b.initial }]));
+  Object.fromEntries(SELECTABLE_PATTERNS.map((p) => [p.id, { a: p.a.initial, b: p.b.initial }]));
 
 export interface PatternPlayground {
   patterns: readonly NaturePattern[];
   pattern: NaturePattern;
+  /** The thumbnail the chosen pattern or mode belongs to. */
+  group: NaturePattern;
+  /** The group's mode switch: the group then its modes; empty when it has none. */
+  modes: readonly NaturePattern[];
   values: PatternValues;
   paused: boolean;
   select: (id: string) => void;
@@ -28,7 +35,7 @@ export interface PatternPlayground {
 }
 
 /**
- * Which pattern is chosen, the slider values of every pattern (kept while you look at others)
+ * Which pattern or mode is chosen, the slider values of every one (kept while you look at others)
  * and pause. Starts paused when the visitor prefers reduced motion.
  */
 export function usePatternPlayground(): PatternPlayground {
@@ -38,6 +45,7 @@ export function usePatternPlayground(): PatternPlayground {
   const [pausedChoice, setPausedChoice] = useState<boolean | null>(null);
   const paused = pausedChoice ?? reducedMotion;
   const pattern = findPattern(currentId);
+  const group = findPatternGroup(currentId);
 
   const setValues = useCallback(
     (values: PatternValues) => setValuesById((prev) => ({ ...prev, [currentId]: values })),
@@ -51,6 +59,8 @@ export function usePatternPlayground(): PatternPlayground {
   return {
     patterns: NATURE_PATTERNS,
     pattern,
+    group,
+    modes: listPatternModes(group),
     values: valuesById[currentId],
     paused,
     select: setCurrentId,

@@ -5,7 +5,7 @@ import type {
   NaturePattern,
   PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
-import { NATURE_PATTERNS } from "@/features/nature-patterns/services/patternCatalog";
+import { SELECTABLE_PATTERNS } from "@/features/nature-patterns/services/patternCatalog";
 import {
   SHADER_DIVIDER,
   buildPatternExport,
@@ -89,8 +89,8 @@ function transpile(code: string): { js: string; errors: number } {
   return { js: out.outputText, errors: out.diagnostics?.length ?? 0 };
 }
 
-const gpuPatterns = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
-const cpuPatterns = NATURE_PATTERNS.filter((p): p is CpuPattern => p.kind === "cpu");
+const gpuPatterns = SELECTABLE_PATTERNS.filter((p) => p.kind === "gpu");
+const cpuPatterns = SELECTABLE_PATTERNS.filter((p): p is CpuPattern => p.kind === "cpu");
 
 describe("buildPatternExport, GLSL", () => {
   it.each(gpuPatterns.map((p) => [p.id, p] as const))(
@@ -109,7 +109,7 @@ describe("buildPatternExport, GLSL", () => {
   );
 
   it("should write the current slider values as named constants when the sliders moved", () => {
-    const clouds = NATURE_PATTERNS.find((p) => p.id === "fractal-clouds") as NaturePattern;
+    const clouds = SELECTABLE_PATTERNS.find((p) => p.id === "fractal-clouds") as NaturePattern;
     const code = buildPatternExport(clouds, { a: 0.3, b: 4 }, "glsl");
     expect(code).toContain("const float COVER = 0.3;");
     expect(code).toContain("const float LAYERS = 4.0;");
@@ -172,7 +172,7 @@ describe("constantName", () => {
   });
 
   it("should give every slider of a pattern a different name when the pattern is copied", () => {
-    for (const p of NATURE_PATTERNS)
+    for (const p of SELECTABLE_PATTERNS)
       expect(constantName(p.a.label), p.id).not.toBe(constantName(p.b.label));
   });
 });
