@@ -32,15 +32,15 @@ Components never use raw colors or one-off values for themeable aspects; they us
 
 **Workflow:** edit a `*.tokens.json` file → `pnpm tokens:build` → commit the JSON and `tokens.generated.css` together. If you forget the build, the test suite fails and names the fix. `pnpm tokens:check` lints the files with Terrazzo.
 
-## Default theme: bronze plate
+## Default theme: moss and paper
 
-The shipped tokens are the "Engraved plate" bronze identity, chosen by the owner from live previews (2026-10-20) over "Classic foundry" and "Modern metal":
-- **Type:** Cinzel headings (engraved Roman capitals) and Inter body.
-- **Shape:** 0.25rem plate corners; buttons follow `radius`.
-- **Primary:** bronze, with a bevelled metallic gradient button (`elevation-brand` uses inset highlight and shade).
-  Dark mode uses the lighter bronze `#d4a05e` (gradient start `#a87238`) on purpose: the darker first pick failed WCAG AA for button text (2.49:1 → 4.52:1). Keep button text at AA when changing these.
-- **Secondary:** verdigris.
-- **Surfaces:** warm paper in light mode, warm charcoal in dark mode.
+The shipped tokens are "Moss and paper", chosen by the owner from three palettes (2026-12-17, lap `interface-yours`) over "Tide pool" and "Clay and lichen". It matches the seed-head icon (`public/favicon.svg`): a quiet field notebook.
+- **Type:** Inter for body and headings (`heading-font` aliases `body-font`).
+- **Shape:** 0.25rem corners; buttons follow `radius`.
+- **Primary:** moss green, flat fill: `primary-gradient-start` equals `primary`, so `bg-brand-gradient` paints one colour, and `elevation-brand` is a soft drop shadow. Light `#4f6a2a` on paper, dark `#a9bd5c` with dark text; button text is ≥ 5.8:1 in both modes (keep it at WCAG AA when changing these).
+- **Secondary:** water teal (`#2f6b73` light, `#6fb3b8` dark).
+- **Surfaces:** pale green-grey paper (`#f4f5ee`) in light mode, deep moss black (`#11150e`) in dark mode.
+- **Same colours elsewhere:** `public/manifest.json` (`theme_color`, `background_color`) and the `theme-color` tags in `index.html` use the `background` tokens; `src/shared/theme/appIdentity.test.ts` fails when they drift.
 
 Fonts load from Google Fonts in `index.html`. When you change `font.*` tokens, update that link too.
 

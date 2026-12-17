@@ -6,8 +6,8 @@
       "$value": ["Inter", "sans-serif"]
     },
     "heading-font": {
-      "$value": ["Cinzel", "serif"],
-      "$description": "Engraved Roman capitals for headings."
+      "$value": "{font.body-font}",
+      "$description": "Headings use the body font (Inter)."
     },
     "mono-font": {
       "$value": [
@@ -32,7 +32,7 @@
     },
     "button-radius": {
       "$value": "{shape.radius}",
-      "$description": "Plate buttons: follow the base radius."
+      "$description": "Buttons follow the base radius."
     }
   },
   "spacing": {
