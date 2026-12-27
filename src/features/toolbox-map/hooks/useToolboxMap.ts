@@ -11,6 +11,8 @@ import {
   filterToolboxFamilies,
 } from "@/features/toolbox-map/services/toolboxMethods";
 
+const METHOD_COUNT = TOOLBOX_FAMILIES.reduce((sum, family) => sum + family.methods.length, 0);
+
 /** The toolbox list, its filter buttons and the labels the rows show. */
 export function useToolboxMap() {
   const [filter, setFilter] = useState<ToolboxFilter>("all");
@@ -25,5 +27,6 @@ export function useToolboxMap() {
     families,
     whereLabel: TOOLBOX_WHERE_LABEL,
     weightLabel: TOOLBOX_WEIGHT_LABEL,
+    methodCount: METHOD_COUNT,
   };
 }
