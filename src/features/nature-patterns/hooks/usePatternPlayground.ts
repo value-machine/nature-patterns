@@ -7,6 +7,7 @@ import {
   NATURE_PATTERNS,
   findPattern,
   findPatternGroup,
+  isMovingPattern,
   listPatternModes,
   startValues,
 } from "@/features/nature-patterns/services/patternCatalog";
@@ -24,6 +25,8 @@ export interface PatternPlayground {
   modes: readonly NaturePattern[];
   values: PatternValues;
   paused: boolean;
+  /** Whether the pattern moves, so there is something to pause. */
+  canPause: boolean;
   select: (id: string) => void;
   setValues: (values: PatternValues) => void;
   /** Sets both sliders; a simulation starts over so the new values grow from scratch. */
@@ -75,6 +78,7 @@ export function usePatternPlayground(): PatternPlayground {
     modes: listPatternModes(group),
     values,
     paused,
+    canPause: isMovingPattern(pattern),
     select,
     setValues,
     applyPreset: (values) => {

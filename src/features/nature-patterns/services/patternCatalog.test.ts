@@ -7,6 +7,7 @@ import {
   findPatternGroup,
   listPatternModes,
   formatSliderValue,
+  isMovingPattern,
 } from "@/features/nature-patterns/services/patternCatalog";
 import {
   PATTERN_SUBJECT_FILTERS,
@@ -119,9 +120,29 @@ describe("formatSliderValue", () => {
   });
 });
 
+describe("isMovingPattern", () => {
+  it("should be true when a processor pattern has motion and false when it is made once", () => {
+    expect(isMovingPattern(findPattern("boids"))).toBe(true);
+    expect(isMovingPattern(findPattern("phyllotaxis"))).toBe(false);
+  });
+});
+
 describe("describePatternCost", () => {
+  it("should give the time of a step when a moving processor pattern is playing", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: 2.34 });
+    expect(cost).toContain("Every frame");
+    expect(cost).toContain("2.3 thousandths of a second per step");
+  });
+
+  it("should ask to press Play when a moving processor pattern was not timed yet", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: null });
+    expect(cost).toContain("Press Play");
+  });
+
   it("should report the measured time when a CPU pattern was just made", () => {
-    expect(describePatternCost(findPattern("phyllotaxis"), 0.4)).toContain("under 1");
+    expect(
+      describePatternCost(findPattern("phyllotaxis"), { makeMs: 0.4, stepMs: null })
+    ).toContain("under 1");
   });
 
   it("should say the figure is an estimate when a pattern was not timed on the graphics chip", () => {
@@ -149,6 +170,13 @@ describe("describePatternCost", () => {
     expect(cost).toContain("estimate");
     expect(cost).toContain("software renderer");
     if (pebbles.kind === "gpu") expect(cost).toContain(`About ${pebbles.gpuMs.toFixed(1)} `);
+  });
+
+  it("should say the figure is an estimate and how it was made when the meadow pattern is shown", () => {
+    const cost = describePatternCost(findPattern("wind-sway"), null);
+    expect(cost).toContain("That is an estimate");
+    expect(cost).toContain("software renderer");
+    expect(cost).toContain("Not measured on a real graphics chip");
   });
 
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
