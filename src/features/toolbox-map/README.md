@@ -17,5 +17,5 @@ The second view (`/toolbox`): a map of the methods games use to make nature from
 
 ## Decisions
 
-- Methods marked `live` match a pattern in `nature-patterns`; when a pattern is added, set the row it demonstrates to live (or add one). The pattern's own README names its row; no list or count of methods is kept by hand.
+- Methods marked `live` match a pattern in `nature-patterns`; when a pattern is added, set the row it demonstrates to live (or add one). A mode does not get a row of its own unless its method differs (frost and lichen share "Diffusion-limited aggregation"). The pattern's own README names its row; no list or count of methods is kept by hand.
 - Game-specific marks from the source explainer ("in Merantau") were dropped; the app is game-neutral.
