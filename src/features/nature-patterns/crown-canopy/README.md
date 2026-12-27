@@ -14,6 +14,7 @@ Shown under **Plants** in the grid filter (`subject: "plants"`).
 
 ## Dependencies
 
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worked out and worded.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/glslNoise` — `hash`, `hash2`, `noise`, `fbm`.
 - `@/features/nature-patterns/curl-flow/api/curlFlowPattern` — its measured cost, the yardstick of the estimate.

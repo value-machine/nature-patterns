@@ -4,6 +4,7 @@ import {
   createSnowflakeGrowthSeed,
 } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthSeed";
 import seedSource from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthSeed.ts?raw";
+import { scaleSoftwareTiming } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
 
 /** Simulation steps per animation frame while the crystal grows. */
@@ -16,19 +17,28 @@ const STEPS_PER_FRAME = 3;
 const SOFTWARE_MS = { step: 6.3, display: 11, referenceStep: 0.9, referenceDisplay: 26 };
 
 /**
- * Second copy of "software timing scaled by a measured reference pattern": the first is
- * `estimateCanopyCost` in `crown-canopy/api/canopyGlsl.ts`. A third use extracts it (code-style F2).
- *
  * Cost fields. The reference graphics chip could not be reached, so both figures are this
  * pattern's software-renderer times scaled by the spots pattern, which was measured on both.
  */
 function estimateSnowflakeCost(): { stepMs: number; gpuMs: number; costNote: string } {
   const reference = reactionDiffusionPattern;
   const referenceStepMs = reference.simulation?.stepMs ?? 0;
-  const scale = (software: number, softwareReference: number, chip: number): number =>
-    Math.round((software / softwareReference) * chip * 100) / 100;
-  const stepMs = scale(SOFTWARE_MS.step, SOFTWARE_MS.referenceStep, referenceStepMs);
-  const gpuMs = scale(SOFTWARE_MS.display, SOFTWARE_MS.referenceDisplay, reference.gpuMs);
+  const stepMs = scaleSoftwareTiming(
+    {
+      softwareMs: SOFTWARE_MS.step,
+      referenceSoftwareMs: SOFTWARE_MS.referenceStep,
+      referenceMs: referenceStepMs,
+    },
+    2
+  );
+  const gpuMs = scaleSoftwareTiming(
+    {
+      softwareMs: SOFTWARE_MS.display,
+      referenceSoftwareMs: SOFTWARE_MS.referenceDisplay,
+      referenceMs: reference.gpuMs,
+    },
+    2
+  );
   return {
     stepMs,
     gpuMs,

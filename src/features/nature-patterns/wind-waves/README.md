@@ -12,6 +12,7 @@ Shown under **Water** in the grid filter (`subject: "water"`).
 
 ## Dependencies
 
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worded.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate.
 - `@/features/nature-patterns/services/glslNoise` — `hash` and `hash2` give each wave its fixed random direction and phase.

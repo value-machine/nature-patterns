@@ -13,6 +13,7 @@ Shown under **Ice** in the grid filter (`subject: "ice"`).
 
 ## Dependencies
 
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worked out.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern` — its measured cost, the reference the cost estimate is scaled by.
 - The shared noise library is put in front of the pattern by the renderer; this pattern does not call it.
