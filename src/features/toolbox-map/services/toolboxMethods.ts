@@ -318,7 +318,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "lettuce edges, coral rims, folded leaves",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Phyllotaxis",

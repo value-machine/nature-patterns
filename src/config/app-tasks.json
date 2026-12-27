@@ -8,5 +8,10 @@
     "title": "Pattern: leaf veins by space colonisation",
     "description": "Owner pick (2026-12-27): do leaf veins too, since they are not covered (toolbox row “Space colonisation” is not live; the Fourier leaf task draws only a midrib and straight side veins). START AFTER the Fourier leaf pattern has merged: grow the veins inside its outline, as a mode of that pattern or a sibling, decided in refine. MATHS (Runions et al. 2005, algorithmicbotany.org/papers/venation.sig2005.pdf): scatter growth points in the leaf (reuse poisson-disc placement); each vein node steps a fixed distance toward the average direction of the points nearest to it; points are removed once a node is within the kill distance; stop when none remain. Widths: tips 1, parent = cube root of the sum of child widths cubed. SLIDERS: a = vein density (point count), b = kill distance (fine net vs open branching). Use a spatial grid for the nearest search. Mark the toolbox row live. Size M. OWNER TASTE (earlier laps): must read as the real thing, not as the primitive it is built from; no hard on/off edges that look pixelly or flicker (shade from the continuous value, anti-alias); no painted noise texture; costs shown in the app say when they are estimates.",
     "status": "to-do"
+  },
+  {
+    "title": "Foundation: poisson-disc: make placeSpacedPoints cheaper",
+    "description": "Found in the leaf-veins lap (PR #19): src/features/nature-patterns/poisson-disc/api/poissonDiscPlacement.ts throws darts until 2,500 miss in a row and builds a new array per neighbour test; it is about half of the leaf-veins make time. Fix: test neighbours without allocating, and consider Bridson’s method. Output must stay deterministic per seed; check the patterns that reuse it. Owner test: none. Size S.",
+    "status": "to-do"
   }
 ]
