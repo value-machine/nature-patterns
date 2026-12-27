@@ -131,9 +131,10 @@ function buildSimulationGlslExport(
 }
 
 function buildTypeScriptExport(pattern: CpuPattern, values: PatternValues): string {
-  const { copy } = pattern;
+  const { copy, motion } = pattern;
   const header = exportHeader(pattern, [
     `Plain TypeScript, no imports. Call ${copy.entry}(width, height) once when the area is made, not every frame: the pieces depend on each other. Sizes are in pixels, or any unit you like.`,
+    motion ? `Then call ${motion.entry}(pieces, seconds) every frame to move them on.` : "",
   ]);
   const constants = sliderConstants(pattern, values)
     .map(
@@ -144,5 +145,8 @@ function buildTypeScriptExport(pattern: CpuPattern, values: PatternValues): stri
   const random = copy.usesRandom
     ? `// --- seeded random numbers ---\n${stripImports(seededRandomSource)}\n\n`
     : "";
-  return `${header}\n\n${random}// --- the algorithm ---\n${stripImports(copy.algorithmSource)}\n\n// --- your settings ---\n${constants}\n\n${copy.example(sliderConstantNames(pattern))}\n`;
+  const algorithm = [...(copy.helperSources ?? []), copy.algorithmSource]
+    .map(stripImports)
+    .join("\n\n");
+  return `${header}\n\n${random}// --- the algorithm ---\n${algorithm}\n\n// --- your settings ---\n${constants}\n\n${copy.example(sliderConstantNames(pattern))}\n`;
 }

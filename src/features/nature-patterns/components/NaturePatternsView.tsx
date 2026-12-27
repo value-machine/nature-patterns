@@ -62,6 +62,7 @@ export const NaturePatternsView = () => {
             modes={playground.modes}
             values={values}
             paused={paused}
+            canPause={playground.canPause}
             onSelectMode={playground.select}
             onValuesChange={playground.setValues}
             onPreset={playground.applyPreset}

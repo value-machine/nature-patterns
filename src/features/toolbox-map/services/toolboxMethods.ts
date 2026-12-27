@@ -410,7 +410,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "fish schools, flocks of birds",
         where: "tick",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Flow-field steering",
