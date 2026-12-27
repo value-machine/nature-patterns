@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, eroded land, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
+The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, eroded land, snow crystals, tree spacing, leaf spirals, branching, leaf shapes). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
 
 ## Structure
 
-- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `droplet-erosion`, `poisson-disc`, `phyllotaxis`, `recursive-branching`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
+- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `droplet-erosion`, `snowflake-growth`, `poisson-disc`, `phyllotaxis`, `recursive-branching`, `fourier-leaf`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
 - `types/naturePattern.types.ts` — `GpuPattern` (GLSL `col`, optional simulation) and `CpuPattern` (`make` + `draw`). A pattern may have `modes`: whole patterns (own sliders, texts, copy) that share its thumbnail and are picked on a mode switch; `modeLabel` names each on the switch. The pattern itself is the first choice and the thumbnail (lap jungle-canopy D3).
 - `services/glslNoise.ts` — the shared GLSL noise library (`hash`, `hash2`, `noise`, `fbm`).
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
@@ -30,4 +30,6 @@ The playground on `/`: live procedural nature patterns (clouds, ridges, stirred 
 - Variants that need more than two numbers are modes of a pattern, not presets; modes keep the grid at one thumbnail per pattern (lap lsystem-branching D1).
 - Grid order keeps look-alikes apart: the canopy sits between the two water pictures, with no green neighbour (lap jungle-canopy D8).
 - A processor pattern whose cost should not grow with the screen makes a fixed-size map and enlarges it when drawing (`droplet-erosion`: 192 × 192 cells, cubic B-spline). Its live cost line times `make` only, not the drawing (lap eroded-terrain D4).
+- A simulation says in words what its state channels hold and how it starts (`PatternSimulation.channels`, `startState`); the copy text reads them, so the exporter names no pattern (lap snowflake-pattern).
+- A simulation that has to start again (when it is finished, or when a slider moves) does so inside its step shader, with its bookkeeping in a spare texel: the stage, the playground and the copy need nothing extra (lap snowflake-pattern D3, D4).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.

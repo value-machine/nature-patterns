@@ -6,7 +6,7 @@ One GPU pattern of the nature-patterns playground with three modes on a switch: 
 
 ## Structure
 
-- `api/canopyGlsl.ts` — GLSL the three modes share (`CANOPY_GLSL`): the crown lookup (`findCrowns`), layering with soft edges (`lay`), tree colour, round-crown shadows, the light (`sunlit`); the first line of every `col` (`CANOPY_VIEW_GLSL`); `estimateCanopyCost`.
+- `api/canopyGlsl.ts` — GLSL the three modes share (`CANOPY_GLSL`): the crown lookup (`findCrowns`), layering with soft edges (`lay`), tree colour, round-crown shadows, the light (`sunlit`); the first line of every `col` (`CANOPY_VIEW_GLSL`); `estimateCanopyCost` (copied once, as `estimateSnowflakeCost` in `snowflake-growth`; a third use extracts it).
 - `api/crownCanopyPattern.ts` — the Leaves mode (`layCrownInside`, `layLeaves`, `col`), sliders, presets, texts; lists the other two as its `modes`.
 - `api/clumpCanopyPatterns.ts` — the Clumps and Sub-clumps modes (`clumps`, `laySubClumps`).
 
