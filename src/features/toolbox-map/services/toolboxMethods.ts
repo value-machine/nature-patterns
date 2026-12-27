@@ -181,7 +181,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "gullies and fans from thousands of simulated raindrops",
         where: "once",
         weight: 3,
-        live: false,
+        live: true,
       },
       {
         name: "Thermal erosion",

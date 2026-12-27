@@ -14,6 +14,7 @@ import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/wind
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
+import { dropletErosionPattern } from "@/features/nature-patterns/droplet-erosion/api/dropletErosionPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
 
@@ -22,6 +23,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   voronoiCracksPattern,
   recursiveBranchingPattern,
   curlFlowPattern,
+  dropletErosionPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
   phyllotaxisPattern,
