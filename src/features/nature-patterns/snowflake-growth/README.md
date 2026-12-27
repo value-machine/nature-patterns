@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game: a six-armed snow crystal that grows from one frozen cell (Reiter's cellular model on a hexagonal grid).
 
+Shown under **Ice** in the grid filter (`subject: "ice"`).
+
 ## Structure
 
 - `api/snowflakeGrowthPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, presets, texts and estimated cost, plus the simulation step shader.
@@ -11,9 +13,9 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 ## Dependencies
 
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worked out.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern` — its measured cost, the reference the cost estimate is scaled by.
-- `@/features/nature-patterns/services/estimatedCost` — turns software-renderer times into the estimated cost.
 - The shared noise library is put in front of the pattern by the renderer; this pattern does not call it.
 
 ## Copy it into a game

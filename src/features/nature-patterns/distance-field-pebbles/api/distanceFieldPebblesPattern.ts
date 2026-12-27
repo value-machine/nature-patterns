@@ -2,16 +2,19 @@ import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { PEBBLE_GLSL } from "@/features/nature-patterns/distance-field-pebbles/api/pebbleGlsl";
 import {
-  describeEstimatedFill,
-  estimateChipMs,
-} from "@/features/nature-patterns/services/estimatedCost";
+  describeEstimatedCost,
+  scaleSoftwareTiming,
+} from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /** Software-renderer times at 824 × 889, best of three runs on one machine, in thousandths of a second. */
 const SOFTWARE_MS = { pebbles: 494, currents: 254 };
 
-const PEBBLES_GPU_MS = estimateChipMs(
-  SOFTWARE_MS.pebbles,
-  { softwareMs: SOFTWARE_MS.currents, chipMs: curlFlowPattern.gpuMs },
+const PEBBLES_GPU_MS = scaleSoftwareTiming(
+  {
+    softwareMs: SOFTWARE_MS.pebbles,
+    referenceSoftwareMs: SOFTWARE_MS.currents,
+    referenceMs: curlFlowPattern.gpuMs,
+  },
   1
 );
 
@@ -20,13 +23,14 @@ export const distanceFieldPebblesPattern: GpuPattern = {
   kind: "gpu",
   id: "distance-field-pebbles",
   name: "Pebble beach",
+  subject: "ground",
   span: 0.5,
   animated: false,
   gpuMs: PEBBLES_GPU_MS,
-  costNote: `${describeEstimatedFill(
+  costNote: `${describeEstimatedCost(
     PEBBLES_GPU_MS,
-    `${SOFTWARE_MS.pebbles} thousandths against ${SOFTWARE_MS.currents} for the currents pattern, which takes ${curlFlowPattern.gpuMs} on the chip.`
-  )} It stands still: stored as a picture, about 0.04.`,
+    `this pattern was timed in a software renderer only, where it took ${SOFTWARE_MS.pebbles} thousandths of a second against ${SOFTWARE_MS.currents} for the currents pattern, which takes ${curlFlowPattern.gpuMs} on the chip.`
+  )} The beach stands still: stored as a picture, about 0.04.`,
   a: { label: "Worn round", min: 0, max: 1, initial: 0.7 },
   b: { label: "Wetness", min: 0, max: 1, initial: 0.45 },
   presets: [

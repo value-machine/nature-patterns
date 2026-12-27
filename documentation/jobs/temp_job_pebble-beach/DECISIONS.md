@@ -13,7 +13,7 @@ Updated: 2026-12-27
 | D4 | Hiding the grid | closed | Six layers from 1.1 to 11 cm, each turned, middles pushed up to 0.42 of a cell, some cells empty | loop-build | Stones may be about 1.4 cells long or more, so neighbours overlap |
 | D5 | Wetness between dry and wet | closed | Tops dry first, in patches | loop-build | Alternative: one even blend |
 | D6 | Cost | closed | About 3.4, an estimate: 494 against 254 for the currents in a software renderer. 790 before covered layers were skipped and `cos`/`sin` removed | loop-build | Fewer layers would be cheaper but leave holes between the stones |
-| D7 | Estimate wording | closed | Extracted to `services/estimatedCost.ts` for four patterns; the older cost lines are unchanged | loop-build | Required by code-style F2 (third copy) |
+| D7 | Estimate wording | closed | Uses the shared `estimated-cost/api/estimatedCost.ts` | loop-build | This lap had extracted its own; main gained the same extraction first, so this one was dropped |
 
 ## Log
 

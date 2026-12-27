@@ -1,9 +1,9 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import {
-  describeEstimatedFill,
-  estimateChipMs,
-} from "@/features/nature-patterns/services/estimatedCost";
+  describeEstimatedCost,
+  scaleSoftwareTiming,
+} from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /**
  * GLSL shared by the three canopy modes: where the crowns stand, how pieces are laid over each
@@ -48,21 +48,27 @@ vec3 sunlit(float shade){
 export const CANOPY_VIEW_GLSL =
   "vec2 q=p*.1+T*vec2(.07,.025); float px=max(fwidth(q.x),fwidth(q.y));";
 
-/** The measured pattern nearest in weight, timed in the same software renderer as the modes. */
-const CURRENTS = { softwareMs: 278, chipMs: curlFlowPattern.gpuMs };
+/** The measured pattern nearest in weight: 278 thousandths of a second in the software renderer. */
+const REFERENCE_SOFTWARE_MS = 278;
 
-/** Cost fields of one mode, estimated from its software-renderer time and the currents pattern's. */
+/**
+ * Cost fields of one mode. The reference graphics chip could not be reached, so the figure is the
+ * mode's software-renderer time scaled by the currents pattern, which was measured on both.
+ */
 export function estimateCanopyCost(
   softwareMs: number,
   sketchSoftwareMs: number
 ): Pick<GpuPattern, "gpuMs" | "costNote"> {
-  const gpuMs = estimateChipMs(softwareMs, CURRENTS, 1);
+  const referenceMs = curlFlowPattern.gpuMs;
+  const gpuMs = scaleSoftwareTiming(
+    { softwareMs, referenceSoftwareMs: REFERENCE_SOFTWARE_MS, referenceMs },
+    1
+  );
   return {
     gpuMs,
-    costNote: describeEstimatedFill(
+    costNote: describeEstimatedCost(
       gpuMs,
-      `${softwareMs} thousandths against ${CURRENTS.softwareMs} for the currents pattern, which takes ${CURRENTS.chipMs} on the chip. The first sketch of this mode took ${sketchSoftwareMs} there.`,
-      "mode"
+      `this mode was timed in a software renderer only, where it took ${softwareMs} thousandths against ${REFERENCE_SOFTWARE_MS} for the currents pattern, which takes ${referenceMs} on the chip. The first sketch of this mode took ${sketchSoftwareMs} there.`
     ),
   };
 }

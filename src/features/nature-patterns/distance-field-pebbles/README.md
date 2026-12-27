@@ -13,7 +13,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/glslNoise` — `hash2`, `noise`, `fbm`.
-- `@/features/nature-patterns/services/estimatedCost` — turns software-renderer times into the estimated cost.
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — turns software-renderer times into the estimated cost.
 - `@/features/nature-patterns/curl-flow/api/curlFlowPattern` — its measured cost, the yardstick of the estimate.
 
 ## Decisions

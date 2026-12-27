@@ -5,6 +5,7 @@ export const ridgedMountainsPattern: GpuPattern = {
   kind: "gpu",
   id: "ridged-mountains",
   name: "Mountain ridges",
+  subject: "ground",
   span: 12,
   animated: false,
   gpuMs: 0.3,

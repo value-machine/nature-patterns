@@ -5,6 +5,7 @@ export const sandRipplesPattern: GpuPattern = {
   kind: "gpu",
   id: "sand-ripples",
   name: "Sand ripples",
+  subject: "ground",
   span: 7,
   animated: false,
   gpuMs: 0.22,

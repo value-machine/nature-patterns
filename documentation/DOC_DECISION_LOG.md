@@ -19,7 +19,91 @@ A pebble beach from signed distance functions, in one shader pass.
 | D4 | Hiding the grid | closed | Six layers from 1.1 to 11 cm, each turned, middles pushed up to 0.42 of a cell, some cells empty | loop-build | Stones may be about 1.4 cells long or more, so neighbours overlap |
 | D5 | Wetness between dry and wet | closed | Tops dry first, in patches | loop-build | Alternative: one even blend |
 | D6 | Cost | closed | About 3.4, an estimate: 494 against 254 for the currents in a software renderer. 790 before covered layers were skipped and `cos`/`sin` removed | loop-build | Fewer layers would be cheaper but leave holes between the stones |
-| D7 | Estimate wording | closed | Extracted to `services/estimatedCost.ts` for four patterns; the older cost lines are unchanged | loop-build | Required by code-style F2 (third copy) |
+| D7 | Estimate wording | closed | Uses the shared `estimated-cost/api/estimatedCost.ts` | loop-build | This lap had extracted its own; main gained the same extraction first, so this one was dropped |
+
+## app-links-grouping — claude/app-links-grouping
+
+The page address carries the pattern or mode and its slider values, a Copy link button, and filter buttons by subject above the thumbnails.
+
+| id | topic | status | choice | source | notes |
+| D1 | Address shape | closed | `/?pattern=<id>&a=<n>&b=<n>`; a mode is named by its own id, with no separate mode part | loop-plan (clear-winner) | Mode ids are already unique in the catalog, so a second part could only contradict the first. `a` / `b` rather than slider labels, so rewording a label breaks no link. Both values are always written, so a link keeps its picture when a start value changes later |
+| D2 | Bad links | closed | Unknown pattern: the first pattern at its start values. Missing or non-number value: that slider's start value. Out of range: the nearest end. Sliders with a set step snap to it | loop-plan (clear-winner) | Nearest end keeps the intent of a link whose range was narrowed later. Snapping stops half steps the maths never gets from the slider (2.5 generations) |
+| D3 | History | closed | Choosing a pattern or mode adds an entry; sliders, presets and reset rewrite the entry, 400 ms after the last change | loop-plan (clear-winner) | Known browser limit, not tested here: Safari refuses more than 100 history writes in 30 s, so writing on every slider event could fail. Accepted: a drag followed within 0.4 s by Back or a top bar link is not in the entry left behind; picking another pattern writes it first |
+| D4 | Simulations | closed | Arriving by link, Back or Forward starts a simulation from scratch at the linked values | loop-plan (clear-winner) | The thumbnail has already grown it at the start values, so continuing would show another picture. After dragging, a simulation also remembers the path the sliders took; the link carries only where they ended |
+| D5 | Kinds | closed | Six: sky, water, ground and rock, plants, animals, ice | loop-refine (agent-pick, tie) | Alternative: "animals and ice" as one. Nobody looks for a snowflake among animals |
+| D6 | One kind per pattern | closed | A single value, the most recognisable use of the start picture | loop-plan (agent-pick, tie) | Alternative: a list, so "Currents and smoke" shows under water and sky. One value is simpler for the pattern laps running in parallel; a list can follow |
+| D7 | Field name | closed | `subject` | loop-plan (clear-winner) | `kind` already means `gpu` or `cpu` |
+| D8 | Filter and the stage | closed | Filtering changes the grid only; the picture on the stage stays, also when its thumbnail is hidden | loop-plan (agent-pick, tie) | Alternative: jump to the first of the kind; it would replace the picture someone is working on |
+| D9 | Hidden thumbnails | closed | Stay in the page, hidden | loop-plan (clear-winner) | Removing them would compute every picture again on each return to All |
+| D10 | Button row | closed | Kit `ChoiceButtonGroup`, built on `Button`, for this filter, the mode switch and the toolbox filter | loop-plan (clear-winner) | Third copy (naming rule F2). Alternative: `SegmentedControl` — one joined line that cannot wrap, so seven labels do not fit a phone |
+| D11 | A pending write never moves the visitor | closed | The address is written only while the browser still stands on the entry the sliders belong to | loop-check (review finding, reproduced) | The router changes the address before a page's code has loaded, so a write in between undid a click on Toolbox on a slow network |
+
+## frost-lichen-pattern — claude/frost-lichen-pattern
+
+A fifteenth pattern: diffusion-limited aggregation with round particles off any grid, drawn as smooth branches; Frost grows from the bottom edge, Lichen from a seed in the middle.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Grid or no grid | closed | Round particles off any grid: a new one rests exactly one diameter from the particle it touched, at the angle it arrived | loop-refine (clear-winner) | The owner rejected the sketch for looking pixelly, and a lattice shows as steps and right angles however it is blurred. Alternative: lattice plus a distance/blur pass (cheaper, but the grid directions stay visible in the branches) |
+| D2 | How it is drawn | closed | Never the particles: each is joined to its parent by a curve that bends through the joints, round-ended, width from how much hangs on it, colour from arrival order; frost gets six faint wide coats as a halo | loop-build | Vector strokes are anti-aliased at any zoom. Alternatives: soft discs (reads as beads, the primitive), offscreen blur (`ctx.filter` is missing in Safari) |
+| D3 | What low stickiness does | closed | A walker that touches but does not stick stays put and walks on; it never passes through the cluster | loop-plan (clear-winner) | The task's maths: stick with probability p. Low p fills the gaps (dense), high p leaves thin ferns |
+| D4 | Speed | closed | A per-cell "nearest particle is about this far" map lets a walker in open space jump that distance at once; close by it steps one particle width; a step budget bounds the worst case | loop-build | Measured 3 to 4 times faster than fixed coarse grids. One particle width cannot slip between two touching particles |
+| D5 | One look or two | closed | Both: Frost is the pattern (thumbnail, default), Lichen is its mode | loop-refine (agent-pick, tie) | Task title names both and offers modes "if both looks are kept". The same algorithm with another seed shape and paint; the Lichen look is the weaker of the two (reported to the orchestrator) |
+| D6 | Sliders | closed | Frost: Stickiness 0.1–1 (start 0.3), Crystals 500–4,000 (start 3,400). Lichen: Stickiness 0.08–0.6 (start 0.12), Size 300–1,800 (start 1,500) | loop-build | As the task asks (a = p, b = count). Ranges end where the area is full or the cost passes about 140 ms on the test machine |
+| D7 | Grid position and name | closed | After rain rings, before mountain ridges; thumbnail name "Frost on a window", mode name "Lichen on a stone" | loop-build (agent-pick) | Far from the other branching picture; names say what you see, like the other patterns |
+
+## leaf-veins-pattern — claude/leaf-veins-pattern
+
+A live pattern: leaf veins grown by space colonisation inside one large leaf, with two sliders (growth points, kill distance); the toolbox row "Space colonisation" is live.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Mode of the leaf-shapes pattern, or a pattern of its own | closed | A pattern of its own, folder `space-colonisation`, own thumbnail | loop-refine (agent-pick, tie) | Alternative: a mode on the `fourier-leaf` switch (no count changes, no new thumbnail). Against it: modes are "other ways to grow the same thing" (types, lap jungle-canopy D3), and this is another method with its own toolbox row; pattern folders are named for the method; a mode module importing the outline while `fourier-leaf` lists the mode would be an import cycle between two nested features |
+| D2 | Open or closed venation | closed | Open (a tree of veins, no loops) | loop-refine (clear-winner) | The task gives the open algorithm. Closed venation needs each point to be reached by every vein it attracts; deferred. The sketch showed the open form already reads as a leaf (straight midrib, arching side veins) |
+| D3 | The leaf | closed | One fixed plain `LeafShape` (no lobes, no teeth), tip up on a tall canvas, tip right on a wide one | loop-refine (agent-pick, tie) | Alternatives: a random leaf per visit (the picture must be the same on every visit), a lobed leaf (veins must turn round notches; the sliders are about the veins). Owner chose "one large green leaf on a dark ground" |
+| D4 | Slider a | closed | "Growth points", 200 to 2000, start 1000; the spacing of the Poisson-disc points is set so about that many land in the blade | loop-refine (clear-winner) | Task: "a = vein density (point count)". `placeSpacedPoints` takes a gap, not a count, and stops at 4000 points, so the points are placed over the leaf's bounding box only |
+| D5 | Slider b | closed | "Kill distance (% of leaf)", 0.6 to 4 % of the blade's length (stalk join to tip), start 1.2 | loop-refine (clear-winner) | Task: "b = kill distance". A share of the leaf length, so the picture is the same at every canvas size. The step is 0.6 % of the length; the kill distance is never below one step, or a vein could step over its point |
+| D6 | Nearest search | closed | Each growth point remembers its nearest vein node and is compared only with the nodes added in the last step; no spatial grid in the growth | loop-refine (clear-winner) | Task hint: "use a spatial grid for the nearest search". The memory makes the whole growth points × nodes comparisons (a few million), measured in the sketch; a grid would add code for no visible gain. The grid stays where it is, in the reused Poisson-disc placement |
+| D7 | A vein node that would grow the same way twice | closed | It heads for the nearest of its points instead; growth also stops after 1000 steps | loop-refine | Not in the paper. Without it a node between two points keeps making the same child for ever (seen in the sketch: 35,000 nodes, points never reached). Harm lands before anyone catches it: the page would hang |
+| D8 | Cost statement | closed | Measured live on the device by the existing cost line; the "good for" text gives the counts | loop-refine | No estimate is shown as a measurement |
+| D9 | Stubs | closed | Side twigs of one or two steps are trimmed after the growth, in one pass; a fork always keeps one branch | loop-build | Seen in the browser: a vein passing a point just outside the kill distance leaves a stub; hundreds of them read as hairs. Alternative: a smaller step (more nodes, same hairs, shorter) |
+| D10 | Grid place and look | closed | Between sand ripples and rain rings; green blade lighter towards the tip on the dark ground the owner chose, pale veins in thirteen width classes | loop-build (agent-pick, tie) | Alternative: last in the grid, next to the leaf shapes (two leaf pictures side by side). No green neighbour (lap jungle-canopy D8) |
+| D11 | No-WebGL notice | closed | "The patterns made on the processor still work", without a count | loop-build | Claim check found it said "three" while four thumbnails were processor patterns; this lap adds a fifth (debt signal I4, in the focus set) |
+| D12 | Cost of spreading the points | closed | Left as it is; reported to the orchestrator as a Foundation task | loop-build | Measured: `placeSpacedPoints` takes about half of `make` (45 to 53 % over two settings) (it throws darts until 2,500 miss in a row). Changing it is outside this lap's edges |
+
+## eroded-terrain — claude/eroded-terrain-pattern
+
+A new pattern, "Land shaped by rain" (`droplet-erosion`): droplet hydraulic erosion on a fixed 192 × 192 height map, made on the processor and drawn as shaded relief.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D0 | Add the pattern | closed | Yes, droplet hydraulic erosion as shaded relief | owner (backlog, via orchestrator) | Picked from a coarse sketch; "needs smoothing" |
+| D1 | Name and id | closed | Folder `droplet-erosion` (the method), title "Land shaped by rain" | loop-refine (clear winner) | Folders are named for the method, titles for what you see |
+| D2 | Step order and formulas | closed | Order as in Lague's published implementation; capacity `max(−climb, minSlope) × speed × water × 4`; speed `sqrt(speed² − climb × gravity)` | loop-plan | Beyer's PDF answered 503, so the paper itself was not read. Lague's code has the speed sign the other way (water slows downhill); the task's formula is the physical one |
+| D3 | Smoothing | closed | Digging brush 2.5 cells, no blur pass; picture enlarged with a cubic B-spline | loop-build (agent-picked tie) | Radius 2 left ragged one-cell trenches at 24,000 drops (0.045 deep against 0.022); radius 3 plus a blur washed the gullies out. Catmull-Rom enlarging showed the cells |
+| D4 | Map size and cost | closed | Fixed 192 × 192 cells; start 8,000 drops, most 24,000 | loop-build | Cost depends on the slider only, not the screen. 256 cells looked no sharper and needs 1.8× the drops. Chromium on a shared 2.1 GHz Xeon (noisy, ±20%): about 55 ms at 8,000, 115 ms at 24,000; with 4× slowdown about 230 and 510 ms |
+| D5 | Start land | closed | Three layers of gradient noise, each turned, low ground pressed flat | loop-build | Value noise showed straight creases once shaded; four layers left bumps that read as noise next to the gullies |
+| D6 | Shading | closed | Height colour (green low → sand high), rock on steep ground, pale sand on laid sediment, hillshade, hollows darkened | loop-build (agent-picked tie) | The first version coloured dug and laid ground with thresholds and read as blotches; plain hillshade left gullies as smears |
+| D7 | Start inertia | closed | 0 (slider 0–0.9) | loop-build (agent-picked tie) | At 8,000 drops, 0 gives the cleanest gullies and level basins; 0.05–0.1 looked furry. The slider starts at its lowest value |
+| D8 | Grid place | closed | Fourth, between currents and spots | loop-build | No green neighbour (README: look-alikes apart) |
+| D9 | Lost soil | closed | Soil a drop still carries at its end is lost, as published | loop-build | Laying it down at the end made bumps |
+| D10 | Rim | closed | No digging within the brush reach (3 cells) of the map rim | loop-build (test caught it) | Water running off the edge dug a canyon 1.1 deep at the top rim with three hills across; the crop hid most of it |
+| D11 | Lint | closed | Long functions split until the new files add no warnings | loop-check | Cost about 15% of `make` speed against the first inlined version |
+
+## sky-scattering — claude/sky-scattering
+
+The sky towards the sun from noon to dusk: single scattering by air, haze and ozone along each view ray, in one pass.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Toolbox map | closed | New row "Sky scattering along the view ray", every frame, weight 2, live; the lookup-table row stays not live | loop-refine (clear-winner) | Marking the lookup-table row live would be untrue: nothing is baked here |
+| D2 | View | closed | A camera towards the sun, tilted up, with three ranges of hills | loop-refine (agent-pick, tie) | Alternatives: a fisheye of the whole sky (reads as a diagram), sky only (reads as a gradient). The hills take their haze from the same scattering, so they show aerial perspective |
+| D3 | Movement | closed | A still picture (`animated: false`), drawn again only when a slider moves | loop-refine (agent-pick, tie) | Alternative: the sun moves by itself. Lost because the sun height is a slider, and a moving sun would fight it and cost every frame |
+| D4 | Slider ranges | closed | Sun height −6° to 55° (start 3), haze 0–1 (start 0.35) | loop-build | Below −6° single scattering is no longer a fair picture, and 24 steps start to differ from the reference |
+| D5 | Sunlight along the ray | closed | Closed form (Chapman function) and an exact path through an ozone shell | loop-plan (clear-winner) | Alternative: a second loop per step; more cost, and few steps give visible shells at dusk |
+| D6 | Ozone in red | closed | 0.0016 per km instead of the papers' 0.00065 | loop-build (agent-pick) | Their value belongs to 680 nm; screen red is near 610 nm. With 0.00065 dusk came out purple |
+| D7 | Light that bounced twice | closed | A rough term: air is also lit by the blue sky overhead | loop-build (agent-pick) | Pure single scattering left the upper sky dark and brown at low sun. The code and README call it a rough guess |
+| D8 | Estimated cost | closed | `estimated-cost/api/estimatedCost.ts` holds the scaling and the sentence; canopy, snowflake and waves use it | loop-plan (clear-winner) | Third use, so extracted (code-style F2). Figures and words of the others are unchanged |
 
 ## sea-shell-pattern — claude/sea-shell-pattern
 

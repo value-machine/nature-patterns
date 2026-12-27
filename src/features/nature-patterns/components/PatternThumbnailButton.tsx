@@ -5,6 +5,8 @@ import { cn } from "@/shared/utils/cn";
 interface PatternThumbnailButtonProps {
   pattern: NaturePattern;
   selected: boolean;
+  /** Filtered out: the button stays in the page, so its picture is not computed again. */
+  hidden: boolean;
   onSelect: (id: string) => void;
 }
 
@@ -12,12 +14,14 @@ interface PatternThumbnailButtonProps {
 export const PatternThumbnailButton = ({
   pattern,
   selected,
+  hidden,
   onSelect,
 }: PatternThumbnailButtonProps) => {
   const canvasRef = usePatternThumbnail(pattern);
   return (
     <button
       type="button"
+      hidden={hidden}
       aria-pressed={selected}
       onClick={() => onSelect(pattern.id)}
       className={cn(

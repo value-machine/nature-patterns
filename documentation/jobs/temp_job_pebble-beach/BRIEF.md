@@ -13,7 +13,6 @@ app — pick Pebble beach, move both sliders, copy the maths, check a phone.
 
 ## In scope
 - New nested feature `distance-field-pebbles/`, catalog entry, toolbox row, texts, tests.
-- `services/estimatedCost.ts`: the estimate arithmetic and wording, extracted at its third copy.
 
 ## Out of scope
 - Will NOT do: water, waves or moving stones. Will NOT add a shape library or a tiling texture.
@@ -23,12 +22,11 @@ app — pick Pebble beach, move both sliders, copy the maths, check a phone.
 | Feature area | Hook point | Ride / new |
 |---|---|---|
 | `nature-patterns/<pattern>/` | new folder | new, same shape as `crown-canopy` |
-| `nature-patterns/services` | catalog line; `estimatedCost.ts` | ride; extraction |
-| `crown-canopy`, `wind-waves`, `snowflake-growth` | their cost helpers call the shared one | ride, same text |
+| `nature-patterns/services` | catalog line | ride |
 | `toolbox-map/services/toolboxMethods.ts` | `live` flag, `makes` | ride |
 
 ## Foundation signals
-- third copy · estimate wording in three patterns → in this lap
+- third copy · estimate wording · solved on main (`estimated-cost/`) → used here
 
 ## Size
 S
@@ -39,5 +37,4 @@ DECISIONS.md D1–D7. Claim check: inline, no subagent (time box).
 ## Plan
 Acceptance test: `patternCatalog.test.ts` (pebble cost line) + `patternExport.test.ts` (runs over every pattern) + browser look.
 1. Shader prototype judged in a browser — done.
-2. Shared cost estimate; existing cost lines compared before and after — done, identical.
-3. Module, catalog, toolbox, README, tests — done.
+2. Module, catalog, toolbox, README, tests — done.

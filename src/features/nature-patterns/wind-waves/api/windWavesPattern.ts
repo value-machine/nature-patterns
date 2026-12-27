@@ -1,8 +1,8 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
+import { describeEstimatedCost } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
-import { describeEstimatedFill } from "@/features/nature-patterns/services/estimatedCost";
 
 /** Estimated, not measured on the reference chip (lap wind-waves-pattern D4). */
 const WAVES_GPU_MS = 0.7;
@@ -17,12 +17,14 @@ const WAVES_YARDSTICKS = [
 const listInWords = (items: (string | number)[]) =>
   `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
-/** What the waves took against the yardsticks, and the range that gives. */
-const WAVES_TIMING =
-  `${listInWords(WAVES_YARDSTICKS.map((y) => `${y.timesSlower} times as long as the ${y.name} pattern`))}. ` +
-  `Those take ${listInWords(WAVES_YARDSTICKS.map((y) => y.pattern.gpuMs.toFixed(2)))} on the chip, ` +
-  `which would put the waves at ${listInWords(WAVES_YARDSTICKS.map((y) => (y.timesSlower * y.pattern.gpuMs).toFixed(1)))}; ` +
-  `${WAVES_GPU_MS.toFixed(1)} is a pick from that range.`;
+const WAVES_COST_NOTE = describeEstimatedCost(
+  WAVES_GPU_MS,
+  "this pattern was timed in a software renderer only, where it took " +
+    `${listInWords(WAVES_YARDSTICKS.map((y) => `${y.timesSlower} times as long as the ${y.name} pattern`))}. ` +
+    `Those take ${listInWords(WAVES_YARDSTICKS.map((y) => y.pattern.gpuMs.toFixed(2)))} on the chip, ` +
+    `which would put the waves at ${listInWords(WAVES_YARDSTICKS.map((y) => (y.timesSlower * y.pattern.gpuMs).toFixed(1)))}; ` +
+    `${WAVES_GPU_MS.toFixed(1)} is a pick from that range.`
+);
 
 /**
  * Open sea under a steady wind: twenty sharpened sine waves summed, with exact slopes.
@@ -33,10 +35,11 @@ export const windWavesPattern: GpuPattern = {
   kind: "gpu",
   id: "wind-waves",
   name: "Waves on open water",
+  subject: "water",
   span: 16,
   animated: true,
   gpuMs: WAVES_GPU_MS,
-  costNote: describeEstimatedFill(WAVES_GPU_MS, WAVES_TIMING),
+  costNote: WAVES_COST_NOTE,
   a: { label: "Crest sharpness", min: 1, max: 32, initial: 24, step: 1 },
   b: { label: "Wind spread", min: 0, max: 1, initial: 0.73 },
   presets: [

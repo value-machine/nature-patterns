@@ -5,6 +5,7 @@ export const rainRingsPattern: GpuPattern = {
   kind: "gpu",
   id: "rain-rings",
   name: "Rain rings",
+  subject: "water",
   span: 9,
   animated: true,
   gpuMs: 0.28,
