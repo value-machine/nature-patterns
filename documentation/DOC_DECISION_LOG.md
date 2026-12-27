@@ -25,6 +25,55 @@ A live pattern: leaf veins grown by space colonisation inside one large leaf, wi
 | D10 | Grid place and look | closed | Between sand ripples and rain rings; green blade lighter towards the tip on the dark ground the owner chose, pale veins in thirteen width classes | loop-build (agent-pick, tie) | Alternative: last in the grid, next to the leaf shapes (two leaf pictures side by side). No green neighbour (lap jungle-canopy D8) |
 | D11 | No-WebGL notice | closed | "The patterns made on the processor still work", without a count | loop-build | Claim check found it said "three" while four thumbnails were processor patterns; this lap adds a fifth (debt signal I4, in the focus set) |
 | D12 | Cost of spreading the points | closed | Left as it is; reported to the orchestrator as a Foundation task | loop-build | Measured: `placeSpacedPoints` takes about half of `make` (45 to 53 % over two settings) (it throws darts until 2,500 miss in a row). Changing it is outside this lap's edges |
+
+## eroded-terrain — claude/eroded-terrain-pattern
+
+A new pattern, "Land shaped by rain" (`droplet-erosion`): droplet hydraulic erosion on a fixed 192 × 192 height map, made on the processor and drawn as shaded relief.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D0 | Add the pattern | closed | Yes, droplet hydraulic erosion as shaded relief | owner (backlog, via orchestrator) | Picked from a coarse sketch; "needs smoothing" |
+| D1 | Name and id | closed | Folder `droplet-erosion` (the method), title "Land shaped by rain" | loop-refine (clear winner) | Folders are named for the method, titles for what you see |
+| D2 | Step order and formulas | closed | Order as in Lague's published implementation; capacity `max(−climb, minSlope) × speed × water × 4`; speed `sqrt(speed² − climb × gravity)` | loop-plan | Beyer's PDF answered 503, so the paper itself was not read. Lague's code has the speed sign the other way (water slows downhill); the task's formula is the physical one |
+| D3 | Smoothing | closed | Digging brush 2.5 cells, no blur pass; picture enlarged with a cubic B-spline | loop-build (agent-picked tie) | Radius 2 left ragged one-cell trenches at 24,000 drops (0.045 deep against 0.022); radius 3 plus a blur washed the gullies out. Catmull-Rom enlarging showed the cells |
+| D4 | Map size and cost | closed | Fixed 192 × 192 cells; start 8,000 drops, most 24,000 | loop-build | Cost depends on the slider only, not the screen. 256 cells looked no sharper and needs 1.8× the drops. Chromium on a shared 2.1 GHz Xeon (noisy, ±20%): about 55 ms at 8,000, 115 ms at 24,000; with 4× slowdown about 230 and 510 ms |
+| D5 | Start land | closed | Three layers of gradient noise, each turned, low ground pressed flat | loop-build | Value noise showed straight creases once shaded; four layers left bumps that read as noise next to the gullies |
+| D6 | Shading | closed | Height colour (green low → sand high), rock on steep ground, pale sand on laid sediment, hillshade, hollows darkened | loop-build (agent-picked tie) | The first version coloured dug and laid ground with thresholds and read as blotches; plain hillshade left gullies as smears |
+| D7 | Start inertia | closed | 0 (slider 0–0.9) | loop-build (agent-picked tie) | At 8,000 drops, 0 gives the cleanest gullies and level basins; 0.05–0.1 looked furry. The slider starts at its lowest value |
+| D8 | Grid place | closed | Fourth, between currents and spots | loop-build | No green neighbour (README: look-alikes apart) |
+| D9 | Lost soil | closed | Soil a drop still carries at its end is lost, as published | loop-build | Laying it down at the end made bumps |
+| D10 | Rim | closed | No digging within the brush reach (3 cells) of the map rim | loop-build (test caught it) | Water running off the edge dug a canyon 1.1 deep at the top rim with three hills across; the crop hid most of it |
+| D11 | Lint | closed | Long functions split until the new files add no warnings | loop-check | Cost about 15% of `make` speed against the first inlined version |
+
+## sea-shell-pattern — claude/sea-shell-pattern
+
+A coiled sea shell as a processor pattern: a logarithmic coil striped by Meinhardt's pigment cells, painted once into an RGBA picture.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Harness shape | closed | Processor pattern (`CpuPattern`), made once | loop-refine (agent-pick, tie) | Alternative: a GPU pattern whose simulation texture scrolls the pigment so the shell grows on screen. Lost because its cost could only be an estimate here (software renderer), the copied code would need a two-texture simulation in the game, and a third copy of the estimate wording would force an extraction that collides with the parallel pattern laps. The task itself says the pigment is cheap enough for the processor. Cost: the shell does not animate |
+| D2 | Where the picture is painted | closed | In the algorithm file, into an RGBA array on the shell (`paintShell`), inside `make`; `draw` only puts it on the canvas | loop-plan (clear-winner) | The cost shown is then the whole cost, the copied code gives a finished texture, and the picture is testable without a canvas. Alternative: paint in `draw` like `phyllotaxis` (cost shown would leave out nine tenths of the work) |
+| D3 | Sliders | closed | A = widening per turn (Raup's W, 1.6–4.5, start 3); B = stripes per turn (6–40, start 16) | loop-refine (clear-winner) | The task's own examples (coil tightness, stripe rhythm). B changes how many time steps pass per growth line, so the same pigment history is sampled finer or coarser and the picture changes smoothly |
+| D4 | Pigment equations | closed | Fowler, Meinhardt & Prusinkiewicz 1992 eq. 9 without inhibitor spread and base inhibitor production: base production inside the bracket, divided by the inhibitor | loop-plan | The task's from-memory form added the base production undivided; a research subagent read the paper and Meinhardt's BASIC programs. The book's eq. 2.1 itself was not opened |
+| D5 | Constants | closed | μ = ρ = 0.08, ν = 0.03, D = 0.08, ρ₀ = 0.05, κ = 0.2 | loop-build | The task's "wavy bands" set (ν 0.02, ρ₀ 0.01, κ 0.1) gave thin lines a quarter turn apart; these give stripes about as wide as the gaps |
+| D6 | What keeps it from being a pinwheel | closed | Cells run 14 % faster at the rim than at the seam and ±3 % each (seeded); growth lines trail 0.07·across² turns towards the rim | loop-build | Identical cells lock into dead-straight spokes (looked like a beach ball). Both are inside the model, no painted noise (owner taste). A 35 % pace difference gave diagonal chevrons instead of radial stripes |
+| D7 | Turns grown | closed | Enough for the innermost to be about a fortieth of the lip: 3 to 8 | loop-build | A fixed 4 left a blank disc in tight coils |
+| D8 | Toolbox map | closed | New row "Growth-line records (shell pigment)" in Growth, made once, weight 1, live; the map counts 55 | loop-refine (clear-winner) | No existing row fits: "Reaction-diffusion" is the 2-D grid with memory and already points at its own pattern |
+
+## coral-folds-pattern — claude/coral-folds-pattern
+
+A closed loop grown on the processor into coral folds (differential growth), drawn as one filled body with a lighter rim.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D0 | Add the pattern | closed | Yes: filled coral loop with a lighter rim on a dark ground, growing into folds; maths from inconvergent "Shepherding random growth" | owner (live sketch, via orchestrator) | Must differ from the Brain coral preset of reaction-diffusion |
+| D1 | Names | closed | Folder and id `differential-growth` (the method, like `poisson-disc`); shown as "Coral folds, lettuce edges"; functions `growLoopOnce`, `growFoldedLoop` | loop-refine (clear-winner) | Alternative `coral-folds` names one use; the toolbox row is called "Differential growth" |
+| D2 | How the growth is shown | closed | Growth is the second slider; the same seed makes a lower value an earlier moment of the same loop, so dragging it shows the growing. No animation | loop-refine (agent-pick, tie) | Alternative: animate the growth with a play button. That needs a new stepped-CPU mechanism in the stage hook and pattern type (outside this lap's edges, and a new mechanism for one consumer); the task names "growth" as a slider |
+| D3 | Chance of a random split | closed | 0.015 per edge and step | loop-build | At 0.0015 ("rare") the loop stalled near 200 points: on a smooth line pull and push balance and only random splits start new folds. 0.005 works but costs twice the steps; 0.04 gives stubbier folds |
+| D4 | How far full growth goes | closed | 2.6 points per (canvas area / fold width²), at most 1,500 points; fold width 0.035 to 0.08 of the shorter canvas side, start 0.05, growth start 0.85 | loop-build | 3.6 touched the canvas edge at wide folds. Narrow folds hit the 1,500 cap and stay a smaller body (cost before size). A test keeps full growth off the edges |
+| D5 | Look | closed | One filled body (#b8452f) with a soft shadow, lighter toward the rim by 14 thin see-through strokes clipped inside, and a bright rim line shifted toward the light; dark blue-black ground | loop-build | Five bands first: their edges showed as steps (owner taste: no hard edges). No texture |
+| D6 | Cost shown | closed | The app's live figure for processor patterns ("On your device just now"), a measurement and not an estimate; README gives 12 to 48 thousandths of a second, measured in Node on the cloud machine (26 to 35 in Chromium at the start values) | loop-build | No phone was measured |
+
 ## snowflake-pattern — claude/snowflake-pattern
 
 A snow crystal that grows from one frozen cell (Reiter's hexagonal cellular model) as a GPU simulation pattern: it rests when an arm reaches the rim and starts again, also on a slider move.

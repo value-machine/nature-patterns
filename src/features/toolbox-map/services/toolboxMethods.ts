@@ -181,7 +181,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "gullies and fans from thousands of simulated raindrops",
         where: "once",
         weight: 3,
-        live: false,
+        live: true,
       },
       {
         name: "Thermal erosion",
@@ -293,6 +293,14 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         live: true,
       },
       {
+        name: "Growth-line records (shell pigment)",
+        makes:
+          "sea-shell stripes, zigzags and tents: a row of cells writes its history as the edge grows",
+        where: "once",
+        weight: 1,
+        live: true,
+      },
+      {
         name: "Cellular automata",
         makes: "caves, forest fire, falling sand, moss spreading, snow crystals",
         where: "memory",
@@ -318,7 +326,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "lettuce edges, coral rims, folded leaves",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Phyllotaxis",

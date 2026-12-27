@@ -34,8 +34,8 @@ export const NaturePatternsView = () => {
       </header>
       {!hasWebgl2 && (
         <p role="status" className="rounded-md bg-muted p-3 text-sm">
-          This browser cannot compute the live shader pictures (they need WebGL 2). The patterns
-          made on the processor still work, and every text and formula still applies.
+          This browser cannot compute the live shader pictures (they need WebGL 2). The five
+          patterns made on the processor still work, and every text and formula still applies.
         </p>
       )}
       <PatternThumbnailGrid

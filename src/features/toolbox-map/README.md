@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The second view (`/toolbox`): a map of 55 methods games use to make nature from maths cheaply, grouped in 8 families, each with what it makes, where it runs, and how heavy it is. Filters: everything, live in this app, light enough for every frame, made once.
+The second view (`/toolbox`): a map of the methods games use to make nature from maths cheaply, grouped in 8 families, each with what it makes, where it runs, and how heavy it is. Filters: everything, live in this app, light enough for every frame, made once.
 
 ## Structure
 
@@ -17,5 +17,5 @@ The second view (`/toolbox`): a map of 55 methods games use to make nature from 
 
 ## Decisions
 
-- Methods marked `live` match a pattern in `nature-patterns`; keep them in step when a pattern is added ("Sums of sines and Gerstner waves" → `wind-waves`, "Dead leaves and texture bombing" → `crown-canopy`, "Cellular automata" → `snowflake-growth`, "Space colonisation" → `space-colonisation`).
+- Methods marked `live` match a pattern in `nature-patterns`; when a pattern is added, set the row it demonstrates to live (or add one). The pattern's own README names its row; no list or count of methods is kept by hand.
 - Game-specific marks from the source explainer ("in Merantau") were dropped; the app is game-neutral.

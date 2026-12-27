@@ -9,12 +9,15 @@ import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-di
 import { snowflakeGrowthPattern } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthPattern";
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
+import { differentialGrowthPattern } from "@/features/nature-patterns/differential-growth/api/differentialGrowthPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
+import { shellGrowthPattern } from "@/features/nature-patterns/shell-growth/api/shellGrowthPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
+import { dropletErosionPattern } from "@/features/nature-patterns/droplet-erosion/api/dropletErosionPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
 import { spaceColonisationPattern } from "@/features/nature-patterns/space-colonisation/api/spaceColonisationPattern";
@@ -25,6 +28,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   voronoiCracksPattern,
   recursiveBranchingPattern,
   curlFlowPattern,
+  dropletErosionPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
   snowflakeGrowthPattern,
@@ -34,7 +38,9 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   windWavesPattern,
   sandRipplesPattern,
   spaceColonisationPattern,
+  differentialGrowthPattern,
   rainRingsPattern,
+  shellGrowthPattern,
   ridgedMountainsPattern,
   domainWarpPattern,
   fractalCloudsPattern,
