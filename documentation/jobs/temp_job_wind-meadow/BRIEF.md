@@ -17,7 +17,6 @@ app — pick "Wind over a meadow" in the preview, watch it, move both sliders, t
 ## In scope
 
 - New nested feature `src/features/nature-patterns/wind-sway/`, catalog entry, toolbox row live, README lines.
-- The estimate wording and scaling, now used a third time, extracted to `services/estimatedGpuCost.ts` (code-style F2).
 
 ## Out of scope
 
@@ -29,12 +28,12 @@ app — pick "Wind over a meadow" in the preview, watch it, move both sliders, t
 | Feature area | Loop today | Hook point | Ride / new |
 |---|---|---|---|
 | `nature-patterns/<pattern>/` | one nested feature per pattern | new folder `wind-sway/` | new |
-| `nature-patterns/services/` | catalog list; cost wording copied in `crown-canopy`, `snowflake-growth`, `wind-waves` | one entry; shared cost helper | ride / new |
+| `nature-patterns/services/` | catalog list | one entry | ride |
 | `toolbox-map/services/toolboxMethods.ts` | "Wind sway" row, `live: false` | flag and wording | ride |
 
 ## Foundation signals
 
-- Third copy of "software timing scaled by a measured pattern" → in this lap.
+- Third copy of "software timing scaled by a measured pattern" → solved on main by the `estimated-cost` module.
 
 ## Size
 
@@ -47,8 +46,8 @@ Claim check: 3 confirmed · 0 refuted · 0 unverifiable · inline (the claims we
 
 ## Plan
 
-Acceptance test: `patternCatalog.test.ts` (estimate wording of `wind-sway`), `estimatedGpuCost.test.ts`, the export test over every pattern; look and flicker checked in Chromium (a shader cannot run in Vitest).
+Acceptance test: `patternCatalog.test.ts` (estimate wording of `wind-sway`), the export test over every pattern; look and flicker checked in Chromium (a shader cannot run in Vitest).
 
 1. Shader: rows, blades, gusts, light; look at frames, compare with wider search — Done.
-2. Shared cost helper, texts of the other patterns unchanged (compared before and after) — Done.
+2. Cost estimate on the shared `estimated-cost` module — Done.
 3. Catalog, toolbox row, READMEs, gates, browser check at 1280 and 400 px in light and dark — Done.

@@ -15,11 +15,6 @@
     "status": "in-progress"
   },
   {
-    "title": "Pattern: sky at any hour (Rayleigh and Mie scattering)",
-    "description": "Sky colour from single scattering along the view ray, from noon through sunset to dusk; sliders sun height and haze. Toolbox row for sky scattering: live or a new row for the direct form. Size S. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day.",
-    "status": "in-progress"
-  },
-  {
     "title": "Pattern: river network (drainage and flow accumulation)",
     "description": "Rivers and tributaries found on a height map by pouring equal rain on every cell and adding up what flows through. Toolbox row Drainage and flow accumulation live. Size S. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day.",
     "status": "in-progress"
@@ -27,11 +22,6 @@
   {
     "title": "Pattern: pebble beach (signed distance fields)",
     "description": "Rounded, varied, touching stones from distance functions, shaded round, wet or dry. Toolbox row Signed distance fields live. Size S. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day.",
-    "status": "in-progress"
-  },
-  {
-    "title": "App: links to a pattern at your slider settings, and grouping",
-    "description": "The address carries the pattern, mode and slider values, so a link opens the same picture; the thumbnail grid is grouped or filterable by kind (sky, water, ground, plants, animals and ice) as the set grows past twenty. Size M. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day.",
     "status": "in-progress"
   },
   {

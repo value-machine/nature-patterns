@@ -1,6 +1,21 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
-import { estimateFrameCost } from "@/features/nature-patterns/services/estimatedGpuCost";
+import {
+  describeEstimatedCost,
+  scaleSoftwareTiming,
+} from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
+
+/** Software-renderer times at 824 × 889, in milliseconds: this pattern and the currents pattern, which was measured on the chip. */
+const SOFTWARE_MS = { meadow: 420, currents: 249 };
+
+const MEADOW_GPU_MS = scaleSoftwareTiming(
+  {
+    softwareMs: SOFTWARE_MS.meadow,
+    referenceSoftwareMs: SOFTWARE_MS.currents,
+    referenceMs: curlFlowPattern.gpuMs,
+  },
+  1
+);
 
 /**
  * A meadow in perspective: rows of blades from near to far, each blade a parabola bent by gusts
@@ -10,14 +25,15 @@ import { estimateFrameCost } from "@/features/nature-patterns/services/estimated
 export const windSwayPattern: GpuPattern = {
   kind: "gpu",
   id: "wind-sway",
+  subject: "plants",
   name: "Wind over a meadow",
   span: 1.6,
   animated: true,
-  ...estimateFrameCost({
-    softwareMs: 420,
-    reference: { name: "the currents pattern", softwareMs: 249, chipMs: curlFlowPattern.gpuMs },
-    remark: "It is one of the heavier patterns here.",
-  }),
+  gpuMs: MEADOW_GPU_MS,
+  costNote: describeEstimatedCost(
+    MEADOW_GPU_MS,
+    `this pattern was timed in a software renderer only, where it took ${SOFTWARE_MS.meadow} thousandths of a second against ${SOFTWARE_MS.currents} for the currents pattern, which takes ${curlFlowPattern.gpuMs} on the chip. It is one of the heavier patterns here.`
+  ),
   a: { label: "Wind strength", min: 0, max: 1, initial: 0.55 },
   b: { label: "Gust size", min: 3, max: 12, initial: 5 },
   presets: [

@@ -16,6 +16,7 @@ const SEED = 7;
 export const diffusionAggregationPattern: CpuPattern<Aggregate> = {
   kind: "cpu",
   id: "diffusion-aggregation",
+  subject: "ice",
   name: "Frost on a window",
   a: { label: "Stickiness", min: 0.1, max: 1, initial: 0.3 },
   b: { label: "Crystals", min: 500, max: 4000, initial: 3400, step: 50 },

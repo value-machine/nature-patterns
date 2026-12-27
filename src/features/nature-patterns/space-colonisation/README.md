@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: veins grown by space colonisation (Runions and others, 2005) inside one large leaf, from the stalk until the blade is filled, thicker near the stalk.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/veinGrowth.ts` — the algorithm, with no imports so it copies as it is: `startVeinGrowth`, `stepVeinGrowth(growth, step, kill)` (one step; returns the next state and leaves its input alone), `growVeins({ rootX, rootY, points, step, kill })` (steps until no growth point is left, trims stubs, adds widths), `trimVeinStubs(nodes, parents)`, `veinWidths(parents)`, `isInsideOutline(outline, x, y)`. It knows nothing about leaves: any start point and any set of growth points work.

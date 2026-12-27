@@ -1,5 +1,15 @@
 [
   {
+    "title": "Pattern: sky at any hour (Rayleigh and Mie scattering)",
+    "description": "Sky colour from single scattering along the view ray, from noon through sunset to dusk; sliders sun height and haze. Toolbox row for sky scattering: live or a new row for the direct form. Size S. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day. Result: PR #22 (landed through #23), merged on green checks in the 2026-12-27 night run; owner reviews afterwards.",
+    "status": "done"
+  },
+  {
+    "title": "App: links to a pattern at your slider settings, and grouping",
+    "description": "The address carries the pattern, mode and slider values, so a link opens the same picture; the thumbnail grid is grouped or filterable by kind (sky, water, ground, plants, animals and ice) as the set grows past twenty. Size M. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day. Result: PR #23, merged on green checks in the 2026-12-27 night run as the owner chose; owner reviews afterwards.",
+    "status": "done"
+  },
+  {
     "title": "Pattern: frost and lichen (diffusion-limited aggregation)",
     "description": "Owner pick on the owner board (2026-12-27) from live sketches. Branching frost growing from an edge, or lichen from a seed. MATHS (Witten & Sander 1981): random walkers wander until they touch the cluster, then stick with probability p; launch just outside the cluster, kill when far away. SLIDERS: a = stickiness p (low = dense moss, high = thin branches), b = size / particle count. Modes via the existing pattern-modes mechanism if both looks are kept (Frost from an edge / Lichen from a centre). The sketch looked pixelly, which the owner will not accept: draw smooth (for example off-lattice particles as soft discs, or a distance/blur pass with shading by arrival order) and verify at 2x zoom. CPU, made once per slider change: keep it phone-safe and state the cost. Mark toolbox row “Diffusion-limited aggregation” live. Size S. OWNER TASTE (earlier laps): must read as the real thing, not as the primitive it is built from; no hard on/off edges that look pixelly or flicker (shade from the continuous value, anti-alias); no painted noise texture; costs shown in the app say when they are estimates. Result: PR #20, merged on green checks in the 2026-12-27 night run as the owner chose; owner reviews afterwards.",
     "status": "done"

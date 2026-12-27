@@ -4,15 +4,17 @@
 
 One GPU pattern of the nature-patterns playground with three modes on a switch: a forest canopy seen from straight above, computed per pixel in one pass with no textures. **Leaves** (the pattern itself): every crown is a heap of oval leaves, also along its outline. **Clumps**: every crown is a bunch of round caps on a sunflower spiral. **Sub-clumps**: the same, with smaller caps on the highest clump.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
-- `api/canopyGlsl.ts` — GLSL the three modes share (`CANOPY_GLSL`): the crown lookup (`findCrowns`), layering with soft edges (`lay`), tree colour, round-crown shadows, the light (`sunlit`); the first line of every `col` (`CANOPY_VIEW_GLSL`); `estimateCanopyCost` (on the shared `services/estimatedGpuCost.ts`).
+- `api/canopyGlsl.ts` — GLSL the three modes share (`CANOPY_GLSL`): the crown lookup (`findCrowns`), layering with soft edges (`lay`), tree colour, round-crown shadows, the light (`sunlit`); the first line of every `col` (`CANOPY_VIEW_GLSL`); `estimateCanopyCost` (copied once, as `estimateSnowflakeCost` in `snowflake-growth`; a third use extracts it).
 - `api/crownCanopyPattern.ts` — the Leaves mode (`layCrownInside`, `layLeaves`, `col`), sliders, presets, texts; lists the other two as its `modes`.
 - `api/clumpCanopyPatterns.ts` — the Clumps and Sub-clumps modes (`clumps`, `laySubClumps`).
 
 ## Dependencies
 
-- `@/features/nature-patterns/services/estimatedGpuCost` — turns the software-renderer timings into the cost figure and sentence.
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worked out and worded.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/glslNoise` — `hash`, `hash2`, `noise`, `fbm`.
 - `@/features/nature-patterns/curl-flow/api/curlFlowPattern` — its measured cost, the yardstick of the estimate.

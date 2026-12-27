@@ -77,6 +77,7 @@ export const fourierLeafPattern: CpuPattern<PlacedLeaf[]> = {
   kind: "cpu",
   id: "fourier-leaf",
   name: "Leaf shapes from a sum of waves",
+  subject: "plants",
   a: { label: "Lobes", min: 1, max: 9, initial: 5, step: 2 },
   b: { label: "Lobe depth", min: 0, max: 0.6, initial: 0.36 },
   presets: [

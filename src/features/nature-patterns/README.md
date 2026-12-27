@@ -12,13 +12,17 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
 - `services/webgl2PatternRenderer.ts` — one hidden WebGL2 context draws every GPU pattern and copies the picture into each visible 2D canvas (browsers allow few contexts per page); runs simulations as two float textures taking turns.
 - `services/patternCatalog.ts` — every pattern in grid order, `SELECTABLE_PATTERNS` (with modes), `findPattern` / `findPatternGroup` / `listPatternModes`, slider formatting, cost text. `pattern-export/` — nested feature for what "Copy the maths" gives at the current slider values (plain GLSL or a three.js `ShaderMaterial` for GPU patterns, plain TypeScript for CPU patterns); see its README.
-- `services/estimatedGpuCost.ts` — the cost figure and sentence of a pattern that could not be timed on the reference chip. `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
-- `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
+- `pattern-link/` — nested feature: the address of a picture (`?pattern=…&a=…&b=…`), written and read back safely; see its README.
+- `services/patternSubjects.ts` — the filter buttons above the grid. A pattern's `subject` (sky, water, ground, plants, animals, ice) says what its start picture shows most clearly.
+- `estimated-cost/api/estimatedCost.ts` — cost of a pattern timed only in a software renderer: scaled by a pattern measured on both, and the sentence that says it is an estimate.
+- `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
+- `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternAddress` (keeps selection and values in the page address), `usePatternSubjectFilter`, `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
 - `components/NaturePatternsView.tsx` and its parts (thumbnail grid, controls, details, code panel).
 
 ## Dependencies
 
-- `@/components/common/Button`, `@/components/common/RangeSlider`, `@/shared/hooks/usePrefersReducedMotion`, `@/shared/utils/cn`.
+- `react-router-dom` for the address.
+- `@/components/common/Button`, `@/components/common/ChoiceButtonGroup`, `@/components/common/CopyButton`, `@/components/common/RangeSlider`, `@/shared/hooks/usePrefersReducedMotion`, `@/shared/utils/cn`.
 - No WebGL library: raw WebGL2. Without WebGL2 the GPU pictures stay empty and a notice says so; CPU patterns still work.
 
 ## Decisions
@@ -26,7 +30,7 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - Pattern modules live in nested features with an `api/` folder: the public seam the architecture checks allow across nested features (lap nature-patterns D2).
 - Renderer and noise library stay in this feature's `services/`: only this feature draws, and a game copies the file (D3).
 - "Copy the maths" gives self-contained code at the current slider values, built from the same GLSL and algorithm files the app runs: GLSL or three.js for GPU patterns, TypeScript for CPU patterns (lap pattern-copy-export D1–D3). Sliders become constants named after their label (`COVER`), with `A`/`B` defined to them.
-- GPU costs are measured on a Radeon RX 6600M at 824 × 889 px; CPU costs are measured live on the visitor's device. A GPU cost that could not be measured on that chip says so in the app: the pattern sets `costNote` with the estimate and how it was made (lap jungle-canopy D6). The figure and its wording come from `services/estimatedGpuCost.ts`; patterns with a `costNote` are the estimates, every other GPU figure is measured (lap wind-meadow D6).
+- GPU costs are measured on a Radeon RX 6600M at 824 × 889 px; CPU costs are measured live on the visitor's device. A GPU cost that could not be measured on that chip says so in the app: the pattern sets `costNote` with the estimate and how it was made (lap jungle-canopy D6). The shared scaling and wording live in `estimated-cost/api/estimatedCost.ts`. A GPU pattern without `costNote` is measured.
 - Variants that need more than two numbers are modes of a pattern, not presets; modes keep the grid at one thumbnail per pattern (lap lsystem-branching D1).
 - Grid order keeps look-alikes apart: the canopy sits between the two water pictures, with no green neighbour (lap jungle-canopy D8). Frost sits just before the ridges, far from the other dark picture with branches (lap frost-lichen-pattern D7). The leaf veins sit between sand ripples and rain rings, away from the leaf shapes (lap leaf-veins-pattern D10).
 - A simulation says in words what its state channels hold and how it starts (`PatternSimulation.channels`, `startState`); the copy text reads them, so the exporter names no pattern (lap snowflake-pattern).
@@ -34,7 +38,9 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - A pattern may build on another pattern's algorithm file through its `api/` folder, one way only: `space-colonisation` grows its veins inside the outline from `fourier-leaf` and takes its growth points from `poisson-disc`. Its copy joins those files, so it still pastes without imports (lap leaf-veins-pattern D1).
 - The no-WebGL notice names no count of processor patterns: a count went stale as patterns were added (lap leaf-veins-pattern D11).
 - A processor pattern whose cost should not grow with the screen makes a fixed-size map and enlarges it when drawing (`droplet-erosion`: 192 × 192 cells, cubic B-spline). Its live cost line times `make` only, not the drawing (lap eroded-terrain D4).
-- A simulation says in words what its state channels hold and how it starts (`PatternSimulation.channels`, `startState`); the copy text reads them, so the exporter names no pattern (lap snowflake-pattern).
-- A simulation that has to start again (when it is finished, or when a slider moves) does so inside its step shader, with its bookkeeping in a spare texel: the stage, the playground and the copy need nothing extra (lap snowflake-pattern D3, D4).
 - A processor pattern that is a picture rather than a list of pieces paints it in `make`, into an RGBA array its data carries, so the cost shown is the whole cost and the copied code gives the same picture; `draw` only puts it on the canvas (`shell-growth`, lap sea-shell-pattern D2).
+- A GPU pattern whose picture only changes with its sliders is `animated: false`: the stage draws it once per change and shows no pause button (`sky-scattering`, lap sky-scattering D3).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.
+- The page address is where the choice and the slider values live: choosing a pattern or mode adds a history entry, sliders and presets rewrite the entry once they rest (lap app-links-grouping D3).
+- Arriving by link, Back or Forward starts a simulation from scratch at the linked values. A link carries where the sliders are, not the path they took, so a simulation someone steered while it grew can look different (D4).
+- Every pattern has one `subject`; the filter changes the grid only, never the picture on the stage, and hides thumbnails instead of removing them so they are not computed again (D6, D8, D9).

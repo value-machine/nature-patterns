@@ -12,9 +12,9 @@ Updated: 2026-12-27
 | D3 | Sliders | closed | A = wind strength (start 0.55), B = gust size in metres (3 to 12, start 5; smaller gusts deform blades, because the wind is read at the pixel) | loop-refine (agent-pick, tie) | Alternative for B: grass height, which says nothing about wind |
 | D4 | Gust speed | closed | Counted in gusts per second, 0.21 | loop-build | Dragging a slider scales the field instead of scrambling it. 0.36 moved thin tips more than a pixel per frame, which read as flicker |
 | D5 | Seed heads and flowers | closed | 7 % of blades carry a seed head, 3.5 % a daisy or buttercup, all maths | loop-build | Without them it read as a lawn or a crop |
-| D6 | Cost wording | closed | Extracted to `services/estimatedGpuCost.ts`, used by canopy, snowflake, waves and this pattern | loop-plan (clear-winner) | Third use (code-style F2). The other patterns' sentences are unchanged |
+| D6 | Cost wording | closed | From the shared `estimated-cost` module that landed on main during this lap | loop-build | This lap had extracted the same thing on its own; its copy was dropped at the merge |
 | D7 | Cost figure | closed | 2.9, estimated from `curl-flow` | loop-build | Nearest in weight; lighter yardsticks give 1.7 to 4.1 |
-| D8 | Grid place | closed | Between coral folds and rain rings | loop-build | No green neighbour (jungle-canopy D8) |
+| D8 | Grid place | closed | Between the sea shell and frost | loop-build | No green neighbour and no other sky (jungle-canopy D8) |
 
 ## Log
 

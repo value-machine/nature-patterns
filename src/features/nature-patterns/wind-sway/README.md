@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game: a meadow in perspective whose separate blades bend in gusts that travel over the field. Live example of the toolbox row "Wind sway".
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/windSwayPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)` with helpers `gust`, `sky` and `beyond`, slider specs, presets, texts and the estimated cost.
@@ -12,7 +14,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/glslNoise` — `hash`, `noise`, `fbm`, put in front of the pattern by the renderer.
-- `@/features/nature-patterns/services/estimatedGpuCost` and the `curl-flow` pattern's measured cost — the cost estimate.
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` and the `curl-flow` pattern's measured cost — the cost estimate.
 
 ## The maths
 

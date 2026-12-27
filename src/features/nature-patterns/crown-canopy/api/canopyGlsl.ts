@@ -1,6 +1,9 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
-import { estimateFrameCost } from "@/features/nature-patterns/services/estimatedGpuCost";
+import {
+  describeEstimatedCost,
+  scaleSoftwareTiming,
+} from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /**
  * GLSL shared by the three canopy modes: where the crowns stand, how pieces are laid over each
@@ -45,17 +48,27 @@ vec3 sunlit(float shade){
 export const CANOPY_VIEW_GLSL =
   "vec2 q=p*.1+T*vec2(.07,.025); float px=max(fwidth(q.x),fwidth(q.y));";
 
+/** The measured pattern nearest in weight: 278 thousandths of a second in the software renderer. */
+const REFERENCE_SOFTWARE_MS = 278;
+
 /**
- * Cost fields of one mode, scaled by the measured pattern nearest in weight: the currents, 278
- * thousandths of a second in the same software renderer run.
+ * Cost fields of one mode. The reference graphics chip could not be reached, so the figure is the
+ * mode's software-renderer time scaled by the currents pattern, which was measured on both.
  */
-export const estimateCanopyCost = (
+export function estimateCanopyCost(
   softwareMs: number,
   sketchSoftwareMs: number
-): Pick<GpuPattern, "gpuMs" | "costNote"> =>
-  estimateFrameCost({
-    subject: "this mode",
-    softwareMs,
-    reference: { name: "the currents pattern", softwareMs: 278, chipMs: curlFlowPattern.gpuMs },
-    remark: `The first sketch of this mode took ${sketchSoftwareMs} there.`,
-  });
+): Pick<GpuPattern, "gpuMs" | "costNote"> {
+  const referenceMs = curlFlowPattern.gpuMs;
+  const gpuMs = scaleSoftwareTiming(
+    { softwareMs, referenceSoftwareMs: REFERENCE_SOFTWARE_MS, referenceMs },
+    1
+  );
+  return {
+    gpuMs,
+    costNote: describeEstimatedCost(
+      gpuMs,
+      `this mode was timed in a software renderer only, where it took ${softwareMs} thousandths against ${REFERENCE_SOFTWARE_MS} for the currents pattern, which takes ${referenceMs} on the chip. The first sketch of this mode took ${sketchSoftwareMs} there.`
+    ),
+  };
+}

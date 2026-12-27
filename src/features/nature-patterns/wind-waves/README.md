@@ -4,15 +4,17 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game: a wind-driven sea made of twenty sharpened sine waves with exact (closed-form) slopes.
 
+Shown under **Water** in the grid filter (`subject: "water"`).
+
 ## Structure
 
 - `api/windWavesPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)` (with helpers `waveDir` and `sea`), slider specs, presets, texts, cost and the sentence that says the cost is an estimate.
 
 ## Dependencies
 
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worded.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate.
-- `@/features/nature-patterns/services/estimatedGpuCost` — opening and closing words of an estimated cost.
 - `@/features/nature-patterns/services/glslNoise` — `hash` and `hash2` give each wave its fixed random direction and phase.
 
 ## The maths

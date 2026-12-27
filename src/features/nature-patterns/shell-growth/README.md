@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: a nautilus-like shell seen from the side. The coil is a logarithmic spiral; its stripes are the record of a row of pigment cells along the growing lip. Made once, as a finished RGBA picture plus the pigment record.
 
+Shown under **Animals** in the grid filter (`subject: "animals"`).
+
 ## Structure
 
 - `api/shellGrowth.ts` — the algorithm, with no imports so it copies as it is: `growPigment` (the cells), `coilRadius` / `coilTurns` / `fitCoil` / `locateOnCoil` (the coil), `pigmentAt`, `paintShell` and `growShell` (all of it in one call).

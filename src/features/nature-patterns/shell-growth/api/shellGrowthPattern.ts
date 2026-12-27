@@ -11,6 +11,7 @@ export const shellGrowthPattern: CpuPattern<SeaShell> = {
   kind: "cpu",
   id: "shell-growth",
   name: "Coiled sea shell",
+  subject: "animals",
   a: { label: "Widening per turn", min: 1.6, max: 4.5, initial: 3 },
   b: { label: "Stripes per turn", min: 6, max: 40, initial: 16, step: 1 },
   presets: [

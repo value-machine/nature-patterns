@@ -24,6 +24,7 @@ interface ErodedLand {
 export const dropletErosionPattern: CpuPattern<ErodedLand> = {
   kind: "cpu",
   id: "droplet-erosion",
+  subject: "ground",
   name: "Land shaped by rain",
   a: { label: "Rainfall (drops)", min: 0, max: 24000, initial: 8000, step: 500 },
   b: { label: "Inertia", min: 0, max: 0.9, initial: 0 },

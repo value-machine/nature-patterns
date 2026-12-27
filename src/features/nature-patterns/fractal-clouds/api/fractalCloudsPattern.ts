@@ -5,6 +5,7 @@ export const fractalCloudsPattern: GpuPattern = {
   kind: "gpu",
   id: "fractal-clouds",
   name: "Clouds and fog",
+  subject: "sky",
   span: 11,
   animated: true,
   gpuMs: 0.32,

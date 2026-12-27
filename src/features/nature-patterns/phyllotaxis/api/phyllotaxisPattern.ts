@@ -54,6 +54,7 @@ export const phyllotaxisPattern: CpuPattern<Leaf[]> = {
   kind: "cpu",
   id: "phyllotaxis",
   name: "Seed heads and leaf rosettes",
+  subject: "plants",
   a: { label: "Turn per leaf (°)", min: 130, max: 145, initial: 137.5, step: 0.1 },
   b: { label: "Leaves", min: 40, max: 600, initial: 260, step: 1 },
   presets: [

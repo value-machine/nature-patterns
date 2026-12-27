@@ -23,10 +23,15 @@ export interface PatternPreset {
   b: number;
 }
 
+/** What a pattern's start picture shows most clearly; the filter above the thumbnails uses it. */
+export type PatternSubject = "sky" | "water" | "ground" | "plants" | "animals" | "ice";
+
 interface PatternBase {
   /** Folder name of the pattern module, e.g. `fractal-clouds`; for a mode, a unique name. */
   id: string;
   name: string;
+  /** A mode has the subject of the pattern whose thumbnail it shares. */
+  subject: PatternSubject;
   a: PatternSlider;
   b: PatternSlider;
   text: PatternText;
