@@ -10,9 +10,9 @@ import {
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
-  it("should hold fifteen patterns with unique ids when the catalog loads", () => {
-    expect(NATURE_PATTERNS).toHaveLength(15);
-    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(15);
+  it("should hold sixteen patterns with unique ids when the catalog loads", () => {
+    expect(NATURE_PATTERNS).toHaveLength(16);
+    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(16);
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {

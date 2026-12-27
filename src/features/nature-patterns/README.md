@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, snow crystals, tree spacing, leaf spirals, branching). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
+The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, snow crystals, tree spacing, leaf spirals, branching, leaf shapes). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
 
 ## Structure
 
-- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `snowflake-growth`, `poisson-disc`, `phyllotaxis`, `recursive-branching`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
+- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `snowflake-growth`, `poisson-disc`, `phyllotaxis`, `recursive-branching`, `fourier-leaf`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
 - `types/naturePattern.types.ts` — `GpuPattern` (GLSL `col`, optional simulation) and `CpuPattern` (`make` + `draw`). A pattern may have `modes`: whole patterns (own sliders, texts, copy) that share its thumbnail and are picked on a mode switch; `modeLabel` names each on the switch. The pattern itself is the first choice and the thumbnail (lap jungle-canopy D3).
 - `services/glslNoise.ts` — the shared GLSL noise library (`hash`, `hash2`, `noise`, `fbm`).
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
