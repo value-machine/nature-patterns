@@ -1,4 +1,6 @@
-// Differential growth of a closed loop. No imports: copy this file as it is.
+// Differential growth of a closed loop. Its one import is a helper file that copies along.
+import { sortIntoCells } from "@/features/nature-patterns/cell-buckets/api/cellBuckets";
+
 /** A closed loop as [x0, y0, x1, y1, …], in order; the last point joins the first. */
 export type LoopPoints = Float32Array;
 
@@ -123,9 +125,8 @@ interface PointGrid {
 }
 
 /**
- * Buckets point numbers into square cells of size `cell` (a counting sort, no lists).
- * Second neighbour grid of the playground: the other is `createNeighbourGrid` in
- * `poisson-disc/api/poissonDiscPlacement.ts`. Both files copy without imports, so each keeps its own.
+ * Buckets point numbers into square cells of size `cell`. `createNeighbourGrid` in
+ * `poisson-disc/api/poissonDiscPlacement.ts` is another kind: points are added to it one by one.
  */
 function createPointGrid(points: LoopPoints, cell: number): PointGrid {
   const [minX, minY, maxX, maxY] = loopBounds(points);
@@ -135,14 +136,10 @@ function createPointGrid(points: LoopPoints, cell: number): PointGrid {
   const row = (y: number): number => Math.floor((y - minY) / cell);
   const cellAt = (c: number, r: number): number =>
     c < 0 || r < 0 || c >= columns || r >= rows ? columns * rows : r * columns + c;
-  const cellOf = (i: number): number => cellAt(column(points[i * 2]), row(points[i * 2 + 1]));
-  const start = new Int32Array(columns * rows + 2);
-  const items = new Int32Array(points.length / 2);
-  for (let i = 0; i < items.length; i++) start[cellOf(i) + 1]++;
-  for (let c = 0; c <= columns * rows; c++) start[c + 1] += start[c];
-  const filled = start.slice(0, columns * rows);
-  for (let i = 0; i < items.length; i++) items[filled[cellOf(i)]++] = i;
-  return { column, row, cellAt, start, items };
+  const cellOf = new Int32Array(points.length / 2);
+  for (let i = 0; i < cellOf.length; i++)
+    cellOf[i] = cellAt(column(points[i * 2]), row(points[i * 2 + 1]));
+  return { column, row, cellAt, ...sortIntoCells(cellOf, columns * rows + 1) };
 }
 
 /** The box around a loop: [left, top, right, bottom]. */

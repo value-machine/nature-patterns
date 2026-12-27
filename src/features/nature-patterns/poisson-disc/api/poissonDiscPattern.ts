@@ -21,6 +21,7 @@ export const poissonDiscPattern: CpuPattern<SpacedTrees> = {
   kind: "cpu",
   id: "poisson-disc",
   name: "Trees that keep their distance",
+  subject: "plants",
   a: { label: "Room per tree", min: 0.03, max: 0.12, initial: 0.06 },
   b: { label: "Open places", min: 0, max: 1, initial: 0 },
   text: {

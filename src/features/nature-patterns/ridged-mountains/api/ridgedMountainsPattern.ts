@@ -1,5 +1,5 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
-import { estimateReworkedCost } from "@/features/nature-patterns/services/reworkedGpuCost";
+import { estimateReworkedCost } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /** Cost of the first version, measured on the reference chip; `wind-waves` was timed against it. */
 export const FIRST_RIDGES_GPU_MS = 0.3;
@@ -9,6 +9,7 @@ export const ridgedMountainsPattern: GpuPattern = {
   kind: "gpu",
   id: "ridged-mountains",
   name: "Mountain ridges",
+  subject: "ground",
   span: 12,
   animated: false,
   ...estimateReworkedCost(FIRST_RIDGES_GPU_MS, 3),

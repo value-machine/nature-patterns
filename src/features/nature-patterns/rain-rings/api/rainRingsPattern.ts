@@ -1,11 +1,12 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
-import { estimateReworkedCost } from "@/features/nature-patterns/services/reworkedGpuCost";
+import { estimateReworkedCost } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /** Rain rings: every grid square gives a drop its own time and place. */
 export const rainRingsPattern: GpuPattern = {
   kind: "gpu",
   id: "rain-rings",
   name: "Rain rings",
+  subject: "water",
   span: 9,
   animated: true,
   ...estimateReworkedCost(0.28, 1.4),

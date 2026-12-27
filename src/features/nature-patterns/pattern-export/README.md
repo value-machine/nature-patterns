@@ -19,5 +19,6 @@ The copy is built from the same pattern GLSL, noise library, shader builder and 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/patternShaderSource` — the shader builder the renderer uses too.
 - `@/features/nature-patterns/services/glslNoise`, `services/seededRandom.ts?raw` — inlined into the copies.
+- `@/features/nature-patterns/services/patternCatalog` — tests only: every pattern at its `startValues`.
 - Used by `@/features/nature-patterns/hooks/usePatternExport`.
-- Each CPU pattern's `copy` field (`api/<name>Pattern.ts`) supplies its algorithm source and usage example; a simulation's `seedSource` supplies the start state, and its `channels` and `startState` texts describe the state in the copy's comments.
+- Each CPU pattern's `copy` field (`api/<name>Pattern.ts`) supplies its algorithm source, shared helper sources and usage example; a moving one also names its step function (`motion.entry`), which the copy's header mentions; a simulation's `seedSource` supplies the start state, and its `channels` and `startState` texts describe the state in the copy's comments.

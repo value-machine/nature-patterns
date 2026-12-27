@@ -16,7 +16,7 @@ app — the three patterns, preview against the live site.
 
 ## In scope
 
-- The three pattern modules, their READMEs and tests; one shared cost-estimate helper.
+- The three pattern modules, their READMEs and tests; one function in `estimated-cost`.
 - `wind-waves`: the yardstick in its cost sentence only, because it read the ridges' figure.
 
 ## Out of scope
@@ -29,7 +29,7 @@ app — the three patterns, preview against the live site.
 |---|---|---|---|
 | `ridged-mountains`, `rain-rings` | GLSL `col` | same | ride |
 | `poisson-disc` | `draw` paints cogs | `api/treeCrownPainting.ts` | new file |
-| `services/` | `costNote` replaces the measured sentence | `reworkedGpuCost.ts` | new file |
+| `estimated-cost` | scales and words estimates | `estimateReworkedCost` | ride |
 | `wind-waves` | cost sentence reads `ridgedMountainsPattern.gpuMs` | `FIRST_RIDGES_GPU_MS` | ride |
 
 ## Size

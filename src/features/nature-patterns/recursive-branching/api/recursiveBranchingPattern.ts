@@ -15,6 +15,7 @@ export const recursiveBranchingPattern: CpuPattern<Segment[]> = {
   kind: "cpu",
   id: "recursive-branching",
   name: "Branches, roots, river arms",
+  subject: "plants",
   a: { label: "Fork angle (°)", min: 8, max: 50, initial: 25, step: 1 },
   b: { label: "Shrink per fork", min: 0.6, max: 0.86, initial: 0.78 },
   modeLabel: "Fork",

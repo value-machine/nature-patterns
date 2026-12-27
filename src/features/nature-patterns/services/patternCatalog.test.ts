@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
+  NATURE_PATTERNS,
   SELECTABLE_PATTERNS,
   describePatternCost,
   findPattern,
   findPatternGroup,
   listPatternModes,
   formatSliderValue,
+  isMovingPattern,
 } from "@/features/nature-patterns/services/patternCatalog";
+import {
+  PATTERN_SUBJECT_FILTERS,
+  matchesSubjectFilter,
+} from "@/features/nature-patterns/services/patternSubjects";
 
 describe("NATURE_PATTERNS", () => {
   it("should give every pattern and mode its own id when the catalog loads", () => {
@@ -28,6 +34,21 @@ describe("NATURE_PATTERNS", () => {
     const gpu = SELECTABLE_PATTERNS.filter((p) => p.kind === "gpu");
     expect(gpu.length).toBeGreaterThan(0);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
+  });
+});
+
+describe("pattern subjects", () => {
+  it("should give a mode the subject of its thumbnail when the catalog loads", () => {
+    for (const group of NATURE_PATTERNS)
+      for (const mode of listPatternModes(group)) expect(mode.subject, mode.id).toBe(group.subject);
+  });
+
+  it("should leave no filter button without a picture when the catalog loads", () => {
+    for (const { value } of PATTERN_SUBJECT_FILTERS)
+      expect(
+        NATURE_PATTERNS.some((p) => matchesSubjectFilter(p, value)),
+        value
+      ).toBe(true);
   });
 });
 
@@ -78,6 +99,12 @@ describe("pattern modes", () => {
     }
   });
 
+  it("should offer frost first and lichen as its mode when the aggregation thumbnail is picked", () => {
+    const frost = findPattern("diffusion-aggregation");
+    expect(listPatternModes(frost).map((m) => m.modeLabel)).toEqual(["Frost", "Lichen"]);
+    expect(findPatternGroup("lichen-aggregation").id).toBe("diffusion-aggregation");
+  });
+
   it("should list no modes when a pattern has none", () => {
     expect(listPatternModes(findPattern("fractal-clouds"))).toEqual([]);
   });
@@ -93,9 +120,29 @@ describe("formatSliderValue", () => {
   });
 });
 
+describe("isMovingPattern", () => {
+  it("should be true when a processor pattern has motion and false when it is made once", () => {
+    expect(isMovingPattern(findPattern("boids"))).toBe(true);
+    expect(isMovingPattern(findPattern("phyllotaxis"))).toBe(false);
+  });
+});
+
 describe("describePatternCost", () => {
+  it("should give the time of a step when a moving processor pattern is playing", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: 2.34 });
+    expect(cost).toContain("Every frame");
+    expect(cost).toContain("2.3 thousandths of a second per step");
+  });
+
+  it("should ask to press Play when a moving processor pattern was not timed yet", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: null });
+    expect(cost).toContain("Press Play");
+  });
+
   it("should report the measured time when a CPU pattern was just made", () => {
-    expect(describePatternCost(findPattern("phyllotaxis"), 0.4)).toContain("under 1");
+    expect(
+      describePatternCost(findPattern("phyllotaxis"), { makeMs: 0.4, stepMs: null })
+    ).toContain("under 1");
   });
 
   it("should say the figure is an estimate when a pattern was not timed on the graphics chip", () => {
@@ -128,6 +175,13 @@ describe("describePatternCost", () => {
 
   it("should keep the waves' yardstick at the ridges' measured figure when the ridges are reworked", () => {
     expect(describePatternCost(findPattern("wind-waves"), null)).toContain("0.31, 0.30 and 0.30");
+  });
+
+  it("should say the figure is an estimate and how it was made when the meadow pattern is shown", () => {
+    const cost = describePatternCost(findPattern("wind-sway"), null);
+    expect(cost).toContain("That is an estimate");
+    expect(cost).toContain("software renderer");
+    expect(cost).toContain("Not measured on a real graphics chip");
   });
 
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {

@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game.
 
+Shown under **Water** in the grid filter (`subject: "water"`).
+
 ## Structure
 
 - `api/rainRingsPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, texts and estimated cost.
@@ -12,7 +14,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/services/glslNoise` — the shared `hash`, `hash2`, `noise`, `fbm` GLSL library, put in front of the pattern by the renderer.
-- `@/features/nature-patterns/services/reworkedGpuCost` — the cost estimate.
+- `@/features/nature-patterns/estimated-cost/api/estimatedCost` — the cost estimate.
 
 ## Copy it into a game
 
@@ -35,4 +37,4 @@ In a 3D game, compute `p` from the world position (for example `position.xz`) or
 
 Every frame. The vector `sl` is the slope of the water: subtract it from the sideways part of your water normal instead of using the colour. The calm water between the drops is layered noise: a sum of sine waves showed as diagonal streaks.
 
-The figure in the app (`costNote`) is an estimate (`services/reworkedGpuCost.ts`): the first version was measured at 0.28 thousandths of a second on the reference chip, and this one takes about 1.4 times as long in a software renderer (SwiftShader, 824 × 889, both timed in one run). **Not measured:** any real graphics chip, any phone.
+The figure in the app (`costNote`) is an estimate (`estimateReworkedCost`): the first version was measured at 0.28 thousandths of a second on the reference chip, and this one takes about 1.4 times as long in a software renderer (SwiftShader, 824 × 889, both timed in one run). **Not measured:** any real graphics chip, any phone.

@@ -4,9 +4,12 @@
 
 One processor pattern of the nature-patterns playground: things that are placed or grown and need to know about each other, so they are made one after another, once.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.
+- The cell grid inside it (`createNeighbourGrid`) has a twin in `diffusion-aggregation/api/aggregateGrowth.ts` (`createTouchGrid`): both files copy without imports, so each keeps its own; a third one should be shared.
 - `api/poissonDiscPlacement.test.ts` — checks the maths.
 - `api/treeCrownPainting.ts` — how the app paints the trees and the dry grass: tufts of leaves heaped into an uneven dome, lit from the upper left, every tree its own shape and green (also between the two halves). For the picture only; the copy leaves it out.
 - `api/poissonDiscPattern.ts` — what is painted where, slider specs, texts and what the copy button adds (`copy`).
