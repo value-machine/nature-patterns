@@ -2,14 +2,14 @@ import { useToolboxMap } from "@/features/toolbox-map/hooks/useToolboxMap";
 import { ToolboxMethodRow } from "@/features/toolbox-map/components/ToolboxMethodRow";
 import { cn } from "@/shared/utils/cn";
 
-/** The whole toolbox: 55 methods for making nature from maths, filterable. */
+/** The whole toolbox: 56 methods for making nature from maths, filterable. */
 export const ToolboxMapView = () => {
   const { filter, setFilter, filters, families, whereLabel, weightLabel } = useToolboxMap();
   return (
     <div className="flex w-full flex-col gap-4 py-4 text-left sm:py-6">
       <header className="max-w-[66ch]">
         <h1 className="mb-2 font-heading text-3xl font-semibold sm:text-4xl">
-          The whole toolbox: 55 methods
+          The whole toolbox: 56 methods
         </h1>
         <p className="text-muted-foreground">
           These are the methods games use today to make nature from maths cheaply. Each says what it
