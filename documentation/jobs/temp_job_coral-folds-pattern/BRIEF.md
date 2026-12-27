@@ -8,7 +8,7 @@ The toolbox map lists "Differential growth" without a live example, and the owne
 
 ## Success check
 
-A fifteenth pattern, `differential-growth`, grows a closed loop on the processor with the task's maths (pull 0.45 toward the middle of the neighbours, push from every point within the fold width, split of stretched edges, grid for neighbours, typed arrays, at most 1,500 points); the grown loop never crosses itself; two sliders (fold width, growth); "Copy the maths" gives TypeScript that returns exactly what the app draws; the toolbox row is live.
+A new pattern, `differential-growth`, grows a closed loop on the processor with the task's maths (pull 0.45 toward the middle of the neighbours, push from every point within the fold width, split of stretched edges, grid for neighbours, typed arrays, at most 1,500 points); the grown loop never crosses itself; two sliders (fold width, growth); "Copy the maths" gives TypeScript that returns exactly what the app draws; the toolbox row is live.
 
 ## Owner test
 
@@ -17,7 +17,7 @@ A fifteenth pattern, `differential-growth`, grows a closed loop on the processor
 ## In scope
 
 - New nested feature `src/features/nature-patterns/differential-growth/` (`api/differentialGrowth.ts` + test, `api/differentialGrowthPattern.ts`, `README.md`), modelled on `poisson-disc/`.
-- Catalog entry, toolbox row `live: true`, pattern lists in READMEs, test counts → 15.
+- Catalog entry, toolbox row `live: true`, pattern lists in READMEs, test counts + 1 (17 after merging main).
 
 ## Out of scope
 
@@ -32,7 +32,7 @@ A fifteenth pattern, `differential-growth`, grows a closed loop on the processor
 | `nature-patterns/services/patternCatalog.ts` | `NATURE_PATTERNS` list in grid order | one import + one entry | ride |
 | `nature-patterns/pattern-export/` | its test runs every CPU pattern's copied code against `make` | none (no change) | ride |
 | `toolbox-map/services/toolboxMethods.ts` | "Differential growth" row, `live: false` | flag | ride |
-| `src/pages/HomePage.test.tsx` | counts 14 buttons | count | ride |
+| `src/pages/HomePage.test.tsx` | counts the pattern buttons | count | ride |
 
 ## Foundation signals
 
