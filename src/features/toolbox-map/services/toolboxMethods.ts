@@ -259,6 +259,14 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         live: true,
       },
       {
+        name: "Sky scattering along the view ray",
+        makes: "sky and sunset colours at any sun height, straight from the physics of air",
+        where: "frame",
+        weight: 2,
+        live: true,
+        note: "draw it again only when the sun has moved; lookup tables do the same for less",
+      },
+      {
         name: "Sky scattering with lookup tables",
         makes:
           "sky and sunset colours from the physics of air, cheap after a small bake (Hillaire 2020)",
