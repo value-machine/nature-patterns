@@ -90,6 +90,19 @@ describe("describePatternCost", () => {
     }
   });
 
+  it("should say the figure is an estimate and how it was made when the waves pattern is shown", () => {
+    const waves = findPattern("wind-waves");
+    const cost = describePatternCost(waves, null);
+    expect(cost).toContain("estimate");
+    expect(cost).toContain("software renderer");
+    expect(cost).toContain("Not measured on a real graphics chip");
+    if (waves.kind === "gpu") expect(cost).toContain(`About ${waves.gpuMs.toFixed(1)} thousandths`);
+  });
+
+  it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
+    expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
+  });
+
   it("should mention the step cost when the pattern is a simulation", () => {
     expect(describePatternCost(findPattern("reaction-diffusion"), null)).toContain("per step");
   });
