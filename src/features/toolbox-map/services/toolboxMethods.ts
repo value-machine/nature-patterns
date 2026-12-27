@@ -294,10 +294,10 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
       },
       {
         name: "Cellular automata",
-        makes: "caves, forest fire, falling sand, moss spreading",
+        makes: "caves, forest fire, falling sand, moss spreading, snow crystals",
         where: "memory",
         weight: 1,
-        live: false,
+        live: true,
       },
       {
         name: "Diffusion-limited aggregation",
@@ -318,11 +318,18 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "lettuce edges, coral rims, folded leaves",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Phyllotaxis",
         makes: "sunflowers, rosettes, pine cones, palm crowns",
+        where: "once",
+        weight: 1,
+        live: true,
+      },
+      {
+        name: "Fourier outlines",
+        makes: "leaf, petal and feather shapes: an edge drawn as a sum of a few waves",
         where: "once",
         weight: 1,
         live: true,

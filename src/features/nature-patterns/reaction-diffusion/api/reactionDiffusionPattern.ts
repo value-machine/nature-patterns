@@ -39,6 +39,9 @@ export const reactionDiffusionPattern: GpuPattern = {
     initialState: () => createReactionDiffusionSeed(REACTION_DIFFUSION_SIZE),
     seedSource,
     seedFunction: "createReactionDiffusionSeed",
+    channels: "red = u, green = v",
+    startState:
+      "red (u) = 1 everywhere and green (v) = 0, with a few small random squares of red 0.5 and green 0.5.",
     stepGlsl: `void main(){ vec2 e=1./vec2(256.),u=gl_FragCoord.xy*e; vec2 c=texture(uSim,u).rg;
   #define S(x,y) texture(uSim,u+vec2(x,y)*e).rg
   vec2 near=.2*(S(1,0)+S(-1,0)+S(0,1)+S(0,-1))+.05*(S(1,1)+S(-1,1)+S(1,-1)+S(-1,-1))-c;   // neighbours minus me

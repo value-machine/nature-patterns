@@ -55,12 +55,16 @@ export interface PatternSimulation {
   warmupSteps: number;
   /** Steps per animation frame while playing. */
   stepsPerFrame: number;
-  /** Measured cost of one step, in milliseconds (independent of the screen size). */
+  /** Cost of one step, in milliseconds (independent of the screen size): measured unless `costNote` says otherwise. */
   stepMs: number;
   /** Source of the file that makes `initialState` (no imports but the seeded random helper). */
   seedSource: string;
   /** Name of the function in `seedSource` that returns the start state. */
   seedFunction: string;
+  /** What the state texture's channels hold, for the copied code: "red = u, green = v". */
+  channels: string;
+  /** The start state in words, for the GLSL copy (which has no start-state function). */
+  startState: string;
 }
 
 /** A pattern each pixel can compute on its own: runs as a fragment shader every frame. */

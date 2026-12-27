@@ -6,9 +6,11 @@ import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/
 import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
+import { snowflakeGrowthPattern } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthPattern";
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { diffusionAggregationPattern } from "@/features/nature-patterns/diffusion-aggregation/api/diffusionAggregationPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
+import { differentialGrowthPattern } from "@/features/nature-patterns/differential-growth/api/differentialGrowthPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
@@ -17,6 +19,7 @@ import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rain
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
+import { fourierLeafPattern } from "@/features/nature-patterns/fourier-leaf/api/fourierLeafPattern";
 
 /** Every pattern, in the order of the thumbnail grid (mixed so neighbours look different). */
 export const NATURE_PATTERNS: readonly NaturePattern[] = [
@@ -25,16 +28,19 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   curlFlowPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
+  snowflakeGrowthPattern,
   phyllotaxisPattern,
   causticsPattern,
   crownCanopyPattern,
   windWavesPattern,
   sandRipplesPattern,
+  differentialGrowthPattern,
   rainRingsPattern,
   diffusionAggregationPattern,
   ridgedMountainsPattern,
   domainWarpPattern,
   fractalCloudsPattern,
+  fourierLeafPattern,
 ];
 
 /** Every pattern a visitor can pick: the thumbnails and their modes. */
