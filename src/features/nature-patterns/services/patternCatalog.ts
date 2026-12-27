@@ -28,6 +28,7 @@ import { dropletErosionPattern } from "@/features/nature-patterns/droplet-erosio
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
 import { spaceColonisationPattern } from "@/features/nature-patterns/space-colonisation/api/spaceColonisationPattern";
+import { distanceFieldPebblesPattern } from "@/features/nature-patterns/distance-field-pebbles/api/distanceFieldPebblesPattern";
 import { fourierLeafPattern } from "@/features/nature-patterns/fourier-leaf/api/fourierLeafPattern";
 
 /** Every pattern, in the order of the thumbnail grid (mixed so neighbours look different). */
@@ -35,6 +36,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   voronoiCracksPattern,
   recursiveBranchingPattern,
   curlFlowPattern,
+  distanceFieldPebblesPattern,
   dropletErosionPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
