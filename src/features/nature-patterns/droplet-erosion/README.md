@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: a height map that thousands of simulated raindrops have cut gullies into and laid sediment on (droplet hydraulic erosion, after Beyer 2015), shown as a shaded map from above.
 
+Shown under **Ground** in the grid filter (`subject: "ground"`).
+
 ## Structure
 
 - `api/dropletErosion.ts` — the algorithm, with no imports so it copies as it is: `makeNoiseHills(size, hillsAcross)` (land to start from), `rainOnLand(map, { drops, random, settings })` (changes the map; a map is `{ size, heights }`), and its parts `stepDroplet` (one drop, one cell) and `createErosionBrush`.

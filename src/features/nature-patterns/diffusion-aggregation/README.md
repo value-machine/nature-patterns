@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: diffusion-limited aggregation (Witten & Sander 1981). Random walkers wander one at a time and stick where they first touch the cluster, which grows branches by itself. Two modes on a switch above the sliders: **Frost** (grows up from the bottom edge) and **Lichen** (grows out from one seed in the middle).
 
+Shown under **Ice** in the grid filter (`subject: "ice"`).
+
 ## Structure
 
 - `api/aggregateGrowth.ts` — the algorithm, with no imports so it copies as it is: `growAggregate({ width, height, from, count, radius, stickiness, random, maxSteps? })` returns `{ radius, particles }`, each particle `[x, y, parent]` in arrival order; `countDescendants(particles)` gives how much hangs on each particle (1 at a tip).

@@ -67,6 +67,7 @@ export const NaturePatternsView = () => {
             onPreset={playground.applyPreset}
             onReset={playground.reset}
             onTogglePause={playground.togglePause}
+            getLink={playground.getLink}
           />
           <PatternDetails pattern={pattern} cost={stage.cost} />
           <PatternCodePanel pattern={pattern} values={values} />

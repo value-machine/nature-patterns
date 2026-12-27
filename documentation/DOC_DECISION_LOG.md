@@ -7,6 +7,23 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## app-links-grouping — claude/app-links-grouping
+
+The page address carries the pattern or mode and its slider values, a Copy link button, and filter buttons by subject above the thumbnails.
+
+| id | topic | status | choice | source | notes |
+| D1 | Address shape | closed | `/?pattern=<id>&a=<n>&b=<n>`; a mode is named by its own id, with no separate mode part | loop-plan (clear-winner) | Mode ids are already unique in the catalog, so a second part could only contradict the first. `a` / `b` rather than slider labels, so rewording a label breaks no link. Both values are always written, so a link keeps its picture when a start value changes later |
+| D2 | Bad links | closed | Unknown pattern: the first pattern at its start values. Missing or non-number value: that slider's start value. Out of range: the nearest end. Sliders with a set step snap to it | loop-plan (clear-winner) | Nearest end keeps the intent of a link whose range was narrowed later. Snapping stops half steps the maths never gets from the slider (2.5 generations) |
+| D3 | History | closed | Choosing a pattern or mode adds an entry; sliders, presets and reset rewrite the entry, 400 ms after the last change | loop-plan (clear-winner) | Known browser limit, not tested here: Safari refuses more than 100 history writes in 30 s, so writing on every slider event could fail. Accepted: a drag followed within 0.4 s by Back or a top bar link is not in the entry left behind; picking another pattern writes it first |
+| D4 | Simulations | closed | Arriving by link, Back or Forward starts a simulation from scratch at the linked values | loop-plan (clear-winner) | The thumbnail has already grown it at the start values, so continuing would show another picture. After dragging, a simulation also remembers the path the sliders took; the link carries only where they ended |
+| D5 | Kinds | closed | Six: sky, water, ground and rock, plants, animals, ice | loop-refine (agent-pick, tie) | Alternative: "animals and ice" as one. Nobody looks for a snowflake among animals |
+| D6 | One kind per pattern | closed | A single value, the most recognisable use of the start picture | loop-plan (agent-pick, tie) | Alternative: a list, so "Currents and smoke" shows under water and sky. One value is simpler for the pattern laps running in parallel; a list can follow |
+| D7 | Field name | closed | `subject` | loop-plan (clear-winner) | `kind` already means `gpu` or `cpu` |
+| D8 | Filter and the stage | closed | Filtering changes the grid only; the picture on the stage stays, also when its thumbnail is hidden | loop-plan (agent-pick, tie) | Alternative: jump to the first of the kind; it would replace the picture someone is working on |
+| D9 | Hidden thumbnails | closed | Stay in the page, hidden | loop-plan (clear-winner) | Removing them would compute every picture again on each return to All |
+| D10 | Button row | closed | Kit `ChoiceButtonGroup`, built on `Button`, for this filter, the mode switch and the toolbox filter | loop-plan (clear-winner) | Third copy (naming rule F2). Alternative: `SegmentedControl` — one joined line that cannot wrap, so seven labels do not fit a phone |
+| D11 | A pending write never moves the visitor | closed | The address is written only while the browser still stands on the entry the sliders belong to | loop-check (review finding, reproduced) | The router changes the address before a page's code has loaded, so a write in between undid a click on Toolbox on a slow network |
+
 ## frost-lichen-pattern — claude/frost-lichen-pattern
 
 A fifteenth pattern: diffusion-limited aggregation with round particles off any grid, drawn as smooth branches; Frost grows from the bottom edge, Lichen from a seed in the middle.
@@ -58,6 +75,21 @@ A new pattern, "Land shaped by rain" (`droplet-erosion`): droplet hydraulic eros
 | D9 | Lost soil | closed | Soil a drop still carries at its end is lost, as published | loop-build | Laying it down at the end made bumps |
 | D10 | Rim | closed | No digging within the brush reach (3 cells) of the map rim | loop-build (test caught it) | Water running off the edge dug a canyon 1.1 deep at the top rim with three hills across; the crop hid most of it |
 | D11 | Lint | closed | Long functions split until the new files add no warnings | loop-check | Cost about 15% of `make` speed against the first inlined version |
+
+## sky-scattering — claude/sky-scattering
+
+The sky towards the sun from noon to dusk: single scattering by air, haze and ozone along each view ray, in one pass.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Toolbox map | closed | New row "Sky scattering along the view ray", every frame, weight 2, live; the lookup-table row stays not live | loop-refine (clear-winner) | Marking the lookup-table row live would be untrue: nothing is baked here |
+| D2 | View | closed | A camera towards the sun, tilted up, with three ranges of hills | loop-refine (agent-pick, tie) | Alternatives: a fisheye of the whole sky (reads as a diagram), sky only (reads as a gradient). The hills take their haze from the same scattering, so they show aerial perspective |
+| D3 | Movement | closed | A still picture (`animated: false`), drawn again only when a slider moves | loop-refine (agent-pick, tie) | Alternative: the sun moves by itself. Lost because the sun height is a slider, and a moving sun would fight it and cost every frame |
+| D4 | Slider ranges | closed | Sun height −6° to 55° (start 3), haze 0–1 (start 0.35) | loop-build | Below −6° single scattering is no longer a fair picture, and 24 steps start to differ from the reference |
+| D5 | Sunlight along the ray | closed | Closed form (Chapman function) and an exact path through an ozone shell | loop-plan (clear-winner) | Alternative: a second loop per step; more cost, and few steps give visible shells at dusk |
+| D6 | Ozone in red | closed | 0.0016 per km instead of the papers' 0.00065 | loop-build (agent-pick) | Their value belongs to 680 nm; screen red is near 610 nm. With 0.00065 dusk came out purple |
+| D7 | Light that bounced twice | closed | A rough term: air is also lit by the blue sky overhead | loop-build (agent-pick) | Pure single scattering left the upper sky dark and brown at low sun. The code and README call it a rough guess |
+| D8 | Estimated cost | closed | `estimated-cost/api/estimatedCost.ts` holds the scaling and the sentence; canopy, snowflake and waves use it | loop-plan (clear-winner) | Third use, so extracted (code-style F2). Figures and words of the others are unchanged |
 
 ## sea-shell-pattern — claude/sea-shell-pattern
 

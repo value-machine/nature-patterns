@@ -5,6 +5,7 @@ export const curlFlowPattern: GpuPattern = {
   kind: "gpu",
   id: "curl-flow",
   name: "Currents and smoke",
+  subject: "water",
   span: 9,
   animated: true,
   gpuMs: 1.74,

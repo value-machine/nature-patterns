@@ -10,6 +10,7 @@ export const reactionDiffusionPattern: GpuPattern = {
   kind: "gpu",
   id: "reaction-diffusion",
   name: "Spots, stripes, brain coral",
+  subject: "animals",
   span: 1,
   animated: true,
   gpuMs: 0.06,

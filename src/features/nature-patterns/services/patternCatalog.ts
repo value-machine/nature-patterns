@@ -1,6 +1,7 @@
 import type {
   NaturePattern,
   PatternSlider,
+  PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/api/voronoiCracksPattern";
 import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
@@ -15,6 +16,7 @@ import { causticsPattern } from "@/features/nature-patterns/caustics/api/caustic
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
+import { skyScatteringPattern } from "@/features/nature-patterns/sky-scattering/api/skyScatteringPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
 import { shellGrowthPattern } from "@/features/nature-patterns/shell-growth/api/shellGrowthPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
@@ -40,6 +42,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   sandRipplesPattern,
   spaceColonisationPattern,
   differentialGrowthPattern,
+  skyScatteringPattern,
   rainRingsPattern,
   shellGrowthPattern,
   diffusionAggregationPattern,
@@ -74,6 +77,11 @@ export function findPatternGroup(id: string): NaturePattern {
 /** The choices on a pattern's mode switch: the pattern itself, then its modes. Empty without modes. */
 export function listPatternModes(group: NaturePattern): NaturePattern[] {
   return group.modes ? [group, ...group.modes] : [];
+}
+
+/** The slider values a pattern opens with. */
+export function startValues(pattern: NaturePattern): PatternValues {
+  return { a: pattern.a.initial, b: pattern.b.initial };
 }
 
 /** Step of a slider input: its own step, or 200 steps across the range. */
