@@ -21,6 +21,7 @@ export interface SeaShell {
   pixels: Uint8ClampedArray;
 }
 
+/** What `growShell` needs: the picture size, the two sliders and a random source. */
 export interface ShellOptions {
   width: number;
   height: number;
@@ -31,6 +32,7 @@ export interface ShellOptions {
   random: () => number;
 }
 
+/** What `growPigment` needs. */
 export interface PigmentOptions {
   /** Growth lines to record. */
   rows: number;
@@ -55,8 +57,9 @@ export interface CoilSpot {
   whorlWidth: number;
 }
 
-/** Growth lines recorded per full turn, and pigment cells across the whorl. */
+/** Growth lines recorded per full turn. */
 export const ROWS_PER_TURN = 180;
+/** Pigment cells across the whorl, from seam to rim. */
 export const CELLS_ACROSS = 72;
 /** Direction of the lip from the centre, in radians (y points down). */
 export const LIP_ANGLE = 0.5;
@@ -89,7 +92,7 @@ export function growPigment({ rows, cells, stepsPerRow, random }: PigmentOptions
   // Cells near the rim live faster than cells near the seam, and each a few percent its own way.
   const pace = Float32Array.from(
     { length: cells },
-    (_, i) => (1 + RIM_HASTE * (i / (cells - 1))) * (0.97 + 0.06 * random())
+    (_, i) => (1 + RIM_HASTE * (i / Math.max(1, cells - 1))) * (0.97 + 0.06 * random())
   );
   let a = Float32Array.from({ length: cells }, () => 0.5 + 0.5 * random());
   let next = new Float32Array(cells);
@@ -153,7 +156,7 @@ export function fitCoil(
   };
 }
 
-/** 0 below `edge0`, 1 above `edge1`, a soft S in between. */
+/** 0 at `edge0`, 1 at `edge1`, a soft S in between (the edges may run downwards). */
 function smooth(edge0: number, edge1: number, x: number): number {
   const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
@@ -249,6 +252,7 @@ function coverAt(shell: SeaShell, spot: CoilSpot, ground: CoilSpot): number {
   if (dx * dx + dy * dy > (shell.lipRadius + 3 * reach) ** 2) return 0;
   locateOnCoil(shell, spot);
   const cover = Math.min(1, Math.max(0, spot.inside + 0.5));
+  ground.inside = 0;
   if (cover < 1) {
     // The outline again, from a little up and to the left: where the light is blocked.
     ground.x = spot.x - reach * 0.7;

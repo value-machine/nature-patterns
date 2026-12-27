@@ -7,7 +7,7 @@ One processor pattern of the nature-patterns playground: a nautilus-like shell s
 ## Structure
 
 - `api/shellGrowth.ts` — the algorithm, with no imports so it copies as it is: `growPigment` (the cells), `coilRadius` / `coilTurns` / `fitCoil` / `locateOnCoil` (the coil), `pigmentAt`, `paintShell` and `growShell` (all of it in one call).
-- `api/shellGrowth.test.ts` — checks the coil maths, the pulse rhythm, the stripe count and the painted picture.
+- `api/shellGrowth.test.ts` — checks the coil maths, the pulse rhythm, the stripe count and the painted picture (including that no ground colour is mixed into the shell).
 - `api/shellGrowthPattern.ts` — slider specs, presets, texts and what the copy button adds (`copy`); `draw` only puts the painted pixels on the canvas.
 
 ## Dependencies

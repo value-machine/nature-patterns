@@ -149,6 +149,18 @@ describe("growShell", () => {
     expect(Math.max(...reds)).toBeGreaterThan(60);
   });
 
+  it("should mix no ground colour into the shell when a pixel lies fully inside it", () => {
+    const shell = grow();
+    for (let y = 0; y < 120; y++) {
+      for (let x = 0; x < 160; x++) {
+        if (locate(shell, x + 0.5, y + 0.5).inside < 1) continue;
+        const q = (y * 160 + x) * 4;
+        // The ground is bluish (22, 27, 33); cream and brown never have more blue than red.
+        expect(shell.pixels[q], `${x},${y}`).toBeGreaterThanOrEqual(shell.pixels[q + 2]);
+      }
+    }
+  });
+
   it("should lay down more stripes per turn when the rhythm is raised", () => {
     const stripes = (perTurn: number): number => {
       const { pigment, cells } = grow(3, perTurn);
