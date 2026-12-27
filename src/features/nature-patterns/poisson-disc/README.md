@@ -8,7 +8,7 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 - `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.
 - `api/poissonDiscPlacement.test.ts` — checks the maths.
-- `api/treeCrownPainting.ts` — how the app paints the trees and the dry grass: tufts of leaves heaped into an uneven dome, lit from the upper left, every tree its own shape and green. For the picture only; the copy leaves it out.
+- `api/treeCrownPainting.ts` — how the app paints the trees and the dry grass: tufts of leaves heaped into an uneven dome, lit from the upper left, every tree its own shape and green (also between the two halves). For the picture only; the copy leaves it out.
 - `api/poissonDiscPattern.ts` — what is painted where, slider specs, texts and what the copy button adds (`copy`).
 
 ## Dependencies

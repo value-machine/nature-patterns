@@ -12,7 +12,7 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
 - `services/webgl2PatternRenderer.ts` — one hidden WebGL2 context draws every GPU pattern and copies the picture into each visible 2D canvas (browsers allow few contexts per page); runs simulations as two float textures taking turns.
 - `services/patternCatalog.ts` — every pattern in grid order, `SELECTABLE_PATTERNS` (with modes), `findPattern` / `findPatternGroup` / `listPatternModes`, slider formatting, cost text. `pattern-export/` — nested feature for what "Copy the maths" gives at the current slider values (plain GLSL or a three.js `ShaderMaterial` for GPU patterns, plain TypeScript for CPU patterns); see its README.
-- `services/reworkedGpuCost.ts` — the cost estimate of a GPU pattern that changed after it was measured.
+- `services/reworkedGpuCost.ts` — the cost estimate of a GPU pattern that changed after it was measured; three older estimates still word this themselves (named in the file).
 - `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
 - `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
 - `components/NaturePatternsView.tsx` and its parts (thumbnail grid, controls, details, code panel).

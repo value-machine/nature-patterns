@@ -71,16 +71,16 @@ export function placeTrees(width: number, height: number): SpacedPoint[] {
     const paint = sheet.getContext("2d", { willReadFrequently: true });
     if (!paint) return;
     drawForestFloor(paint);
-    const drawHalf = (trees: SpacedPoint[], left: number): void => {
+    const drawHalf = (trees: SpacedPoint[], left: number, firstIndex: number): void => {
       paint.save();
       paint.beginPath();
       paint.rect(left, 0, width / 2, height);
       paint.clip();
-      trees.forEach(([x, y, r], i) => drawTreeCrown(paint, [x + left, y, r], i));
+      trees.forEach(([x, y, r], i) => drawTreeCrown(paint, [x + left, y, r], firstIndex + i));
       paint.restore();
     };
-    drawHalf(random, 0);
-    drawHalf(spaced, width / 2);
+    drawHalf(random, 0, 0);
+    drawHalf(spaced, width / 2, random.length); // its own numbers, so no tree is painted twice
     paint.fillStyle = "#f4f6e6";
     paint.fillRect(width / 2 - 1, 0, 3, height);
     ctx.drawImage(sheet, 0, 0);

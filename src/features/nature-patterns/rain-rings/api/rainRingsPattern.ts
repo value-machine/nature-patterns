@@ -23,7 +23,7 @@ export const rainRingsPattern: GpuPattern = {
     float big=.55+.45*hash(c+n*2.3+float(k)*5.);                     // every drop its own size
     vec2 q=p-c-hash2(c+n*3.1+float(k)*11.); float r=length(q),front=t*B*big,x1=(r-front)/(.05+.16*front);
     sl+=q/max(r,.02)*cos((r-front)*46.)*exp(-x1*x1)*(1.-t)*(1.-t)*big*smoothstep(0.,.06,r)*smoothstep(0.,.1,t);   // a few fine ripples, closest to the front
-    splash+=big*exp(-r*r*900.)*smoothstep(0.,.05,t)*smoothstep(.16,.05,t); }
+    splash+=big*exp(-r*r*900.)*smoothstep(0.,.05,t)*(1.-smoothstep(.05,.16,t)); }
   sl+=.45*(vec2(fbm(p*1.5+T*.22,4),fbm(p*1.5-T*.17+40.,4))-.5);                             // the water's own small unrest
   float up=dot(normalize(vec3(-sl*1.6,1.)),normalize(vec3(-.6,.8,1.)));                    // towards the bright part of the sky
   vec3 c=mix(vec3(.05,.12,.15),vec3(.27,.4,.44),smoothstep(.1,.85,up));                       // dark water against a grey sky

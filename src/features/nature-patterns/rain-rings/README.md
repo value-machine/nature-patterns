@@ -33,6 +33,6 @@ In a 3D game, compute `p` from the world position (for example `position.xz`) or
 
 ### Bake once or run every frame?
 
-Every frame. The vector `sl` is the slope of the water: subtract it from the sideways part of your water normal instead of using the colour.
+Every frame. The vector `sl` is the slope of the water: subtract it from the sideways part of your water normal instead of using the colour. The calm water between the drops is layered noise: a sum of sine waves showed as diagonal streaks.
 
 The figure in the app (`costNote`) is an estimate (`services/reworkedGpuCost.ts`): the first version was measured at 0.28 thousandths of a second on the reference chip, and this one takes about 1.4 times as long in a software renderer (SwiftShader, 824 × 889, both timed in one run). **Not measured:** any real graphics chip, any phone.
