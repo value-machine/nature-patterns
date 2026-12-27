@@ -21,7 +21,7 @@ src/
 │   │   ├── services/    # Pure functions, API calls
 │   │   └── types/       # TypeScript types for feature
 │   ├── nature-patterns/  # / playground: renderer, noise library, one nested feature per pattern
-│   ├── toolbox-map/      # /toolbox: map of 55 procedural methods
+│   ├── toolbox-map/      # /toolbox: map of 56 procedural methods
 │   └── tasks/           # Dev-only task backlog (/tasks)
 ├── layouts/             # App shell: wires features into page chrome
 │   ├── MainLayout/      # Main layout component

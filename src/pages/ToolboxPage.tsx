@@ -1,7 +1,7 @@
 import { ToolboxMapView } from "@/features/toolbox-map/components/ToolboxMapView";
 import { appScrollContentClassName } from "@/shared/theme/appViewLayout";
 
-/** `/toolbox`: the map of 55 procedural methods for nature in games. */
+/** `/toolbox`: the map of 56 procedural methods for nature in games. */
 export const ToolboxPage = () => (
   <div className={appScrollContentClassName}>
     <ToolboxMapView />
