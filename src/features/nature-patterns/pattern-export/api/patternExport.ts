@@ -75,7 +75,7 @@ function displayDeclarations(pattern: GpuPattern, values: PatternValues): string
     "uniform vec2 uRes; // size of the output in pixels",
     usesTime(pattern.glsl) ? "uniform float T; // time in seconds" : "",
     pattern.simulation
-      ? "uniform sampler2D uSim; // the simulation state (red = u, green = v)"
+      ? `uniform sampler2D uSim; // the simulation state (${pattern.simulation.channels})`
       : "",
     `const float SPAN = ${formatGlslFloat(pattern.span)}; // metres across the height of the output`,
     glslSliderConstants(pattern, values),
@@ -112,11 +112,11 @@ function buildSimulationGlslExport(
   const size = simulation.size;
   const comment = exportHeader(pattern, [
     `Two plain GLSL ES 3.00 (WebGL 2) fragment shaders, each starting at "${SHADER_DIVIDER}". Keep the state in two ${size} × ${size} float textures (RGBA16F, repeat wrapping) that take turns: shader 1 reads one and writes the other.`,
-    "Start state: red (u) = 1 everywhere and green (v) = 0, with a few small random squares of red 0.5 and green 0.5. The three.js format includes the exact start-state function.",
+    `Start state: ${simulation.startState} The three.js format includes the exact start-state function.`,
     `Run shader 1 about ${simulation.warmupSteps} times before the first picture, then ${simulation.stepsPerFrame} times per frame. Shader 2 draws the latest state; a finished pattern can also be stored as a texture.`,
   ]);
   const stepDeclarations = [
-    "uniform sampler2D uSim; // the state before this step (red = u, green = v)",
+    `uniform sampler2D uSim; // the state before this step (${simulation.channels})`,
     glslSliderConstants(pattern, values),
     "out vec4 o;",
   ].join("\n");
