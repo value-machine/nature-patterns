@@ -15,6 +15,7 @@ const SEED = 11;
 export const lichenAggregationPattern: CpuPattern<Aggregate> = {
   kind: "cpu",
   id: "lichen-aggregation",
+  subject: "ice",
   name: "Lichen on a stone",
   a: { label: "Stickiness", min: 0.08, max: 0.6, initial: 0.12 },
   b: { label: "Size", min: 300, max: 1800, initial: 1500, step: 50 },

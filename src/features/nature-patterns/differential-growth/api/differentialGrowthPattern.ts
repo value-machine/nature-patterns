@@ -64,6 +64,7 @@ export const differentialGrowthPattern: CpuPattern<FoldedLoop> = {
   kind: "cpu",
   id: "differential-growth",
   name: "Coral folds, lettuce edges",
+  subject: "animals",
   a: { label: "Fold width", min: 0.035, max: 0.08, initial: 0.05 },
   b: { label: "Growth", min: 0, max: 1, initial: 0.85 },
   text: {

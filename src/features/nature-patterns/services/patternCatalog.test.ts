@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  NATURE_PATTERNS,
   SELECTABLE_PATTERNS,
   describePatternCost,
   findPattern,
@@ -8,6 +9,10 @@ import {
   formatSliderValue,
   isMovingPattern,
 } from "@/features/nature-patterns/services/patternCatalog";
+import {
+  PATTERN_SUBJECT_FILTERS,
+  matchesSubjectFilter,
+} from "@/features/nature-patterns/services/patternSubjects";
 
 describe("NATURE_PATTERNS", () => {
   it("should give every pattern and mode its own id when the catalog loads", () => {
@@ -32,7 +37,20 @@ describe("NATURE_PATTERNS", () => {
   });
 });
 
-const untimed = { makeMs: null, stepMs: null };
+describe("pattern subjects", () => {
+  it("should give a mode the subject of its thumbnail when the catalog loads", () => {
+    for (const group of NATURE_PATTERNS)
+      for (const mode of listPatternModes(group)) expect(mode.subject, mode.id).toBe(group.subject);
+  });
+
+  it("should leave no filter button without a picture when the catalog loads", () => {
+    for (const { value } of PATTERN_SUBJECT_FILTERS)
+      expect(
+        NATURE_PATTERNS.some((p) => matchesSubjectFilter(p, value)),
+        value
+      ).toBe(true);
+  });
+});
 
 describe("snowflake-growth", () => {
   const snowflake = findPattern("snowflake-growth");
@@ -129,7 +147,7 @@ describe("describePatternCost", () => {
 
   it("should say the figure is an estimate when a pattern was not timed on the graphics chip", () => {
     for (const mode of listPatternModes(findPattern("crown-canopy"))) {
-      const cost = describePatternCost(mode, untimed);
+      const cost = describePatternCost(mode, null);
       expect(cost, mode.id).toContain("estimate");
       expect(cost, mode.id).toContain("software renderer");
       if (mode.kind === "gpu") expect(cost, mode.id).toContain(mode.gpuMs.toFixed(1));
@@ -138,7 +156,7 @@ describe("describePatternCost", () => {
 
   it("should say the figure is an estimate and how it was made when the waves pattern is shown", () => {
     const waves = findPattern("wind-waves");
-    const cost = describePatternCost(waves, untimed);
+    const cost = describePatternCost(waves, null);
     expect(cost).toContain("estimate");
     expect(cost).toContain("software renderer");
     expect(cost).toContain("Not measured on a real graphics chip");
@@ -146,16 +164,16 @@ describe("describePatternCost", () => {
   });
 
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
-    expect(describePatternCost(findPattern("caustics"), untimed)).not.toContain("estimate");
+    expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
   });
 
   it("should mention the step cost when the pattern is a simulation", () => {
-    expect(describePatternCost(findPattern("reaction-diffusion"), untimed)).toContain("per step");
+    expect(describePatternCost(findPattern("reaction-diffusion"), null)).toContain("per step");
   });
 
   it("should give the snowflake's step and display cost as estimates when it was timed in a software renderer only", () => {
     const snowflake = findPattern("snowflake-growth");
-    const cost = describePatternCost(snowflake, untimed);
+    const cost = describePatternCost(snowflake, null);
     expect(cost).toContain("per step");
     expect(cost).toContain("estimate");
     expect(cost).toContain("software renderer");

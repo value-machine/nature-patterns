@@ -130,6 +130,7 @@ function wingDirection(v: Float32Array, lean: Float32Array, i: number): [number,
 export const boidsPattern: CpuPattern<Flock> = {
   kind: "cpu",
   id: "boids",
+  subject: "animals",
   name: "Flock of birds, school of fish",
   a: { label: "Room per bird (m)", min: 0.6, max: 1.4, initial: 1 },
   b: { label: "Unrest", min: 0, max: 1, initial: 0.8 },

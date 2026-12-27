@@ -2,6 +2,7 @@ import type {
   CpuPatternTimes,
   NaturePattern,
   PatternSlider,
+  PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/api/voronoiCracksPattern";
 import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
@@ -17,6 +18,7 @@ import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { boidsPattern } from "@/features/nature-patterns/boids/api/boidsPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
+import { skyScatteringPattern } from "@/features/nature-patterns/sky-scattering/api/skyScatteringPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
 import { shellGrowthPattern } from "@/features/nature-patterns/shell-growth/api/shellGrowthPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
@@ -43,6 +45,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   boidsPattern,
   spaceColonisationPattern,
   differentialGrowthPattern,
+  skyScatteringPattern,
   rainRingsPattern,
   shellGrowthPattern,
   diffusionAggregationPattern,
@@ -79,6 +82,11 @@ export function listPatternModes(group: NaturePattern): NaturePattern[] {
   return group.modes ? [group, ...group.modes] : [];
 }
 
+/** The slider values a pattern opens with. */
+export function startValues(pattern: NaturePattern): PatternValues {
+  return { a: pattern.a.initial, b: pattern.b.initial };
+}
+
 /** Step of a slider input: its own step, or 200 steps across the range. */
 export function sliderStep(slider: PatternSlider): number {
   return slider.step ?? (slider.max - slider.min) / 200;
@@ -96,8 +104,11 @@ export function isMovingPattern(pattern: NaturePattern): boolean {
   return pattern.kind === "gpu" ? pattern.animated : pattern.motion !== undefined;
 }
 
-/** The "What it costs" line for a pattern; `cpuTimes` were measured just now on this device. */
-export function describePatternCost(pattern: NaturePattern, cpuTimes: CpuPatternTimes): string {
+/** The "What it costs" line for a pattern; `cpuTimes` were measured just now on this device (null: not timed). */
+export function describePatternCost(
+  pattern: NaturePattern,
+  cpuTimes: CpuPatternTimes | null
+): string {
   if (pattern.kind === "gpu") {
     if (pattern.costNote) return pattern.costNote;
     if (pattern.simulation) {
@@ -105,7 +116,8 @@ export function describePatternCost(pattern: NaturePattern, cpuTimes: CpuPattern
     }
     return `${pattern.gpuMs.toFixed(2)} thousandths of a second to fill an 824 × 889 view on a laptop graphics chip, every frame. Stored as a picture: about 0.04.`;
   }
-  return pattern.motion ? describeMotionCost(cpuTimes) : describeMakeCost(cpuTimes.makeMs);
+  const times = cpuTimes ?? { makeMs: null, stepMs: null };
+  return pattern.motion ? describeMotionCost(times) : describeMakeCost(times.makeMs);
 }
 
 function describeMakeCost(makeMs: number | null): string {

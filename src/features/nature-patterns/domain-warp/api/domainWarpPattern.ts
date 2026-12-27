@@ -5,6 +5,7 @@ export const domainWarpPattern: GpuPattern = {
   kind: "gpu",
   id: "domain-warp",
   name: "Swirled stone and oil",
+  subject: "ground",
   span: 9,
   animated: true,
   gpuMs: 0.3,

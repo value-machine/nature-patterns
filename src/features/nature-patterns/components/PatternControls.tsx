@@ -3,7 +3,9 @@ import type {
   PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import { usePatternSliders } from "@/features/nature-patterns/hooks/usePatternSliders";
+import { CopyButton } from "@/components/common/CopyButton";
 import { Button } from "@/components/common/Button";
+import { ChoiceButtonGroup } from "@/components/common/ChoiceButtonGroup";
 import { RangeSlider } from "@/components/common/RangeSlider";
 
 interface PatternControlsProps {
@@ -19,9 +21,11 @@ interface PatternControlsProps {
   onPreset: (values: PatternValues) => void;
   onReset: () => void;
   onTogglePause: () => void;
+  /** The address that opens this picture. */
+  getLink: () => string;
 }
 
-/** Mode switch, presets, the two sliders, reset, and pause for patterns that move. */
+/** Mode switch, presets, the two sliders, reset, pause for patterns that move, and copy link. */
 export const PatternControls = ({
   pattern,
   modes,
@@ -33,26 +37,19 @@ export const PatternControls = ({
   onPreset,
   onReset,
   onTogglePause,
+  getLink,
 }: PatternControlsProps) => {
   const sliders = usePatternSliders(pattern, values);
   return (
     <div className="flex flex-col gap-1">
       {modes.length > 0 && (
-        <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Mode">
-          {modes.map((mode) => (
-            <Button
-              key={mode.id}
-              type="button"
-              variant={mode.id === pattern.id ? "default" : "outline"}
-              size="sm"
-              className="min-h-11"
-              aria-pressed={mode.id === pattern.id}
-              onClick={() => onSelectMode(mode.id)}
-            >
-              {mode.modeLabel ?? mode.name}
-            </Button>
-          ))}
-        </div>
+        <ChoiceButtonGroup
+          aria-label="Mode"
+          className="mb-2"
+          options={modes.map((mode) => ({ value: mode.id, label: mode.modeLabel ?? mode.name }))}
+          value={pattern.id}
+          onValueChange={onSelectMode}
+        />
       )}
       {pattern.presets && (
         <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Presets">
@@ -91,6 +88,7 @@ export const PatternControls = ({
             {paused ? "Play" : "Pause"}
           </Button>
         )}
+        <CopyButton label="Copy link" getText={getLink} />
       </div>
     </div>
   );

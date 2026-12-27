@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: things that are placed or grown and need to know about each other, so they are made one after another, once. It has three modes on a switch above the sliders: **Fork** (binary forking, 2D), **Bush** and **Tree** (L-system grammars walked by a 3D turtle, drawn from the side).
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/branchGrowth.ts` — the algorithm, with no imports so it copies as it is: `growBranches({ width, height, forkDegrees, shrink, random })` returns `[x1, y1, x2, y2, thickness, depth][]`.

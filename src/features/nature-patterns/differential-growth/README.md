@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: a closed line that keeps getting longer in the same room, so it buckles into folds (differential growth). Drawn as one filled body with a lighter rim on a dark ground.
 
+Shown under **Animals** in the grid filter (`subject: "animals"`).
+
 ## Structure
 
 - `api/differentialGrowth.ts` — the algorithm (its one import, `cell-buckets/api/cellBuckets`, is put in front of it by the copy button): `growLoopOnce(points, { radius, maxPoints, width, height, random })` returns the loop one step later; `growFoldedLoop({ width, height, radius, growth, random })` grows a small ring and returns `{ points, radius }` (`points` is `[x0, y0, x1, y1, …]`, closed).

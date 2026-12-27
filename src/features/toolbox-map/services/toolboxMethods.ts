@@ -259,6 +259,14 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         live: true,
       },
       {
+        name: "Sky scattering along the view ray",
+        makes: "sky and sunset colours at any sun height, straight from the physics of air",
+        where: "frame",
+        weight: 2,
+        live: true,
+        note: "draw it again only when the sun has moved; lookup tables do the same for less",
+      },
+      {
         name: "Sky scattering with lookup tables",
         makes:
           "sky and sunset colours from the physics of air, cheap after a small bake (Hillaire 2020)",
@@ -461,11 +469,11 @@ export const TOOLBOX_WEIGHT_LABEL: Record<ToolboxWeight, string> = {
   3: "heavy",
 };
 
-export const TOOLBOX_FILTERS: readonly { id: ToolboxFilter; label: string }[] = [
-  { id: "all", label: "Everything" },
-  { id: "live", label: "Live in this app" },
-  { id: "light", label: "Light enough for every frame" },
-  { id: "once", label: "Made once" },
+export const TOOLBOX_FILTERS: readonly { value: ToolboxFilter; label: string }[] = [
+  { value: "all", label: "Everything" },
+  { value: "live", label: "Live in this app" },
+  { value: "light", label: "Light enough for every frame" },
+  { value: "once", label: "Made once" },
 ];
 
 const MATCHES: Record<ToolboxFilter, (m: ToolboxMethod) => boolean> = {

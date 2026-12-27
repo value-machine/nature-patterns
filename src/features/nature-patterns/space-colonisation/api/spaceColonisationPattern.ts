@@ -81,6 +81,7 @@ function drawVeins(ctx: CanvasRenderingContext2D, { veins, stalk, length }: Vein
 export const spaceColonisationPattern: CpuPattern<VeinedLeaf> = {
   kind: "cpu",
   id: "space-colonisation",
+  subject: "plants",
   name: "Leaf veins that grow to fill the blade",
   a: { label: "Growth points", min: 200, max: 2000, initial: 1000, step: 100 },
   b: { label: "Kill distance (% of leaf)", min: 0.6, max: 4, initial: 1.2, step: 0.1 },

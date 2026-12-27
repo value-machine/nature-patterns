@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game.
 
+Shown under **Animals** in the grid filter (`subject: "animals"`).
+
 ## Structure
 
 - `api/reactionDiffusionPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, presets, texts and measured cost, plus the simulation step shader and, in words, what the state channels hold and how it starts (`channels`, `startState`, used in the copied code's comments).

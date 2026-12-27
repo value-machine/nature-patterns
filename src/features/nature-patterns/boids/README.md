@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground, and the first that keeps moving: a murmuration of up to 5,000 starlings at dusk. Each bird follows three rules (separation, alignment, cohesion) toward the birds it sees, in three dimensions. Toolbox map row: "Boids".
 
+Shown under **Animals** in the grid filter (`subject: "animals"`).
+
 ## Structure
 
 - `api/boidsFlight.ts` — the algorithm: `createFlock({ count, spacing, unrest, random })` gives a flock in full flight; `flyFlock(flock, { spacing, unrest }, seconds)` moves it on, in place; `birdsForArea(width, height)` picks a number of birds. Its one import, `cell-buckets/api/cellBuckets`, is put in front of it by the copy button.

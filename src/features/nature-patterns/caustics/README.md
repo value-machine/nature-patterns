@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game.
 
+Shown under **Water** in the grid filter (`subject: "water"`).
+
 ## Structure
 
 - `api/causticsPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, texts and measured cost.
