@@ -87,6 +87,8 @@ export interface GpuPattern extends PatternBase {
 export interface CpuPatternCopy {
   /** Source of the algorithm file: no imports, so it pastes into any project. */
   algorithmSource: string;
+  /** Sources of shared helper files the algorithm imports, put in front of it. */
+  helperSources?: string[];
   /** Whether the algorithm takes a `random` function (then the seeded helper is added). */
   usesRandom: boolean;
   /** Name of the function `example` defines: `(width, height) => pieces`. */
@@ -104,8 +106,20 @@ export interface PatternValueNames {
   b: string;
 }
 
+/** What makes a CPU pattern keep moving after `make`: a step on the processor every frame. */
+export interface CpuPatternMotion<Data> {
+  /**
+   * Moves `data` on by `seconds`, in place, at the slider values of this moment: a slider steers
+   * the running picture instead of starting it again.
+   */
+  step(data: Data, values: PatternValues, seconds: number): void;
+  /** Name of the function `copy.example` defines for it: `(data, seconds) => void`. */
+  entry: string;
+}
+
 /**
- * A pattern whose pieces depend on each other: placed or grown once on the processor.
+ * A pattern whose pieces depend on each other: placed or grown once on the processor, and moved
+ * on every frame when it has `motion`.
  * `make` and `draw` use method syntax so any `CpuPattern<X>` fits in a list of `NaturePattern`.
  */
 export interface CpuPattern<Data = unknown> extends PatternBase {
@@ -115,6 +129,18 @@ export interface CpuPattern<Data = unknown> extends PatternBase {
   make(width: number, height: number, values: PatternValues): Data;
   /** Paint the pieces made by `make` (the canvas size is `ctx.canvas`). */
   draw(ctx: CanvasRenderingContext2D, data: Data): void;
+  /**
+   * Omitted: a still picture, made again when a slider or the canvas size changes. A moving one
+   * keeps its data when the size changes, so its `draw` must fit the pieces to any canvas.
+   */
+  motion?: CpuPatternMotion<Data>;
+}
+
+/** What a CPU pattern took on this device, in milliseconds; null while not timed. */
+export interface CpuPatternTimes {
+  makeMs: number | null;
+  /** Average of the latest steps of a moving pattern. */
+  stepMs: number | null;
 }
 
 export type NaturePattern = GpuPattern | CpuPattern;

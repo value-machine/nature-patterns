@@ -4,6 +4,7 @@ import {
   growFoldedLoop,
   type FoldedLoop,
 } from "@/features/nature-patterns/differential-growth/api/differentialGrowth";
+import cellBucketsSource from "@/features/nature-patterns/cell-buckets/api/cellBuckets.ts?raw";
 import algorithmSource from "@/features/nature-patterns/differential-growth/api/differentialGrowth.ts?raw";
 
 /** A smooth closed curve through the middles of the loop's edges (no corners at the points). */
@@ -74,6 +75,7 @@ export const differentialGrowthPattern: CpuPattern<FoldedLoop> = {
   },
   copy: {
     algorithmSource,
+    helperSources: [cellBucketsSource],
     usesRandom: true,
     entry: "growCoral",
     example: ({

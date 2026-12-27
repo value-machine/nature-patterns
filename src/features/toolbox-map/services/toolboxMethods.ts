@@ -181,7 +181,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "gullies and fans from thousands of simulated raindrops",
         where: "once",
         weight: 3,
-        live: false,
+        live: true,
       },
       {
         name: "Thermal erosion",
@@ -312,7 +312,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "frost, lightning, mineral ferns, coral fans",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Slime mould (Physarum) agents",
@@ -354,7 +354,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "full tree crowns, leaf veins, roots that fill a shape",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Shrinkage cracks",
@@ -401,7 +401,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "fish schools, flocks of birds",
         where: "tick",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Flow-field steering",

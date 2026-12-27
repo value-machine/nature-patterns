@@ -6,6 +6,7 @@ import {
   findPatternGroup,
   listPatternModes,
   formatSliderValue,
+  isMovingPattern,
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
@@ -30,6 +31,8 @@ describe("NATURE_PATTERNS", () => {
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
   });
 });
+
+const untimed = { makeMs: null, stepMs: null };
 
 describe("snowflake-growth", () => {
   const snowflake = findPattern("snowflake-growth");
@@ -78,6 +81,12 @@ describe("pattern modes", () => {
     }
   });
 
+  it("should offer frost first and lichen as its mode when the aggregation thumbnail is picked", () => {
+    const frost = findPattern("diffusion-aggregation");
+    expect(listPatternModes(frost).map((m) => m.modeLabel)).toEqual(["Frost", "Lichen"]);
+    expect(findPatternGroup("lichen-aggregation").id).toBe("diffusion-aggregation");
+  });
+
   it("should list no modes when a pattern has none", () => {
     expect(listPatternModes(findPattern("fractal-clouds"))).toEqual([]);
   });
@@ -93,14 +102,34 @@ describe("formatSliderValue", () => {
   });
 });
 
+describe("isMovingPattern", () => {
+  it("should be true when a processor pattern has motion and false when it is made once", () => {
+    expect(isMovingPattern(findPattern("boids"))).toBe(true);
+    expect(isMovingPattern(findPattern("phyllotaxis"))).toBe(false);
+  });
+});
+
 describe("describePatternCost", () => {
+  it("should give the time of a step when a moving processor pattern is playing", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: 2.34 });
+    expect(cost).toContain("Every frame");
+    expect(cost).toContain("2.3 thousandths of a second per step");
+  });
+
+  it("should ask to press Play when a moving processor pattern was not timed yet", () => {
+    const cost = describePatternCost(findPattern("boids"), { makeMs: 120, stepMs: null });
+    expect(cost).toContain("Press Play");
+  });
+
   it("should report the measured time when a CPU pattern was just made", () => {
-    expect(describePatternCost(findPattern("phyllotaxis"), 0.4)).toContain("under 1");
+    expect(
+      describePatternCost(findPattern("phyllotaxis"), { makeMs: 0.4, stepMs: null })
+    ).toContain("under 1");
   });
 
   it("should say the figure is an estimate when a pattern was not timed on the graphics chip", () => {
     for (const mode of listPatternModes(findPattern("crown-canopy"))) {
-      const cost = describePatternCost(mode, null);
+      const cost = describePatternCost(mode, untimed);
       expect(cost, mode.id).toContain("estimate");
       expect(cost, mode.id).toContain("software renderer");
       if (mode.kind === "gpu") expect(cost, mode.id).toContain(mode.gpuMs.toFixed(1));
@@ -109,7 +138,7 @@ describe("describePatternCost", () => {
 
   it("should say the figure is an estimate and how it was made when the waves pattern is shown", () => {
     const waves = findPattern("wind-waves");
-    const cost = describePatternCost(waves, null);
+    const cost = describePatternCost(waves, untimed);
     expect(cost).toContain("estimate");
     expect(cost).toContain("software renderer");
     expect(cost).toContain("Not measured on a real graphics chip");
@@ -117,16 +146,16 @@ describe("describePatternCost", () => {
   });
 
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
-    expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
+    expect(describePatternCost(findPattern("caustics"), untimed)).not.toContain("estimate");
   });
 
   it("should mention the step cost when the pattern is a simulation", () => {
-    expect(describePatternCost(findPattern("reaction-diffusion"), null)).toContain("per step");
+    expect(describePatternCost(findPattern("reaction-diffusion"), untimed)).toContain("per step");
   });
 
   it("should give the snowflake's step and display cost as estimates when it was timed in a software renderer only", () => {
     const snowflake = findPattern("snowflake-growth");
-    const cost = describePatternCost(snowflake, null);
+    const cost = describePatternCost(snowflake, untimed);
     expect(cost).toContain("per step");
     expect(cost).toContain("estimate");
     expect(cost).toContain("software renderer");

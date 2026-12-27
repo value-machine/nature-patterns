@@ -9,6 +9,7 @@ import {
   SELECTABLE_PATTERNS,
   findPattern,
   findPatternGroup,
+  isMovingPattern,
   listPatternModes,
 } from "@/features/nature-patterns/services/patternCatalog";
 import { getSharedPatternRenderer } from "@/features/nature-patterns/services/webgl2PatternRenderer";
@@ -26,6 +27,8 @@ export interface PatternPlayground {
   modes: readonly NaturePattern[];
   values: PatternValues;
   paused: boolean;
+  /** Whether the pattern moves, so there is something to pause. */
+  canPause: boolean;
   select: (id: string) => void;
   setValues: (values: PatternValues) => void;
   /** Sets both sliders; a simulation starts over so the new values grow from scratch. */
@@ -63,6 +66,7 @@ export function usePatternPlayground(): PatternPlayground {
     modes: listPatternModes(group),
     values: valuesById[currentId],
     paused,
+    canPause: isMovingPattern(pattern),
     select: setCurrentId,
     setValues,
     applyPreset: (values) => {
