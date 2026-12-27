@@ -48,6 +48,9 @@ export const CANOPY_VIEW_GLSL =
 const REFERENCE_SOFTWARE_MS = 278;
 
 /**
+ * Also copied as `estimateSnowflakeCost` in `snowflake-growth/api/snowflakeGrowthPattern.ts`:
+ * a third use extracts it (code-style F2).
+ *
  * Cost fields of one mode. The reference graphics chip could not be reached, so the figure is the
  * mode's software-renderer time scaled by the currents pattern, which was measured on both.
  */

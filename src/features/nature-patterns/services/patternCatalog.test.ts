@@ -10,9 +10,9 @@ import {
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
-  it("should hold fourteen patterns with unique ids when the catalog loads", () => {
-    expect(NATURE_PATTERNS).toHaveLength(14);
-    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(14);
+  it("should hold fifteen patterns with unique ids when the catalog loads", () => {
+    expect(NATURE_PATTERNS).toHaveLength(15);
+    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(15);
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {
@@ -26,8 +26,25 @@ describe("NATURE_PATTERNS", () => {
 
   it("should define col(vec2 p) in every GPU pattern when it runs on the graphics chip", () => {
     const gpu = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
-    expect(gpu).toHaveLength(11);
+    expect(gpu).toHaveLength(12);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
+  });
+});
+
+describe("snowflake-growth", () => {
+  const snowflake = findPattern("snowflake-growth");
+
+  it("should be a simulation that starts from an empty state when the catalog loads", () => {
+    if (snowflake.kind !== "gpu" || !snowflake.simulation) throw new Error("not a simulation");
+    const { simulation } = snowflake;
+    const seed = simulation.initialState();
+    expect(seed).toHaveLength(simulation.size * simulation.size * 4);
+    expect(seed.every((value) => value === 0)).toBe(true);
+  });
+
+  it("should not read the clock when it changes by simulation steps only", () => {
+    if (snowflake.kind !== "gpu") throw new Error("not a GPU pattern");
+    expect(snowflake.glsl).not.toMatch(/\bT\b/);
   });
 });
 
@@ -92,5 +109,16 @@ describe("describePatternCost", () => {
 
   it("should mention the step cost when the pattern is a simulation", () => {
     expect(describePatternCost(findPattern("reaction-diffusion"), null)).toContain("per step");
+  });
+
+  it("should give the snowflake's step and display cost as estimates when it was timed in a software renderer only", () => {
+    const snowflake = findPattern("snowflake-growth");
+    const cost = describePatternCost(snowflake, null);
+    expect(cost).toContain("per step");
+    expect(cost).toContain("estimate");
+    expect(cost).toContain("software renderer");
+    if (snowflake.kind !== "gpu" || !snowflake.simulation) throw new Error("not a simulation");
+    expect(cost).toContain(snowflake.simulation.stepMs.toFixed(2));
+    expect(cost).toContain(snowflake.gpuMs.toFixed(2));
   });
 });
