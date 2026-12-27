@@ -1,5 +1,10 @@
 [
   {
+    "title": "Foundation: wind-waves shows an estimated cost as if measured",
+    "description": "Found in the jungle-canopy lap (2026-12-17): windWavesPattern.gpuMs 0.7 is an estimate per its code comment, but the app prints the standard measured-cost sentence. Give it a costNote (the optional GpuPattern.costNote field exists since PR #11) so the app says it is an estimate and how it was made. Size: XS. Result: shipped in PR #13 (merged on green checks, text only, 2026-12-27). No other pattern had the mismatch.",
+    "status": "done"
+  },
+  {
     "title": "Forest canopy, Leaves mode: leaves should be the crown, not a layer on top",
     "description": "Owner feedback after passing PR #11 (2026-12-17, seen in the app on a big screen): the pixel flicker is solved, but in Leaves mode “the leaves do look like a little bit of a layer on top because they don't cover all of the area of the trees, especially when there's gaps between the trees. There's still some of the underlying shape there.” Goal: the smooth lobed crown surface should not be visible as its own shape; a crown should read as made of leaves, with its outline formed by leaves, also where crowns border a gap. Pattern: src/features/nature-patterns/crown-canopy/. Keep the flicker fix (soft edges, closed-form normals) and do not raise the cost noticeably; state the new cost estimate. Rejected earlier, do not bring back: dome crowns, tree sprites, painted noise texture. Size: S. Result: shipped in PR #12 (owner Pass 2026-12-17): the smooth lobed surface is removed; crowns are leaves with a ragged leafy rim. Crown outlines are rounder as a side effect.",
     "status": "done"
