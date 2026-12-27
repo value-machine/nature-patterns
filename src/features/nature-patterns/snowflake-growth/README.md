@@ -11,6 +11,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 ## Dependencies
 
+- `@/features/nature-patterns/services/estimatedGpuCost` — scales the software-renderer timings to the chip.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern` — its measured cost, the reference the cost estimate is scaled by.
 - The shared noise library is put in front of the pattern by the renderer; this pattern does not call it.

@@ -17,5 +17,6 @@ The second view (`/toolbox`): a map of the methods games use to make nature from
 
 ## Decisions
 
+- A live row whose pattern works another way than games usually do keeps the usual way in its text: "Wind sway" says mesh and vertex shader, the `wind-sway` pattern draws per pixel (lap wind-meadow).
 - Methods marked `live` match a pattern in `nature-patterns`; when a pattern is added, set the row it demonstrates to live (or add one). The pattern's own README names its row; no list or count of methods is kept by hand.
 - Game-specific marks from the source explainer ("in Merantau") were dropped; the app is game-neutral.

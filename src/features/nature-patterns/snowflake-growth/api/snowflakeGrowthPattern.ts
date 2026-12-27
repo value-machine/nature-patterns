@@ -5,6 +5,10 @@ import {
 } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthSeed";
 import seedSource from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthSeed.ts?raw";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
+import {
+  NOT_MEASURED_NOTE,
+  scaleToChip,
+} from "@/features/nature-patterns/services/estimatedGpuCost";
 
 /** Simulation steps per animation frame while the crystal grows. */
 const STEPS_PER_FRAME = 3;
@@ -16,23 +20,26 @@ const STEPS_PER_FRAME = 3;
 const SOFTWARE_MS = { step: 6.3, display: 11, referenceStep: 0.9, referenceDisplay: 26 };
 
 /**
- * Second copy of "software timing scaled by a measured reference pattern": the first is
- * `estimateCanopyCost` in `crown-canopy/api/canopyGlsl.ts`. A third use extracts it (code-style F2).
- *
  * Cost fields. The reference graphics chip could not be reached, so both figures are this
  * pattern's software-renderer times scaled by the spots pattern, which was measured on both.
  */
 function estimateSnowflakeCost(): { stepMs: number; gpuMs: number; costNote: string } {
   const reference = reactionDiffusionPattern;
   const referenceStepMs = reference.simulation?.stepMs ?? 0;
-  const scale = (software: number, softwareReference: number, chip: number): number =>
-    Math.round((software / softwareReference) * chip * 100) / 100;
-  const stepMs = scale(SOFTWARE_MS.step, SOFTWARE_MS.referenceStep, referenceStepMs);
-  const gpuMs = scale(SOFTWARE_MS.display, SOFTWARE_MS.referenceDisplay, reference.gpuMs);
+  const stepMs = scaleToChip(
+    SOFTWARE_MS.step,
+    { softwareMs: SOFTWARE_MS.referenceStep, chipMs: referenceStepMs },
+    2
+  );
+  const gpuMs = scaleToChip(
+    SOFTWARE_MS.display,
+    { softwareMs: SOFTWARE_MS.referenceDisplay, chipMs: reference.gpuMs },
+    2
+  );
   return {
     stepMs,
     gpuMs,
-    costNote: `About ${stepMs.toFixed(2)} thousandths of a second per step, ${STEPS_PER_FRAME} steps a frame while it grows, plus ${gpuMs.toFixed(2)} to show it. Both are estimates: this pattern was timed in a software renderer only, where a step took ${SOFTWARE_MS.step} thousandths against ${SOFTWARE_MS.referenceStep} for a step of the spots pattern, which takes ${referenceStepMs} on a laptop graphics chip, and showing it took ${SOFTWARE_MS.display} against ${SOFTWARE_MS.referenceDisplay}. Not measured on a real graphics chip or a phone. Once grown, it only needs storing.`,
+    costNote: `About ${stepMs.toFixed(2)} thousandths of a second per step, ${STEPS_PER_FRAME} steps a frame while it grows, plus ${gpuMs.toFixed(2)} to show it. Both are estimates: this pattern was timed in a software renderer only, where a step took ${SOFTWARE_MS.step} thousandths against ${SOFTWARE_MS.referenceStep} for a step of the spots pattern, which takes ${referenceStepMs} on a laptop graphics chip, and showing it took ${SOFTWARE_MS.display} against ${SOFTWARE_MS.referenceDisplay}. ${NOT_MEASURED_NOTE} Once grown, it only needs storing.`,
   };
 }
 
