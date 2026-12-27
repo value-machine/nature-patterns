@@ -4,12 +4,12 @@ import {
   filterToolboxFamilies,
 } from "@/features/toolbox-map/services/toolboxMethods";
 
-const count = (families: { methods: unknown[] }[]): number =>
+const count = (families: readonly { methods: readonly unknown[] }[]): number =>
   families.reduce((sum, f) => sum + f.methods.length, 0);
 
 describe("filterToolboxFamilies", () => {
-  it("should keep all 56 methods when the filter is everything", () => {
-    expect(count(filterToolboxFamilies(TOOLBOX_FAMILIES, "all"))).toBe(56);
+  it("should keep every method when the filter is everything", () => {
+    expect(count(filterToolboxFamilies(TOOLBOX_FAMILIES, "all"))).toBe(count(TOOLBOX_FAMILIES));
   });
 
   it("should keep only live methods and drop empty families when the filter is live", () => {
