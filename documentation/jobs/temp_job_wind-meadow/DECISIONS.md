@@ -14,7 +14,7 @@ Updated: 2026-12-27
 | D5 | Seed heads and flowers | closed | 7 % of blades carry a seed head, 3.5 % a daisy or buttercup, all maths | loop-build | Without them it read as a lawn or a crop |
 | D6 | Cost wording | closed | Extracted to `services/estimatedGpuCost.ts`, used by canopy, snowflake, waves and this pattern | loop-plan (clear-winner) | Third use (code-style F2). The other patterns' sentences are unchanged |
 | D7 | Cost figure | closed | 2.9, estimated from `curl-flow` | loop-build | Nearest in weight; lighter yardsticks give 1.7 to 4.1 |
-| D8 | Grid place | closed | Between sand ripples and coral folds | loop-build | No green neighbour (jungle-canopy D8) |
+| D8 | Grid place | closed | Between coral folds and rain rings | loop-build | No green neighbour (jungle-canopy D8) |
 
 ## Log
 

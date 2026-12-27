@@ -78,6 +78,12 @@ describe("pattern modes", () => {
     }
   });
 
+  it("should offer frost first and lichen as its mode when the aggregation thumbnail is picked", () => {
+    const frost = findPattern("diffusion-aggregation");
+    expect(listPatternModes(frost).map((m) => m.modeLabel)).toEqual(["Frost", "Lichen"]);
+    expect(findPatternGroup("lichen-aggregation").id).toBe("diffusion-aggregation");
+  });
+
   it("should list no modes when a pattern has none", () => {
     expect(listPatternModes(findPattern("fractal-clouds"))).toEqual([]);
   });
