@@ -61,7 +61,7 @@ function* warmUpInTurns(
     const left = warmupSteps - renderer.simulationAge(pattern, "still");
     if (left <= 0) return;
     const start = performance.now();
-    renderer.stepSimulation(pattern, Math.min(steps, left), values, "still");
+    renderer.stepSimulation(pattern, Math.min(steps, left), { ...values, copy: "still" });
     do yield;
     while (renderer.isBusy());
     const took = performance.now() - start;
@@ -81,7 +81,7 @@ export function createThumbnailJob(canvas: HTMLCanvasElement, pattern: NaturePat
 function* paintThumbnailInTurns(
   canvas: HTMLCanvasElement,
   pattern: NaturePattern
-): Generator<void> {
+): Generator<"blocked" | void> {
   const values = { a: pattern.a.initial, b: pattern.b.initial };
   if (pattern.kind === "cpu") {
     paintCpuPattern(canvas, pattern, values);
@@ -89,8 +89,13 @@ function* paintThumbnailInTurns(
   }
   const renderer = getSharedPatternRenderer();
   if (!renderer) return;
-  while (renderer.isBusy()) yield;
+  while (renderer.isBusy()) yield "blocked";
   yield* warmUpInTurns(renderer, pattern, values);
-  renderer.draw(canvas, pattern, { span: pattern.span, ...values, time: THUMBNAIL_TIME }, "still");
+  renderer.draw(canvas, pattern, {
+    span: pattern.span,
+    ...values,
+    time: THUMBNAIL_TIME,
+    copy: "still",
+  });
   renderer.handOverStillSimulation(pattern);
 }

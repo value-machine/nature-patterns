@@ -1,6 +1,7 @@
 /** Work cut into turns: each `next()` is one turn, after which the page can do something else. */
 export interface TurnJob {
-  turns: Iterator<void>;
+  /** A turn that ends with "blocked" (nothing can be done yet) sends the job to the back. */
+  turns: Iterator<"blocked" | void>;
   /** A job that needs many turns waits until the quick ones are finished. */
   slow: boolean;
 }
@@ -33,7 +34,9 @@ export function createTurnQueue(): TurnQueue {
     const job = jobs.find((j) => !j.slow) ?? jobs[0];
     if (!job) return;
     try {
-      if (job.turns.next().done) remove(job);
+      const { done, value } = job.turns.next();
+      if (done || value === "blocked") remove(job);
+      if (!done && value === "blocked") jobs.push(job);
     } catch (error) {
       remove(job);
       reportError(error);

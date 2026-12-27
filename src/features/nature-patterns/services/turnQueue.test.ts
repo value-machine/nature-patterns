@@ -41,6 +41,18 @@ describe("createTurnQueue", () => {
     expect(log).toEqual(["quick1", "slow1", "slow2"]);
   });
 
+  it("should let the others go first when a job is blocked", () => {
+    const queue = createTurnQueue();
+    const turns = (function* () {
+      yield "blocked" as const;
+      log.push("unblocked");
+    })();
+    queue.add({ slow: false, turns });
+    queue.add(job("b", 1));
+    vi.runAllTimers();
+    expect(log).toEqual(["b1", "unblocked"]);
+  });
+
   it("should skip a job when it is cancelled", () => {
     const queue = createTurnQueue();
     queue.add(job("a", 3))();
