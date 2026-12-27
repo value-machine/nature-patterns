@@ -283,10 +283,5 @@
     "description": "Found in lap lesson-home-ladder: a feature component importing @/shared/services/* passes pnpm lint and pnpm arch:check. eslint.config.js restricts only @/features/*/services for feature components, and the dependency-cruiser rules no-direct-service-in-components / no-direct-service-in-feature-components use ^src/(shared|features)/.*/services, which cannot match src/shared/services/..., at warn severity. Fix: add @/shared/services to the feature-components no-restricted-imports group (verified in a scratch copy: fails on the defect, passes on the clean tree) and correct the dependency-cruiser path. Protected configs: owner consent before editing. Lesson-scope: harness.",
     "status": "done",
     "outcome": "Not done here: owner decided this harness-template task belongs in the template repo, not in nature-patterns (owner board, 2026-12-17)."
-  },
-  {
-    "title": "Pattern: pebble beach (signed distance fields)",
-    "description": "Rounded, varied, touching stones from distance functions, shaded round, wet or dry. Toolbox row Signed distance fields live. Size S. Owner run 2026-12-27 night: focus picked by the owner (new patterns, better existing ones, the app itself); merged on green checks, reviewed by the owner the next day.",
-    "status": "done"
   }
 ]

@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game: a beach of stones of every size, seen from straight above, computed per pixel in one pass with no textures. Every stone is a signed distance function. Toolbox row: "Signed distance fields".
 
+Shown under **Ground** in the grid filter.
+
 ## Structure
 
 - `api/pebbleGlsl.ts` — the GLSL (`PEBBLE_GLSL`): one stone (`smax`, `stone`), its rock (`rock`), its light (`lit`, `shadow`), one layer of stones (`lay`).
