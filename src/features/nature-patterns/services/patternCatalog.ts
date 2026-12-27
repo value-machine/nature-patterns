@@ -9,6 +9,7 @@ import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
 import { snowflakeGrowthPattern } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthPattern";
+import { flowAccumulationPattern } from "@/features/nature-patterns/flow-accumulation/api/flowAccumulationPattern";
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { diffusionAggregationPattern } from "@/features/nature-patterns/diffusion-aggregation/api/diffusionAggregationPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
@@ -38,6 +39,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   reactionDiffusionPattern,
   poissonDiscPattern,
   snowflakeGrowthPattern,
+  flowAccumulationPattern,
   phyllotaxisPattern,
   causticsPattern,
   crownCanopyPattern,

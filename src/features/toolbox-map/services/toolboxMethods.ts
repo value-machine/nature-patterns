@@ -174,7 +174,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "rivers that run downhill and join; priority flood fills the lakes",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Droplet hydraulic erosion",
