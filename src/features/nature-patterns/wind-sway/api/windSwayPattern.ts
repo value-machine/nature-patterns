@@ -19,10 +19,10 @@ export const windSwayPattern: GpuPattern = {
     remark: "It is one of the heavier patterns here.",
   }),
   a: { label: "Wind strength", min: 0, max: 1, initial: 0.55 },
-  b: { label: "Gust size", min: 1.5, max: 12, initial: 5 },
+  b: { label: "Gust size", min: 3, max: 12, initial: 5 },
   presets: [
     { label: "Still evening", a: 0.05, b: 5 },
-    { label: "Quick puffs", a: 0.5, b: 2 },
+    { label: "Quick puffs", a: 0.5, b: 3 },
     { label: "Before the storm", a: 1, b: 9 },
   ],
   text: {
@@ -51,8 +51,8 @@ vec3 col(vec2 p){ float pix=fwidth(p.x), slope=max((HOR-p.y)/D0,1e-4);        //
   for(int k=0;k<26;k++){ float i=first+float(k), z=NEAR*pow(STEP,i);             // rows from near to far
     if(z>min(ground*1.03,FAR)||a>.985) break;
     float px=pix*z/D0, x=p.x*z/D0, y=EYE-slope*z;                                // this pixel on the row, in metres
-    float hw=max(.0055,.95*px), w=max(.095,hw*8.);                               // far blades stay a pixel wide: nothing to flicker
-    float g=gust(vec2(x,z)), tall=.4+.2*noise(vec2(x,z)*.9+7.), rnd=hash(vec2(i,3.7));
+    float hw=max(.0055,.95*px), w=max(.095,hw*8.);                               // far blades stay two pixels wide at the foot: no flicker
+    float g=gust(vec2(x,z)), tall=.4+.2*noise(vec2(x,z)*.9+7.), rnd=hash(vec2(i,3.7));   // read here, not at the foot: gusts are much wider than a blade is long
     float bend=.1+A*(.2+.85*g)+(rnd-.5)*.16;
     float K=sin(bend)/(tall*cos(bend)*cos(bend)), height=tall*cos(bend);             // the row's blades follow x = K y^2
     float lean=2.*K*y, reach=.95*min(w,.15)*y*y/(height*height)+(max(hw,.018)+px)*1.2*sqrt(1.+lean*lean);
@@ -63,7 +63,7 @@ vec3 col(vec2 p){ float pix=fwidth(p.x), slope=max((HOR-p.y)/D0,1e-4);        //
       float root=x-(id+.5+(h-.5)*.8-rnd)*w, off=root-K*y*y;
       if(abs(off)>reach) continue;                                               // too far aside, however it sways
       float L=tall*(ear?1.2:bloom?1.1:.7+.3*h2);
-      float sway=(h3-.5)*.7+(.05+.2*A*(.3+g))*sin(T*(3.2+2.4*h2)+h*40.); if(ear) sway*=.55;          // own lean and flutter, at most .6 of a cell
+      float sway=(h3-.5)*.7+(.05+.2*A*(.3+g))*sin(T*(3.2+2.4*h2)+h*40.); if(ear) sway*=.55;          // own lean and flutter, at most .66 of a cell
       float k2=max(K+sway*min(w,.15)/(height*height),.02), q=k2*L;
       float H=L*sqrt((sqrt(1.+4.*q*q)-1.)*.5)/q, s=y/H;                          // tip height: the blade bends, it does not stretch
       if(s>1.||s<-.1) continue;
@@ -71,9 +71,9 @@ vec3 col(vec2 p){ float pix=fwidth(p.x), slope=max((HOR-p.y)/D0,1e-4);        //
       float u=clamp((s-.72)/.28,0.,1.), husk=mix(abs(fract(u*12.+step(0.,d)*.5)-.5)*2.,.5,smoothstep(.001,.003,px));
       float half_=ear||bloom? max(.0018,.45*px) : hw*(1.-s*s*.92);
       if(ear) half_+=max(.0048,.6*px)*pow(4.*u*(1.-u),.7)*(.75+.35*husk);
-      float cov=clamp((half_-abs(d)*r)/px+.5,0.,1.)*smoothstep(1.,1.-px/H*1.5,s), petal=0., disc=0.;
+      float cov=clamp((half_-abs(d)*r)/px+.5,0.,1.)*(1.-smoothstep(1.-px/H*1.5,1.,s)), petal=0., disc=0.;
       if(bloom){ float top=H*.94; vec2 f=vec2(d+k2*(y*y-top*top),(y-top)*1.5); float R=max(.017,1.1*px), l=length(f);
-        petal=clamp((R*(h2>.4?.88+.12*cos(atan(f.y,f.x)*11.):1.)-l)/px+.5,0.,1.); disc=clamp((R*.36-l)/px+.5,0.,1.); petal*=min(.017/px,1.); cov=max(cov,petal); }
+        petal=clamp((R*(h2>.4?.88+.12*cos(atan(f.y,f.x+1e-5)*11.):1.)-l)/px+.5,0.,1.); disc=clamp((R*.36-l)/px+.5,0.,1.); petal*=min(.017/px,1.); cov=max(cov,petal); }
       if(cov<=0.) continue;
       vec3 e=mix(vec3(.12,.2,.055),mix(vec3(.26,.42,.1),vec3(.48,.57,.2),h3),smoothstep(.05,.85,s));
       e=mix(e*(.88+.2*g),vec3(.72,.77,.42),smoothstep(.35,1.,s)*(.08+.85*g*smoothstep(0.,.5,A)));   // a gust turns the pale side up

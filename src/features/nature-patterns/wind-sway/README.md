@@ -19,9 +19,9 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 - **View.** The eye is 1.2 m above the ground. `p` is measured on a plane 1.25 m away, so a pixel's line of sight drops `slope = (HOR − p.y) / 1.25` metres per metre.
 - **Rows.** Blades stand in rows at distance `0.62 · 1.055^i`. A pixel starts at the first row whose tips it can meet, walks away from the eye, and stops when it is covered or reaches the ground, so it visits at most 26 rows.
 - **Gust.** `gust(place)` is two layers of noise that slide downwind, 0 to 1. Speed is counted in gusts per second, so moving the gust-size slider scales the field instead of scrambling it.
-- **Blade.** A row's blades follow `x = curve · y²`, with `curve` set by the bend angle `0.1 + A·(0.2 + 0.85·gust)`. Each blade adds its own lean and a flutter. Its tip height follows from its length, so a blade bends and never stretches.
-- **Three blades per row.** Own lean and flutter stay within about 0.6 of the space between two blades, so testing the nearest three finds every blade.
-- **No shimmer.** A blade is never narrower than about two pixels (far blades stand for a tuft, and the space between them grows along), every edge fades over one pixel from `fwidth`, and small flowers fade with distance.
+- **Blade.** A row's blades follow `x = curve · y²`, with `curve` set by the bend angle `0.1 + A·(0.2 + 0.85·gust)` plus up to 0.08 either way per row. The gust is read at the pixel, not at the blade's foot. That is an approximation: it holds while gusts are much wider than a blade is long, so keep `B` at 3 or more. Reading it at the foot took 22 % longer and kinked blades in small gusts. Each blade adds its own lean and a flutter. Its tip height is set so the distance from foot to tip stays the same, so a blade goes down as it bends instead of stretching.
+- **Three blades per row.** Own lean and flutter stay within about 0.7 of the space between two blades, so testing the nearest three finds every blade.
+- **No shimmer.** A blade is never narrower than about two pixels at its foot (far blades stand for a tuft, and the space between them grows along), every edge fades over one pixel from `fwidth`, and small flowers fade with distance.
 - **Light.** Dark at the foot, light at the tip. A gust turns the pale side up, which gives the running streaks.
 
 ## Copy it into a game
@@ -33,7 +33,7 @@ By hand: paste `GLSL_NOISE` and then the pattern's `glsl` above your own `main`,
 Uniforms it reads:
 
 - `A` = wind strength, 0–1 (start 0.55)
-- `B` = gust size in metres, 1.5–12 (start 5)
+- `B` = gust size in metres, 3–12 (start 5)
 - `T` — seconds; this pattern moves with `T`
 
 This is a picture with its own camera: use it as a backdrop. For grass you walk through, keep `gust` and the `x = curve · y²` bend, and run them in the vertex shader of real blade meshes with `g = position.xz`.
@@ -42,6 +42,6 @@ This is a picture with its own camera: use it as a backdrop. For grass you walk 
 
 Every frame, and it is one of the heavier patterns: on a phone, draw it at a lower resolution.
 
-The figure in the app (2.9 thousandths of a second on a laptop graphics chip) is an estimate: SwiftShader, 824 × 889, 2026-12-27, took 420 thousandths against 249 for `curl-flow`, which is 1.74 on the chip. Lighter yardsticks give more (`ridged-mountains` 1.7, `caustics` 4.1). **Not measured:** any real graphics chip, any phone.
+The figure in the app (2.9 thousandths of a second on a laptop graphics chip) is an estimate: SwiftShader, 824 × 889, 2026-12-27, took 420 thousandths against 249 for `curl-flow`, which is 1.74 on the chip. Lighter yardsticks give 1.7 (`ridged-mountains`) to 4.1 (`caustics`). **Not measured:** any real graphics chip, any phone.
 
 Pixels that jump by more than 40/255 in brightness and straight back between frames 1/60 s apart, mean of 20 moments at 412 × 444: 0.03 % at the start values, 0.17 % at full wind (thin tips crossing a pixel).

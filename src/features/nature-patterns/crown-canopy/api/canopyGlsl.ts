@@ -1,3 +1,4 @@
+import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { estimateFrameCost } from "@/features/nature-patterns/services/estimatedGpuCost";
 
@@ -48,7 +49,10 @@ export const CANOPY_VIEW_GLSL =
  * Cost fields of one mode, scaled by the measured pattern nearest in weight: the currents, 278
  * thousandths of a second in the same software renderer run.
  */
-export const estimateCanopyCost = (softwareMs: number, sketchSoftwareMs: number) =>
+export const estimateCanopyCost = (
+  softwareMs: number,
+  sketchSoftwareMs: number
+): Pick<GpuPattern, "gpuMs" | "costNote"> =>
   estimateFrameCost({
     subject: "this mode",
     softwareMs,
