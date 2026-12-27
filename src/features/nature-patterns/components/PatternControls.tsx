@@ -14,6 +14,8 @@ interface PatternControlsProps {
   modes: readonly NaturePattern[];
   values: PatternValues;
   paused: boolean;
+  /** Whether the pattern moves, so there is something to pause. */
+  canPause: boolean;
   onSelectMode: (id: string) => void;
   onValuesChange: (values: PatternValues) => void;
   onPreset: (values: PatternValues) => void;
@@ -29,6 +31,7 @@ export const PatternControls = ({
   modes,
   values,
   paused,
+  canPause,
   onSelectMode,
   onValuesChange,
   onPreset,
@@ -36,7 +39,6 @@ export const PatternControls = ({
   onTogglePause,
   getLink,
 }: PatternControlsProps) => {
-  const canPause = pattern.kind === "gpu" && pattern.animated;
   const sliders = usePatternSliders(pattern, values);
   return (
     <div className="flex flex-col gap-1">

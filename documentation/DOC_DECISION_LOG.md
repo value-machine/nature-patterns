@@ -21,6 +21,36 @@ A river basin as a processor pattern: equal rain on every cell of a height map, 
 | D6 | Smoothing | closed | Bigger rivers are smoothed over a longer stretch | loop-build | The same smoothing everywhere left corners in the main river |
 | D7 | Grid place | closed | Between the snowflake and the leaf rosette | loop-build | Keeps it away from sand ripples, cracked mud and mountain ridges |
 
+## bird-flock — claude/bird-flock
+
+A murmuration on the processor, and the optional per-frame step that lets processor patterns keep moving.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Mechanism | closed | Optional `motion: { step, entry }` on `CpuPattern`; `cpuPatternPlayer` steps it from the stage's one visible-only loop (`useVisibleFrames`) | loop-plan (clear-winner) | Alternatives: a third `kind` of pattern (every switch on kind grows); a second loop beside the GPU one (two copies of visibility and pause). Patterns without `motion` keep make-once |
+| D2 | Sliders on a moving pattern | closed | Steer the running flock; make again only when a slider moves while paused; a resize only redraws | loop-refine (agent-pick, tie) | Restarting on every slider tick would jump and cost about 0.2 s each. The cost line sits beside the canvas and can change its height, so remaking on resize could restart the flock |
+| D3 | Look | closed | 3-D flock, each bird a small swept wing at its true tilt, eight depth layers, dusk gradient, two rows of hills | loop-build | Alternatives: dots or 2-D triangles (read as the primitive) |
+| D4 | Neighbour search | closed | Grid of cells one sight wide, birds copied in cell order; a third of the flock looks per step | loop-build | All birds every step cost about 10 thousandths of a second for 4,000 birds on the cloud machine |
+| D5 | Folding | closed | A wandering roost plus slowly turning air (three sine waves), strength on the "Unrest" slider | loop-build | At Unrest 0 the flock is one round ball |
+| D6 | Third neighbour grid | closed | Counting sort extracted to `cell-buckets/api/cellBuckets.ts`, used by `differential-growth` and `boids`; `copy.helperSources` puts it in the copied code | loop-build (code-style F2) | `poisson-disc` keeps its own: points are added one by one there, and another lap is changing it |
+| D7 | Sliders | closed | A = room per bird 0.6 to 1.4 m, start 1; B = unrest 0 to 1, start 0.8 | loop-refine (clear-winner) | Alternative: number of birds (needs a new flock, only changes cost) |
+| D8 | Birds shown | closed | 1,000 to 5,000 by canvas area | loop-build | A phone and a thumbnail need fewer and are slower |
+
+## wind-meadow — claude/wind-meadow
+
+A meadow in perspective whose separate blades bend in travelling gusts, in one shader pass.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | View | closed | Perspective from standing height, with sky, far hills and a tree line | loop-refine (agent-pick, tie) | Alternative: top-down like the canopy. Blades seen from above read as noise, and depth is asked for |
+| D2 | How blades are drawn | closed | Rows from near to far per pixel, three blades tested per row | loop-plan (clear-winner) | Alternative: blade meshes need a new renderer; a stretched noise surface is the striped look to avoid |
+| D3 | Sliders | closed | A = wind strength (start 0.55), B = gust size in metres (3 to 12, start 5; smaller gusts deform blades, because the wind is read at the pixel) | loop-refine (agent-pick, tie) | Alternative for B: grass height, which says nothing about wind |
+| D4 | Gust speed | closed | Counted in gusts per second, 0.21 | loop-build | Dragging a slider scales the field instead of scrambling it. 0.36 moved thin tips more than a pixel per frame, which read as flicker |
+| D5 | Seed heads and flowers | closed | 7 % of blades carry a seed head, 3.5 % a daisy or buttercup, all maths | loop-build | Without them it read as a lawn or a crop |
+| D6 | Cost wording | closed | From the shared `estimated-cost` module that landed on main during this lap | loop-build | This lap had extracted the same thing on its own; its copy was dropped at the merge |
+| D7 | Cost figure | closed | 2.9, estimated from `curl-flow` | loop-build | Nearest in weight; lighter yardsticks give 1.7 to 4.1 |
+| D8 | Grid place | closed | Between the sea shell and frost | loop-build | No green neighbour and no other sky (jungle-canopy D8) |
+
 ## app-links-grouping — claude/app-links-grouping
 
 The page address carries the pattern or mode and its slider values, a Copy link button, and filter buttons by subject above the thumbnails.

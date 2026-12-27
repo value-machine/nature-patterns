@@ -40,7 +40,7 @@ Shown under **Water** in the grid filter (`subject: "water"`).
 
 ## Cost
 
-Measured in headless Chromium on a shared 4-core cloud machine: `make` took about 90–100 thousandths of a second, on a desktop-sized and a phone-sized stage alike (one run each, so read it as roughly that). It hardly depends on the picture size. Painting is extra, about 150–250 thousandths for 824 × 700 pixels in Node 22 on the same machine. **Not measured:** any phone. The app shows the time `make` took on the visitor's device.
+Measured in headless Chromium on a shared 4-core cloud machine: `make` took about 90–100 thousandths of a second, on a desktop-sized and a phone-sized stage alike (one run each, so read it as roughly that). It hardly depends on the picture size, but grows with how elongated the picture is: the number of points is fixed along the shorter side only. Painting is extra, about 150–250 thousandths for 824 × 700 pixels in Node 22 on the same machine. **Not measured:** any phone. The app shows the time `make` took on the visitor's device.
 
 ## Copy it into a game
 

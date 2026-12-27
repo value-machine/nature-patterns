@@ -1,4 +1,5 @@
 import type {
+  CpuPatternTimes,
   NaturePattern,
   PatternSlider,
   PatternValues,
@@ -16,6 +17,8 @@ import { differentialGrowthPattern } from "@/features/nature-patterns/differenti
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
+import { boidsPattern } from "@/features/nature-patterns/boids/api/boidsPattern";
+import { windSwayPattern } from "@/features/nature-patterns/wind-sway/api/windSwayPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { skyScatteringPattern } from "@/features/nature-patterns/sky-scattering/api/skyScatteringPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
@@ -42,11 +45,13 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   crownCanopyPattern,
   windWavesPattern,
   sandRipplesPattern,
+  boidsPattern,
   spaceColonisationPattern,
   differentialGrowthPattern,
   skyScatteringPattern,
   rainRingsPattern,
   shellGrowthPattern,
+  windSwayPattern,
   diffusionAggregationPattern,
   ridgedMountainsPattern,
   domainWarpPattern,
@@ -98,8 +103,16 @@ export function formatSliderValue(value: number, slider: PatternSlider): string 
   return value.toFixed(slider.max < 0.2 ? 3 : 2);
 }
 
-/** The "What it costs" line for a pattern; `cpuMs` is the time `make` just took on this device. */
-export function describePatternCost(pattern: NaturePattern, cpuMs: number | null): string {
+/** Whether a pattern keeps changing by itself, so it can be paused. */
+export function isMovingPattern(pattern: NaturePattern): boolean {
+  return pattern.kind === "gpu" ? pattern.animated : pattern.motion !== undefined;
+}
+
+/** The "What it costs" line for a pattern; `cpuTimes` were measured just now on this device (null: not timed). */
+export function describePatternCost(
+  pattern: NaturePattern,
+  cpuTimes: CpuPatternTimes | null
+): string {
   if (pattern.kind === "gpu") {
     if (pattern.costNote) return pattern.costNote;
     if (pattern.simulation) {
@@ -107,7 +120,21 @@ export function describePatternCost(pattern: NaturePattern, cpuMs: number | null
     }
     return `${pattern.gpuMs.toFixed(2)} thousandths of a second to fill an 824 × 889 view on a laptop graphics chip, every frame. Stored as a picture: about 0.04.`;
   }
-  if (cpuMs === null) return "Made once, on the processor.";
-  const ms = cpuMs < 1 ? "under 1" : String(Math.round(cpuMs));
-  return `Made once. On your device just now: ${ms} thousandth${cpuMs >= 1.5 ? "s" : ""} of a second.`;
+  const times = cpuTimes ?? { makeMs: null, stepMs: null };
+  return pattern.motion ? describeMotionCost(times) : describeMakeCost(times.makeMs);
+}
+
+function describeMakeCost(makeMs: number | null): string {
+  if (makeMs === null) return "Made once, on the processor.";
+  const ms = makeMs < 1 ? "under 1" : String(Math.round(makeMs));
+  return `Made once. On your device just now: ${ms} thousandth${makeMs >= 1.5 ? "s" : ""} of a second.`;
+}
+
+function describeMotionCost({ makeMs, stepMs }: CpuPatternTimes): string {
+  if (makeMs === null) return "Worked out on the processor, every frame.";
+  const start = `Getting it going took ${Math.max(1, Math.round(makeMs))}.`;
+  if (stepMs === null)
+    return `Worked out on the processor, every frame. Press Play to time a step on your device. ${start}`;
+  const ms = stepMs < 0.1 ? "under 0.1" : stepMs.toFixed(1);
+  return `Every frame, on the processor. On your device just now: ${ms} thousandths of a second per step, plus the drawing. ${start}`;
 }

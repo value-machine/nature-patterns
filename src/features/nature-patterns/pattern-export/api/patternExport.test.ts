@@ -159,6 +159,24 @@ describe("buildPatternExport, TypeScript", () => {
     }
   );
 
+  it("should move the copied pieces exactly as the app does when a copied pattern keeps moving", () => {
+    const moving = cpuPatterns.filter((p) => p.motion);
+    expect(moving.length).toBeGreaterThan(0);
+    for (const pattern of moving) {
+      const values = startValues(pattern);
+      const { js } = transpile(buildPatternExport(pattern, values, "typescript"));
+      const exports: Record<string, (...args: unknown[]) => unknown> = {};
+      new Function("exports", js)(exports);
+      const copied = exports[pattern.copy.entry](200, 150);
+      const made = pattern.make(200, 150, values);
+      for (let i = 0; i < 5; i++) {
+        exports[pattern.motion?.entry ?? ""](copied, 1 / 60);
+        pattern.motion?.step(made, values, 1 / 60);
+      }
+      expect(copied, pattern.id).toEqual(made);
+    }
+  });
+
   it("should offer only TypeScript when the pattern is made on the processor", () => {
     for (const p of cpuPatterns)
       expect(listPatternExportFormats(p).map((f) => f.value)).toEqual(["typescript"]);

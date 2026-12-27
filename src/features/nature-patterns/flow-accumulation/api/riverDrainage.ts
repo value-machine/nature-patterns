@@ -52,7 +52,7 @@ const OVERSCAN = 0.14;
 const SHIFT = 0.42;
 /** Times the water finds its way again after the valleys were cut. */
 const ROUNDS = 4;
-/** Share of the picture's rain a point needs before its stream shows, at rainfall 1. */
+/** Share of the whole map's rain a point needs before its stream shows, at rainfall 1. */
 const STREAM_START = 0.0005;
 /** Width of a river that carries all the rain, as part of the shorter side, at rainfall 1. */
 const FULL_WIDTH = 0.03;
