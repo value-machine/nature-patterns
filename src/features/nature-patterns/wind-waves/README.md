@@ -12,6 +12,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate.
+- `@/features/nature-patterns/services/estimatedCost` — words the estimated cost.
 - `@/features/nature-patterns/services/glslNoise` — `hash` and `hash2` give each wave its fixed random direction and phase.
 
 ## The maths

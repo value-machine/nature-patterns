@@ -13,6 +13,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
 - `@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern` — its measured cost, the reference the cost estimate is scaled by.
+- `@/features/nature-patterns/services/estimatedCost` — turns software-renderer times into the estimated cost.
 - The shared noise library is put in front of the pattern by the renderer; this pattern does not call it.
 
 ## Copy it into a game

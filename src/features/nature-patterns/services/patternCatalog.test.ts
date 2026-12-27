@@ -116,6 +116,15 @@ describe("describePatternCost", () => {
     if (waves.kind === "gpu") expect(cost).toContain(`About ${waves.gpuMs.toFixed(1)} thousandths`);
   });
 
+  it("should say the figure is an estimate when the pebble beach is shown", () => {
+    const pebbles = findPattern("distance-field-pebbles");
+    expect(pebbles.id).toBe("distance-field-pebbles");
+    const cost = describePatternCost(pebbles, null);
+    expect(cost).toContain("estimate");
+    expect(cost).toContain("software renderer");
+    if (pebbles.kind === "gpu") expect(cost).toContain(`About ${pebbles.gpuMs.toFixed(1)} `);
+  });
+
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
     expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
   });

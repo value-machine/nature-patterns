@@ -19,6 +19,7 @@ import { shellGrowthPattern } from "@/features/nature-patterns/shell-growth/api/
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
+import { distanceFieldPebblesPattern } from "@/features/nature-patterns/distance-field-pebbles/api/distanceFieldPebblesPattern";
 import { fourierLeafPattern } from "@/features/nature-patterns/fourier-leaf/api/fourierLeafPattern";
 
 /** Every pattern, in the order of the thumbnail grid (mixed so neighbours look different). */
@@ -26,6 +27,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   voronoiCracksPattern,
   recursiveBranchingPattern,
   curlFlowPattern,
+  distanceFieldPebblesPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
   snowflakeGrowthPattern,

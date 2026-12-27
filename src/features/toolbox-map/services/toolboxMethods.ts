@@ -83,10 +83,11 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
     methods: [
       {
         name: "Signed distance fields",
-        makes: "blobs, rocks, shorelines; a smooth minimum melts two shapes together",
+        makes:
+          "pebbles, blobs, rocks, shorelines; a smooth minimum or maximum melts shapes together",
         where: "frame",
         weight: 1,
-        live: false,
+        live: true,
       },
       {
         name: "Exact distance transform",
