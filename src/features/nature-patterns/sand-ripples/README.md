@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game.
 
+Shown under **Ground and rock** in the grid filter (`subject: "ground"`).
+
 ## Structure
 
 - `api/sandRipplesPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, texts and measured cost.

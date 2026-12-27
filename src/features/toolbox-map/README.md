@@ -13,7 +13,7 @@ The second view (`/toolbox`): a map of the methods games use to make nature from
 
 ## Dependencies
 
-- `@/shared/utils/cn`. Weight colours use the `success` / `warning` / `destructive` theme tokens.
+- `@/components/common/ChoiceButtonGroup` (the filter), `@/shared/utils/cn`. Weight colours use the `success` / `warning` / `destructive` theme tokens.
 
 ## Decisions
 

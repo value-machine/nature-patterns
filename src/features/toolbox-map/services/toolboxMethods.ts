@@ -461,11 +461,11 @@ export const TOOLBOX_WEIGHT_LABEL: Record<ToolboxWeight, string> = {
   3: "heavy",
 };
 
-export const TOOLBOX_FILTERS: readonly { id: ToolboxFilter; label: string }[] = [
-  { id: "all", label: "Everything" },
-  { id: "live", label: "Live in this app" },
-  { id: "light", label: "Light enough for every frame" },
-  { id: "once", label: "Made once" },
+export const TOOLBOX_FILTERS: readonly { value: ToolboxFilter; label: string }[] = [
+  { value: "all", label: "Everything" },
+  { value: "live", label: "Live in this app" },
+  { value: "light", label: "Light enough for every frame" },
+  { value: "once", label: "Made once" },
 ];
 
 const MATCHES: Record<ToolboxFilter, (m: ToolboxMethod) => boolean> = {

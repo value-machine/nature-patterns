@@ -1,6 +1,7 @@
 import type {
   NaturePattern,
   PatternSlider,
+  PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/api/voronoiCracksPattern";
 import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
@@ -68,6 +69,11 @@ export function findPatternGroup(id: string): NaturePattern {
 /** The choices on a pattern's mode switch: the pattern itself, then its modes. Empty without modes. */
 export function listPatternModes(group: NaturePattern): NaturePattern[] {
   return group.modes ? [group, ...group.modes] : [];
+}
+
+/** The slider values a pattern opens with. */
+export function startValues(pattern: NaturePattern): PatternValues {
+  return { a: pattern.a.initial, b: pattern.b.initial };
 }
 
 /** Step of a slider input: its own step, or 200 steps across the range. */

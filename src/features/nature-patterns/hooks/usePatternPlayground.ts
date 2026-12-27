@@ -1,21 +1,19 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   NaturePattern,
   PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import {
-  DEFAULT_PATTERN_ID,
   NATURE_PATTERNS,
-  SELECTABLE_PATTERNS,
   findPattern,
   findPatternGroup,
   listPatternModes,
+  startValues,
 } from "@/features/nature-patterns/services/patternCatalog";
+import { buildPatternLink } from "@/features/nature-patterns/pattern-link/api/patternLink";
+import { usePatternAddress } from "@/features/nature-patterns/hooks/usePatternAddress";
 import { getSharedPatternRenderer } from "@/features/nature-patterns/services/webgl2PatternRenderer";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
-
-const startValues = (): Record<string, PatternValues> =>
-  Object.fromEntries(SELECTABLE_PATTERNS.map((p) => [p.id, { a: p.a.initial, b: p.b.initial }]));
 
 export interface PatternPlayground {
   patterns: readonly NaturePattern[];
@@ -32,38 +30,52 @@ export interface PatternPlayground {
   applyPreset: (values: PatternValues) => void;
   reset: () => void;
   togglePause: () => void;
+  /** The full address of the picture on the stage. */
+  getLink: () => string;
 }
 
 /**
- * Which pattern or mode is chosen, the slider values of every one (kept while you look at others)
- * and pause. Starts paused when the visitor prefers reduced motion.
+ * Which pattern or mode is chosen and its slider values (both in the page address; the values are
+ * kept while you look at others) and pause. Starts paused when the visitor prefers reduced motion.
  */
 export function usePatternPlayground(): PatternPlayground {
   const reducedMotion = usePrefersReducedMotion();
-  const [currentId, setCurrentId] = useState(DEFAULT_PATTERN_ID);
-  const [valuesById, setValuesById] = useState(startValues);
+  const { id, values, arrival, open, setValues } = usePatternAddress();
+  const lastValues = useRef(new Map<string, PatternValues>());
   const [pausedChoice, setPausedChoice] = useState<boolean | null>(null);
   const paused = pausedChoice ?? reducedMotion;
-  const pattern = findPattern(currentId);
-  const group = findPatternGroup(currentId);
+  const pattern = findPattern(id);
+  const group = findPatternGroup(id);
 
-  const setValues = useCallback(
-    (values: PatternValues) => setValuesById((prev) => ({ ...prev, [currentId]: values })),
-    [currentId]
-  );
   const restartSimulation = useCallback(() => {
     if (pattern.kind === "gpu" && pattern.simulation)
       getSharedPatternRenderer()?.resetSimulation(pattern);
   }, [pattern]);
+
+  // The thumbnail already grew the simulation at its start values; a link must show its own.
+  useEffect(() => {
+    if (arrival !== null) restartSimulation();
+  }, [arrival, restartSimulation]);
+
+  // Also covers leaving by Back or a link, which never pass through `select`.
+  useEffect(() => {
+    lastValues.current.set(id, values);
+  }, [id, values]);
+
+  const select = (nextId: string): void => {
+    if (nextId === id) return;
+    const next = findPattern(nextId);
+    open({ id: next.id, values: lastValues.current.get(next.id) ?? startValues(next) });
+  };
 
   return {
     patterns: NATURE_PATTERNS,
     pattern,
     group,
     modes: listPatternModes(group),
-    values: valuesById[currentId],
+    values,
     paused,
-    select: setCurrentId,
+    select,
     setValues,
     applyPreset: (values) => {
       restartSimulation();
@@ -71,8 +83,9 @@ export function usePatternPlayground(): PatternPlayground {
     },
     reset: () => {
       restartSimulation();
-      setValues({ a: pattern.a.initial, b: pattern.b.initial });
+      setValues(startValues(pattern));
     },
     togglePause: () => setPausedChoice(!paused),
+    getLink: () => new URL(buildPatternLink({ id, values }), window.location.href).href,
   };
 }

@@ -37,6 +37,7 @@ export const windWavesPattern: GpuPattern = {
   kind: "gpu",
   id: "wind-waves",
   name: "Waves on open water",
+  subject: "water",
   span: 16,
   animated: true,
   gpuMs: WAVES_GPU_MS,

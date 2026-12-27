@@ -47,6 +47,7 @@ export const snowflakeGrowthPattern: GpuPattern = {
   kind: "gpu",
   id: "snowflake-growth",
   name: "Snowflake growth",
+  subject: "ice",
   span: 1,
   animated: true,
   gpuMs: cost.gpuMs,

@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground, as a self-contained module you can copy into a three.js or plain WebGL game: a six-armed snow crystal that grows from one frozen cell (Reiter's cellular model on a hexagonal grid).
 
+Shown under **Ice** in the grid filter (`subject: "ice"`).
+
 ## Structure
 
 - `api/snowflakeGrowthPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, presets, texts and estimated cost, plus the simulation step shader.

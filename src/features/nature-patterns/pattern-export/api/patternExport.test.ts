@@ -3,9 +3,11 @@ import ts from "typescript";
 import type {
   CpuPattern,
   NaturePattern,
-  PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
-import { SELECTABLE_PATTERNS } from "@/features/nature-patterns/services/patternCatalog";
+import {
+  SELECTABLE_PATTERNS,
+  startValues,
+} from "@/features/nature-patterns/services/patternCatalog";
 import {
   SHADER_DIVIDER,
   buildPatternExport,
@@ -24,8 +26,6 @@ const GLSL_BUILTINS = new Set(
 
 /** What three.js declares in front of a GLSL3 `ShaderMaterial`'s own code. */
 const THREE_PROVIDED = ["uv", "position", "projectionMatrix", "modelViewMatrix", "gl_FragColor"];
-
-const initialValues = (p: NaturePattern): PatternValues => ({ a: p.a.initial, b: p.b.initial });
 
 function stripComments(glsl: string): string {
   return glsl.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -96,7 +96,7 @@ describe("buildPatternExport, GLSL", () => {
   it.each(gpuPatterns.map((p) => [p.id, p] as const))(
     "should give shaders that stand on their own when %s is copied as GLSL",
     (_id, pattern) => {
-      const code = buildPatternExport(pattern, initialValues(pattern), "glsl");
+      const code = buildPatternExport(pattern, startValues(pattern), "glsl");
       const shaders = code.includes(SHADER_DIVIDER)
         ? code.split(new RegExp(`^${SHADER_DIVIDER}.*$`, "m")).slice(1)
         : [code];
@@ -119,8 +119,7 @@ describe("buildPatternExport, GLSL", () => {
 
   it("should use the same pattern GLSL the app renders when a pattern is copied", () => {
     for (const p of gpuPatterns)
-      if (p.kind === "gpu")
-        expect(buildPatternExport(p, initialValues(p), "glsl")).toContain(p.glsl);
+      if (p.kind === "gpu") expect(buildPatternExport(p, startValues(p), "glsl")).toContain(p.glsl);
   });
 });
 
@@ -128,7 +127,7 @@ describe("buildPatternExport, three.js", () => {
   it.each(gpuPatterns.map((p) => [p.id, p] as const))(
     "should give valid TypeScript with standalone shaders when %s is copied for three.js",
     (_id, pattern) => {
-      const code = buildPatternExport(pattern, initialValues(pattern), "three");
+      const code = buildPatternExport(pattern, startValues(pattern), "three");
       expect(transpile(code).errors).toBe(0);
       const shaders = threeShaders(code);
       expect(shaders.length).toBe(pattern.kind === "gpu" && pattern.simulation ? 3 : 2);

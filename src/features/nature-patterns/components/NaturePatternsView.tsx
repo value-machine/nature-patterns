@@ -34,8 +34,8 @@ export const NaturePatternsView = () => {
       </header>
       {!hasWebgl2 && (
         <p role="status" className="rounded-md bg-muted p-3 text-sm">
-          This browser cannot compute the live shader pictures (they need WebGL 2). The three
-          patterns made on the processor still work, and every text and formula still applies.
+          This browser cannot compute the live shader pictures (they need WebGL 2). Patterns made on
+          the processor still work, and every text and formula still applies.
         </p>
       )}
       <PatternThumbnailGrid
@@ -67,6 +67,7 @@ export const NaturePatternsView = () => {
             onPreset={playground.applyPreset}
             onReset={playground.reset}
             onTogglePause={playground.togglePause}
+            getLink={playground.getLink}
           />
           <PatternDetails pattern={pattern} cost={stage.cost} />
           <PatternCodePanel pattern={pattern} values={values} />

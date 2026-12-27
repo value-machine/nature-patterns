@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: things that are placed or grown and need to know about each other, so they are made one after another, once.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.

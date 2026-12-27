@@ -17,6 +17,7 @@ export const crownCanopyPattern: GpuPattern = {
   kind: "gpu",
   id: "crown-canopy",
   name: "Forest canopy from above",
+  subject: "plants",
   span: 36,
   animated: true,
   ...estimateCanopyCost(290, 809),

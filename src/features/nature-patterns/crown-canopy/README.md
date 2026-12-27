@@ -4,6 +4,8 @@
 
 One GPU pattern of the nature-patterns playground with three modes on a switch: a forest canopy seen from straight above, computed per pixel in one pass with no textures. **Leaves** (the pattern itself): every crown is a heap of oval leaves, also along its outline. **Clumps**: every crown is a bunch of round caps on a sunflower spiral. **Sub-clumps**: the same, with smaller caps on the highest clump.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/canopyGlsl.ts` — GLSL the three modes share (`CANOPY_GLSL`): the crown lookup (`findCrowns`), layering with soft edges (`lay`), tree colour, round-crown shadows, the light (`sunlit`); the first line of every `col` (`CANOPY_VIEW_GLSL`); `estimateCanopyCost` (copied once, as `estimateSnowflakeCost` in `snowflake-growth`; a third use extracts it).
