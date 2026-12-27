@@ -328,6 +328,13 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         live: true,
       },
       {
+        name: "Fourier outlines",
+        makes: "leaf, petal and feather shapes: an edge drawn as a sum of a few waves",
+        where: "once",
+        weight: 1,
+        live: true,
+      },
+      {
         name: "L-systems and recursive branching",
         makes: "plants, roots, river deltas",
         where: "once",
