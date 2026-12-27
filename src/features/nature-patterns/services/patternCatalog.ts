@@ -13,6 +13,7 @@ import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
+import { shellGrowthPattern } from "@/features/nature-patterns/shell-growth/api/shellGrowthPattern";
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
@@ -30,6 +31,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   windWavesPattern,
   sandRipplesPattern,
   rainRingsPattern,
+  shellGrowthPattern,
   ridgedMountainsPattern,
   domainWarpPattern,
   fractalCloudsPattern,

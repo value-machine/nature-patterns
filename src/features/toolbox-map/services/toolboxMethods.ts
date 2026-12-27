@@ -293,6 +293,14 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         live: true,
       },
       {
+        name: "Growth-line records (shell pigment)",
+        makes:
+          "sea-shell stripes, zigzags and tents: a row of cells writes its history as the edge grows",
+        where: "once",
+        weight: 1,
+        live: true,
+      },
+      {
         name: "Cellular automata",
         makes: "caves, forest fire, falling sand, moss spreading",
         where: "memory",
