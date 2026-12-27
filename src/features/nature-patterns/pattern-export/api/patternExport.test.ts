@@ -18,7 +18,7 @@ const GLSL_BUILTINS = new Set(
   (
     "abs acos asin atan ceil clamp cos cross distance dot exp exp2 floor fract fwidth inversesqrt length " +
     "log log2 max min mix mod normalize pow reflect round sign sin smoothstep sqrt step tan " +
-    "texture texelFetch textureSize float int vec2 vec3 vec4 ivec2 mat2 mat3 for if while return"
+    "texture texelFetch textureSize float int bool vec2 vec3 vec4 ivec2 mat2 mat3 for if while return"
   ).split(" ")
 );
 
@@ -37,13 +37,13 @@ function declaredNames(glsl: string): Set<string> {
   const add = (re: RegExp): void => {
     for (const m of glsl.matchAll(re)) for (const n of m[1].split(/\s*,\s*/)) names.add(n.trim());
   };
-  add(/\b(?:float|vec[234]|int|void|mat2)\s+(\w+)\s*\(/g);
+  add(/\b(?:float|vec[234]|int|void|mat2|bool)\s+(\w+)\s*\(/g);
   add(/\buniform\s+\w+\s+([\w\s,]+);/g);
   add(/\bconst\s+float\s+(\w+)/g);
   add(/#define\s+(\w+)/g);
   // Local variables, also the later ones in `float a=1.,L=2.;`.
-  for (const [, , list] of glsl.matchAll(/\b(float|vec[234]|int|mat2)\s+([^;(]+)/g))
-    for (const [, n] of list.matchAll(/(?:^|,)\s*(\w+)\s*(?==|,|$)/g)) names.add(n);
+  for (const [, , list] of glsl.matchAll(/\b(float|i?vec[234]|int|mat2|bool)\s+([^;(]+)/g))
+    for (const [, n] of list.matchAll(/(?:^|,)\s*(\w+)\s*(?:\[\d+\])?\s*(?==|,|$)/g)) names.add(n);
   return names;
 }
 

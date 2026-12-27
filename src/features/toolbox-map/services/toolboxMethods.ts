@@ -294,10 +294,10 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
       },
       {
         name: "Cellular automata",
-        makes: "caves, forest fire, falling sand, moss spreading",
+        makes: "caves, forest fire, falling sand, moss spreading, snow crystals",
         where: "memory",
         weight: 1,
-        live: false,
+        live: true,
       },
       {
         name: "Diffusion-limited aggregation",

@@ -6,6 +6,7 @@ import { voronoiCracksPattern } from "@/features/nature-patterns/voronoi-cracks/
 import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-branching/api/recursiveBranchingPattern";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
+import { snowflakeGrowthPattern } from "@/features/nature-patterns/snowflake-growth/api/snowflakeGrowthPattern";
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
@@ -25,6 +26,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   curlFlowPattern,
   reactionDiffusionPattern,
   poissonDiscPattern,
+  snowflakeGrowthPattern,
   phyllotaxisPattern,
   causticsPattern,
   crownCanopyPattern,
