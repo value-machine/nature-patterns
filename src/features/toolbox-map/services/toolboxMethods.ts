@@ -283,10 +283,11 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
       },
       {
         name: "Wind sway",
-        makes: "grass, palms and reeds moved by noise in the vertex shader",
+        makes:
+          "grass, palms and reeds bent by travelling noise: per pixel, or cheaper on meshes in the vertex shader",
         where: "frame",
         weight: 1,
-        live: false,
+        live: true,
       },
     ],
   },
