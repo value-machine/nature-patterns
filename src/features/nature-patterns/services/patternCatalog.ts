@@ -7,6 +7,7 @@ import { recursiveBranchingPattern } from "@/features/nature-patterns/recursive-
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
 import { reactionDiffusionPattern } from "@/features/nature-patterns/reaction-diffusion/api/reactionDiffusionPattern";
 import { poissonDiscPattern } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPattern";
+import { diffusionAggregationPattern } from "@/features/nature-patterns/diffusion-aggregation/api/diffusionAggregationPattern";
 import { phyllotaxisPattern } from "@/features/nature-patterns/phyllotaxis/api/phyllotaxisPattern";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
@@ -30,6 +31,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   windWavesPattern,
   sandRipplesPattern,
   rainRingsPattern,
+  diffusionAggregationPattern,
   ridgedMountainsPattern,
   domainWarpPattern,
   fractalCloudsPattern,

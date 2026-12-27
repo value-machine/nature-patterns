@@ -7,6 +7,7 @@ One processor pattern of the nature-patterns playground: things that are placed 
 ## Structure
 
 - `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.
+- The cell grid inside it (`createNeighbourGrid`) has a twin in `diffusion-aggregation/api/aggregateGrowth.ts` (`createTouchGrid`): both files copy without imports, so each keeps its own; a third one should be shared.
 - `api/poissonDiscPlacement.test.ts` — checks the maths.
 - `api/poissonDiscPattern.ts` — the drawing used in the app, slider specs, texts and what the copy button adds (`copy`).
 

@@ -61,7 +61,11 @@ export function placeSpacedPoints({
   return points;
 }
 
-/** Buckets points into square cells of size `cell`, so a distance test only looks nearby. */
+/**
+ * Buckets points into square cells of size `cell`, so a distance test only looks nearby.
+ * A second cell grid of this kind is `createTouchGrid` in diffusion-aggregation/api/aggregateGrowth.ts;
+ * both files copy without imports, so each keeps its own. A third one means: share it.
+ */
 function createNeighbourGrid(width: number, height: number, cell: number) {
   const nx = Math.ceil(width / cell) + 1;
   const ny = Math.ceil(height / cell) + 1;

@@ -304,7 +304,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "frost, lightning, mineral ferns, coral fans",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Slime mould (Physarum) agents",
