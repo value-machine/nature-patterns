@@ -1,19 +1,10 @@
-import { useRef, useState } from "react";
 import type {
   NaturePattern,
   PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
 import { usePatternExport } from "@/features/nature-patterns/hooks/usePatternExport";
-import { Button } from "@/components/common/Button";
+import { CopyButton } from "@/components/common/CopyButton";
 import { SegmentedControl } from "@/components/common/SegmentedControl";
-
-type CopyState = "idle" | "copied" | "blocked";
-
-const COPY_LABEL: Record<CopyState, string> = {
-  idle: "Copy the maths",
-  copied: "Copied",
-  blocked: "Copying is blocked here",
-};
 
 interface PatternCodePanelProps {
   pattern: NaturePattern;
@@ -26,25 +17,6 @@ interface PatternCodePanelProps {
  */
 export const PatternCodePanel = ({ pattern, values }: PatternCodePanelProps) => {
   const { formats, format, setFormat, code } = usePatternExport(pattern, values);
-  const [copy, setCopy] = useState<CopyState>("idle");
-  const timer = useRef(0);
-
-  const handleCopy = (): void => {
-    const settle = (state: CopyState): void => {
-      setCopy(state);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopy("idle"), 1600);
-    };
-    // The clipboard API only exists on https and localhost.
-    if (!navigator.clipboard) {
-      settle("blocked");
-      return;
-    }
-    navigator.clipboard.writeText(code).then(
-      () => settle("copied"),
-      () => settle("blocked")
-    );
-  };
 
   return (
     <details className="mt-2 border-t border-border">
@@ -70,9 +42,7 @@ export const PatternCodePanel = ({ pattern, values }: PatternCodePanelProps) => 
       >
         {code}
       </pre>
-      <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={handleCopy}>
-        {COPY_LABEL[copy]}
-      </Button>
+      <CopyButton label="Copy the maths" getText={() => code} />
     </details>
   );
 };

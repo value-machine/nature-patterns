@@ -15,6 +15,7 @@ export const flowAccumulationPattern: CpuPattern<RiverBasin> = {
   kind: "cpu",
   id: "flow-accumulation",
   name: "River basin",
+  subject: "water",
   a: { label: "Rainfall", min: 0.2, max: 3, initial: 1 },
   b: { label: "Lean of the land", min: 0, max: 1, initial: 0.5 },
   presets: [

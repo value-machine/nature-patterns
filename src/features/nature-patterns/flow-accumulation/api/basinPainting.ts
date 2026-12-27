@@ -40,7 +40,7 @@ function splineWeights(
 
 /**
  * Enlarges a field to `width` × `height` with cubic B-splines, so no cell edges show.
- * Second copy of the same idea: `enlargeSmooth` in the open droplet-erosion pattern. A third use
+ * Second copy of the same idea: `enlargeSmooth` in `droplet-erosion/api/reliefShading.ts`. A third use
  * extracts it (code-style F2).
  */
 export function enlargeField(field: Field, width: number, height: number): Float32Array {

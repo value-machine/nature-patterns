@@ -1,5 +1,9 @@
 import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
 import { curlFlowPattern } from "@/features/nature-patterns/curl-flow/api/curlFlowPattern";
+import {
+  describeEstimatedCost,
+  scaleSoftwareTiming,
+} from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 
 /**
  * GLSL shared by the three canopy modes: where the crowns stand, how pieces are laid over each
@@ -48,9 +52,6 @@ export const CANOPY_VIEW_GLSL =
 const REFERENCE_SOFTWARE_MS = 278;
 
 /**
- * Also copied as `estimateSnowflakeCost` in `snowflake-growth/api/snowflakeGrowthPattern.ts`:
- * a third use extracts it (code-style F2).
- *
  * Cost fields of one mode. The reference graphics chip could not be reached, so the figure is the
  * mode's software-renderer time scaled by the currents pattern, which was measured on both.
  */
@@ -59,9 +60,15 @@ export function estimateCanopyCost(
   sketchSoftwareMs: number
 ): Pick<GpuPattern, "gpuMs" | "costNote"> {
   const referenceMs = curlFlowPattern.gpuMs;
-  const gpuMs = Math.round((softwareMs / REFERENCE_SOFTWARE_MS) * referenceMs * 10) / 10;
+  const gpuMs = scaleSoftwareTiming(
+    { softwareMs, referenceSoftwareMs: REFERENCE_SOFTWARE_MS, referenceMs },
+    1
+  );
   return {
     gpuMs,
-    costNote: `About ${gpuMs.toFixed(1)} thousandths of a second to fill an 824 × 889 view on a laptop graphics chip, every frame. That is an estimate: this mode was timed in a software renderer only, where it took ${softwareMs} thousandths against ${REFERENCE_SOFTWARE_MS} for the currents pattern, which takes ${referenceMs} on the chip. The first sketch of this mode took ${sketchSoftwareMs} there. Not measured on a real graphics chip or a phone.`,
+    costNote: describeEstimatedCost(
+      gpuMs,
+      `this mode was timed in a software renderer only, where it took ${softwareMs} thousandths against ${REFERENCE_SOFTWARE_MS} for the currents pattern, which takes ${referenceMs} on the chip. The first sketch of this mode took ${sketchSoftwareMs} there.`
+    ),
   };
 }

@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: rivers and their tributaries found on a height map by raining equally on every cell and adding up the water on its way down (drainage and flow accumulation). Made once. Toolbox row: "Drainage and flow accumulation".
 
+Shown under **Water** in the grid filter (`subject: "water"`).
+
 ## Structure
 
 - `api/riverDrainage.ts` — the algorithm, with no imports so it copies as it is: `createHills` (land to start from), `findDrainage` (where each point drains, pits filled), `addUpFlow` (the water through each point), `drainLand` (valleys cut and drainage found again), `traceRivers` (smooth lines with widths) and `growRiverBasin` (all of it).

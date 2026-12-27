@@ -5,6 +5,7 @@ export const causticsPattern: GpuPattern = {
   kind: "gpu",
   id: "caustics",
   name: "Light nets under water",
+  subject: "water",
   span: 8,
   animated: true,
   gpuMs: 0.31,

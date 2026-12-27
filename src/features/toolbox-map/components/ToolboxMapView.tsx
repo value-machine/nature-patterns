@@ -1,6 +1,6 @@
 import { useToolboxMap } from "@/features/toolbox-map/hooks/useToolboxMap";
 import { ToolboxMethodRow } from "@/features/toolbox-map/components/ToolboxMethodRow";
-import { cn } from "@/shared/utils/cn";
+import { ChoiceButtonGroup } from "@/components/common/ChoiceButtonGroup";
 
 /** The whole toolbox: methods for making nature from maths, filterable. */
 export const ToolboxMapView = () => {
@@ -18,24 +18,12 @@ export const ToolboxMapView = () => {
           app.
         </p>
       </header>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter methods">
-        {filters.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={filter === id}
-            onClick={() => setFilter(id)}
-            className={cn(
-              "min-h-11 cursor-pointer rounded-button border px-4 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
-              filter === id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-foreground bg-transparent text-foreground"
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <ChoiceButtonGroup
+        aria-label="Filter methods"
+        options={filters}
+        value={filter}
+        onValueChange={setFilter}
+      />
       {families.map((family) => (
         <section key={family.name} className="mt-4">
           <h2 className="mb-1 border-b-2 border-border pb-1.5 font-heading text-xl font-semibold">

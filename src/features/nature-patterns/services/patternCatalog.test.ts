@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  NATURE_PATTERNS,
   SELECTABLE_PATTERNS,
   describePatternCost,
   findPattern,
@@ -7,6 +8,10 @@ import {
   listPatternModes,
   formatSliderValue,
 } from "@/features/nature-patterns/services/patternCatalog";
+import {
+  PATTERN_SUBJECT_FILTERS,
+  matchesSubjectFilter,
+} from "@/features/nature-patterns/services/patternSubjects";
 
 describe("NATURE_PATTERNS", () => {
   it("should give every pattern and mode its own id when the catalog loads", () => {
@@ -28,6 +33,21 @@ describe("NATURE_PATTERNS", () => {
     const gpu = SELECTABLE_PATTERNS.filter((p) => p.kind === "gpu");
     expect(gpu.length).toBeGreaterThan(0);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
+  });
+});
+
+describe("pattern subjects", () => {
+  it("should give a mode the subject of its thumbnail when the catalog loads", () => {
+    for (const group of NATURE_PATTERNS)
+      for (const mode of listPatternModes(group)) expect(mode.subject, mode.id).toBe(group.subject);
+  });
+
+  it("should leave no filter button without a picture when the catalog loads", () => {
+    for (const { value } of PATTERN_SUBJECT_FILTERS)
+      expect(
+        NATURE_PATTERNS.some((p) => matchesSubjectFilter(p, value)),
+        value
+      ).toBe(true);
   });
 });
 
@@ -76,6 +96,12 @@ describe("pattern modes", () => {
       expect(mode.kind, mode.id).toBe("gpu");
       if (mode.kind === "gpu") expect(mode.glsl, mode.id).toMatch(/vec3 col\(vec2 p\)/);
     }
+  });
+
+  it("should offer frost first and lichen as its mode when the aggregation thumbnail is picked", () => {
+    const frost = findPattern("diffusion-aggregation");
+    expect(listPatternModes(frost).map((m) => m.modeLabel)).toEqual(["Frost", "Lichen"]);
+    expect(findPatternGroup("lichen-aggregation").id).toBe("diffusion-aggregation");
   });
 
   it("should list no modes when a pattern has none", () => {
