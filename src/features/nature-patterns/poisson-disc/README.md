@@ -24,4 +24,4 @@ Open **Copy the maths for your own project** in the app and press **Copy the mat
 
 Run once per area as the world loads (about 1–2 ms for a screen), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.
 
-The cost in the app times the placement only. Painting the picture took 50–140 ms at 824 × 889 and 25–65 ms at 450 × 425 (Chromium without a graphics chip, more for smaller trees), once per slider move or resize. **Not measured:** any phone.
+The cost in the app times the placement only. The picture is painted on a processor-side canvas (`willReadFrequently`) and copied over once: sent to a graphics-backed canvas shape by shape it took over ten times as long. Painting took about 55–160 ms at 824 × 889 and 20–70 ms at 450 × 425 (Chromium without a graphics chip, more for smaller trees), once per slider move or resize. **Not measured:** any phone.
