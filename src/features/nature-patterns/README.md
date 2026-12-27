@@ -32,4 +32,5 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - A simulation says in words what its state channels hold and how it starts (`PatternSimulation.channels`, `startState`); the copy text reads them, so the exporter names no pattern (lap snowflake-pattern).
 - A simulation that has to start again (when it is finished, or when a slider moves) does so inside its step shader, with its bookkeeping in a spare texel: the stage, the playground and the copy need nothing extra (lap snowflake-pattern D3, D4).
 - A processor pattern that is a picture rather than a list of pieces paints it in `make`, into an RGBA array its data carries, so the cost shown is the whole cost and the copied code gives the same picture; `draw` only puts it on the canvas (`shell-growth`, lap sea-shell-pattern D2).
+- A processor pattern whose result is pieces a game can use (lines, widths, heights) returns those from `make` and paints in `draw`; its README then says what the painting costs, because the cost line leaves it out (`flow-accumulation`, lap river-network D3).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.
