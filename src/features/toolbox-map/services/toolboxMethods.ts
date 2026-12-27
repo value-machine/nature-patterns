@@ -346,7 +346,7 @@ export const TOOLBOX_FAMILIES: readonly ToolboxFamily[] = [
         makes: "full tree crowns, leaf veins, roots that fill a shape",
         where: "once",
         weight: 2,
-        live: false,
+        live: true,
       },
       {
         name: "Shrinkage cracks",

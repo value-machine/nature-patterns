@@ -16,6 +16,7 @@ import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rain
 import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
 import { fractalCloudsPattern } from "@/features/nature-patterns/fractal-clouds/api/fractalCloudsPattern";
+import { spaceColonisationPattern } from "@/features/nature-patterns/space-colonisation/api/spaceColonisationPattern";
 import { fourierLeafPattern } from "@/features/nature-patterns/fourier-leaf/api/fourierLeafPattern";
 
 /** Every pattern, in the order of the thumbnail grid (mixed so neighbours look different). */
@@ -30,6 +31,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   crownCanopyPattern,
   windWavesPattern,
   sandRipplesPattern,
+  spaceColonisationPattern,
   rainRingsPattern,
   ridgedMountainsPattern,
   domainWarpPattern,

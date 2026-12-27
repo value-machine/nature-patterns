@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching, leaf shapes). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
+The playground on `/`: live procedural nature patterns (clouds, ridges, stirred stone, cracks, sand, light nets, forest canopy, open-sea waves, rain, currents, spots, tree spacing, leaf spirals, branching, leaf shapes, leaf veins). Each has two sliders, optional presets, why it works, what it costs, what it is good for in a game, and its real code to copy.
 
 ## Structure
 
-- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `poisson-disc`, `phyllotaxis`, `recursive-branching`, `fourier-leaf`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
+- `<pattern>/` — one nested feature per pattern, named for the method (`fractal-clouds`, `ridged-mountains`, `domain-warp`, `voronoi-cracks`, `sand-ripples`, `caustics`, `crown-canopy`, `wind-waves`, `rain-rings`, `curl-flow`, `reaction-diffusion`, `poisson-disc`, `phyllotaxis`, `recursive-branching`, `fourier-leaf`, `space-colonisation`). Its public module is `api/<name>Pattern.ts`; its `README.md` says how to copy it into a game.
 - `types/naturePattern.types.ts` — `GpuPattern` (GLSL `col`, optional simulation) and `CpuPattern` (`make` + `draw`). A pattern may have `modes`: whole patterns (own sliders, texts, copy) that share its thumbnail and are picked on a mode switch; `modeLabel` names each on the switch. The pattern itself is the first choice and the thumbnail (lap jungle-canopy D3).
 - `services/glslNoise.ts` — the shared GLSL noise library (`hash`, `hash2`, `noise`, `fbm`).
 - `services/patternShaderSource.ts` — builds every fragment shader, live and copied: version line, optional comment, declarations (live: uniforms `uRes`, `SPAN`, `T`, `A`, `B`, `uSim`), noise helpers, the pattern, `main`.
@@ -28,5 +28,7 @@ The playground on `/`: live procedural nature patterns (clouds, ridges, stirred 
 - "Copy the maths" gives self-contained code at the current slider values, built from the same GLSL and algorithm files the app runs: GLSL or three.js for GPU patterns, TypeScript for CPU patterns (lap pattern-copy-export D1–D3). Sliders become constants named after their label (`COVER`), with `A`/`B` defined to them.
 - GPU costs are measured on a Radeon RX 6600M at 824 × 889 px; CPU costs are measured live on the visitor's device. A GPU cost that could not be measured on that chip says so in the app: the pattern sets `costNote` with the estimate and how it was made (lap jungle-canopy D6). Estimates as of v0.44.0: the three `crown-canopy` modes and `wind-waves`; every other GPU figure is measured.
 - Variants that need more than two numbers are modes of a pattern, not presets; modes keep the grid at one thumbnail per pattern (lap lsystem-branching D1).
-- Grid order keeps look-alikes apart: the canopy sits between the two water pictures, with no green neighbour (lap jungle-canopy D8).
+- Grid order keeps look-alikes apart: the canopy sits between the two water pictures, with no green neighbour (lap jungle-canopy D8). The leaf veins sit between sand ripples and rain rings, away from the leaf shapes, so two leaf pictures are not side by side (lap leaf-veins-pattern D10).
+- A pattern may build on another pattern's algorithm file through its `api/` folder, one way only: `space-colonisation` grows its veins inside the outline from `fourier-leaf` and takes its growth points from `poisson-disc`. Its copy joins those files, so it still pastes without imports (lap leaf-veins-pattern D1).
+- The no-WebGL notice names no count of processor patterns: a count went stale as patterns were added (lap leaf-veins-pattern D11).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.
