@@ -11,7 +11,7 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 ## Dependencies
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
-- `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate.
+- `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate (for the ridges: the first version, `FIRST_RIDGES_GPU_MS`).
 - `@/features/nature-patterns/services/glslNoise` — `hash` and `hash2` give each wave its fixed random direction and phase.
 
 ## The maths
@@ -43,4 +43,4 @@ For real swell on a mesh, call `sea(position.xz)` in the vertex shader too and l
 
 Every frame: twenty waves cost about as much as a few noise layers. For far water, fewer waves (cut the loop to 8–10) look nearly the same.
 
-The figure in the app (0.7 thousandths of a second on a laptop graphics chip) is an estimate, and the app says so (`costNote`). The pattern was timed in a software renderer only (SwiftShader, 824 × 889), where it took 4.8 times as long as `caustics`, 1.9 times as long as `ridged-mountains` and 2.7 times as long as `domain-warp`; scaled from their measured costs that gives 1.5, 0.6 and 0.8, and 0.7 is a pick from that range. **Not measured:** any real graphics chip, any phone.
+The figure in the app (0.7 thousandths of a second on a laptop graphics chip) is an estimate, and the app says so (`costNote`). The pattern was timed in a software renderer only (SwiftShader, 824 × 889), where it took 4.8 times as long as `caustics`, 1.9 times as long as the first version of `ridged-mountains` and 2.7 times as long as `domain-warp`; scaled from their measured costs that gives 1.5, 0.6 and 0.8, and 0.7 is a pick from that range. **Not measured:** any real graphics chip, any phone.

@@ -116,6 +116,20 @@ describe("describePatternCost", () => {
     if (waves.kind === "gpu") expect(cost).toContain(`About ${waves.gpuMs.toFixed(1)} thousandths`);
   });
 
+  it("should say the figure is scaled from an earlier version when a measured pattern was reworked", () => {
+    for (const id of ["ridged-mountains", "rain-rings"]) {
+      const pattern = findPattern(id);
+      const cost = describePatternCost(pattern, null);
+      expect(cost, id).toContain("estimate");
+      expect(cost, id).toContain("earlier version");
+      if (pattern.kind === "gpu") expect(cost, id).toContain(pattern.gpuMs.toFixed(1));
+    }
+  });
+
+  it("should keep the waves' yardstick at the ridges' measured figure when the ridges are reworked", () => {
+    expect(describePatternCost(findPattern("wind-waves"), null)).toContain("0.31, 0.30 and 0.30");
+  });
+
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
     expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
   });

@@ -6,12 +6,13 @@ One GPU pattern of the nature-patterns playground, as a self-contained module yo
 
 ## Structure
 
-- `api/ridgedMountainsPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, texts and measured cost.
+- `api/ridgedMountainsPattern.ts` — the pattern: GLSL `vec3 col(vec2 p)`, slider specs, texts and estimated cost.
 
 ## Dependencies
 
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
-- `@/features/nature-patterns/services/glslNoise` — the shared `hash`, `hash2`, `noise`, `fbm` GLSL library, put in front of the pattern by the renderer.
+- `@/features/nature-patterns/services/glslNoise` — the shared `hash`, `hash2`, `noise`, `fbm` GLSL library, put in front of the pattern by the renderer. The ridges use their own `slopeNoise` (gradient noise): value noise folds along its grid and gives straight, square ranges.
+- `@/features/nature-patterns/services/reworkedGpuCost` — the cost estimate.
 
 ## Copy it into a game
 
@@ -32,4 +33,6 @@ In a 3D game, compute `p` from the world position (for example `position.xz`) or
 
 ### Bake once or run every frame?
 
-Stands still: bake it once. For terrain, call `h(p)` on the processor or in a vertex shader to get heights; `col` only colours and shades it.
+Stands still: bake it once. For terrain, call `h(q)` on the processor or in a vertex shader to get heights, with `q` bent from `p` as in the first two lines of `col`; the rest of `col` only colours and shades it.
+
+The figure in the app (`costNote`) is an estimate (`services/reworkedGpuCost.ts`): the first version was measured at 0.30 thousandths of a second on the reference chip, and this one takes about 3 times as long in a software renderer (SwiftShader, 824 × 889, both timed in one run). **Not measured:** any real graphics chip, any phone.

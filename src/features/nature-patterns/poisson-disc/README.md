@@ -8,7 +8,8 @@ One processor pattern of the nature-patterns playground: things that are placed 
 
 - `api/poissonDiscPlacement.ts` — the algorithm, with no imports so it copies as it is: `placeSpacedPoints({ width, height, gap, vary, random })` returns `[x, y, radius][]`.
 - `api/poissonDiscPlacement.test.ts` — checks the maths.
-- `api/poissonDiscPattern.ts` — the drawing used in the app, slider specs, texts and what the copy button adds (`copy`).
+- `api/treeCrownPainting.ts` — how the app paints the trees and the dry grass: tufts of leaves heaped into an uneven dome, lit from the upper left, every tree its own shape and green. For the picture only; the copy leaves it out.
+- `api/poissonDiscPattern.ts` — what is painted where, slider specs, texts and what the copy button adds (`copy`).
 
 ## Dependencies
 
@@ -22,3 +23,5 @@ Open **Copy the maths for your own project** in the app and press **Copy the mat
 ### Bake once or run every frame?
 
 Run once per area as the world loads (about 1–2 ms for a screen), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.
+
+The cost in the app times the placement only. Painting the picture took 50–140 ms at 824 × 889 and 25–65 ms at 450 × 425 (Chromium without a graphics chip, more for smaller trees), once per slider move or resize. **Not measured:** any phone.
