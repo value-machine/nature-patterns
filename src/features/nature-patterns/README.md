@@ -13,7 +13,8 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - `services/webgl2PatternRenderer.ts` — one hidden WebGL2 context draws every GPU pattern and copies the picture into each visible 2D canvas (browsers allow few contexts per page); runs simulations as two float textures taking turns.
 - `services/patternCatalog.ts` — every pattern in grid order, `SELECTABLE_PATTERNS` (with modes), `findPattern` / `findPatternGroup` / `listPatternModes`, slider formatting, cost text. `pattern-export/` — nested feature for what "Copy the maths" gives at the current slider values (plain GLSL or a three.js `ShaderMaterial` for GPU patterns, plain TypeScript for CPU patterns); see its README.
 - `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
-- `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
+- `services/turnQueue.ts` with `createThumbnailJob` in `services/patternPainting.ts` — thumbnails are painted one at a time, in turns with room between; a simulation warms up over many turns, after the quick thumbnails.
+- `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternStage` (animation loop only while visible and playing), `usePatternThumbnail` (paints a thumbnail once it comes near view), `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
 - `components/NaturePatternsView.tsx` and its parts (thumbnail grid, controls, details, code panel).
 
 ## Dependencies
@@ -32,4 +33,5 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - A simulation says in words what its state channels hold and how it starts (`PatternSimulation.channels`, `startState`); the copy text reads them, so the exporter names no pattern (lap snowflake-pattern).
 - A simulation that has to start again (when it is finished, or when a slider moves) does so inside its step shader, with its bookkeeping in a spare texel: the stage, the playground and the copy need nothing extra (lap snowflake-pattern D3, D4).
 - A processor pattern that is a picture rather than a list of pieces paints it in `make`, into an RGBA array its data carries, so the cost shown is the whole cost and the copied code gives the same picture; `draw` only puts it on the canvas (`shell-growth`, lap sea-shell-pattern D2).
+- A thumbnail grows its own `still` copy of a simulation at the start values, so a visitor who already plays that pattern does not change it; when painted, the copy becomes the stage's warmed-up simulation if the stage has none (lap fast-first-load D2).
 - Text and colours inside the canvases are part of each pattern (data), not theme tokens.
