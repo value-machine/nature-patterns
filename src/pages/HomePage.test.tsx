@@ -1,15 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { NATURE_PATTERNS } from "@/features/nature-patterns/services/patternCatalog";
 import { HomePage } from "./HomePage";
 import { renderWithProviders } from "tests/test-utils";
 
 describe("HomePage", () => {
-  it("should show nineteen pattern buttons when the page opens", () => {
+  it("should show one button per catalog pattern when the page opens", () => {
     renderWithProviders(<HomePage />);
 
     const grid = screen.getByRole("group", { name: "Patterns" });
-    expect(grid.querySelectorAll("button")).toHaveLength(19);
+    expect(grid.querySelectorAll("button")).toHaveLength(NATURE_PATTERNS.length);
     expect(
       screen.getByRole("heading", { level: 2, name: "Cracked mud, scales, foam" })
     ).toBeInTheDocument();

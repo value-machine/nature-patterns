@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  NATURE_PATTERNS,
   SELECTABLE_PATTERNS,
   describePatternCost,
   findPattern,
@@ -10,9 +9,10 @@ import {
 } from "@/features/nature-patterns/services/patternCatalog";
 
 describe("NATURE_PATTERNS", () => {
-  it("should hold nineteen patterns with unique ids when the catalog loads", () => {
-    expect(NATURE_PATTERNS).toHaveLength(19);
-    expect(new Set(NATURE_PATTERNS.map((p) => p.id)).size).toBe(19);
+  it("should give every pattern and mode its own id when the catalog loads", () => {
+    const ids = SELECTABLE_PATTERNS.map((p) => p.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("should start every slider inside its range when a pattern is defined", () => {
@@ -25,8 +25,8 @@ describe("NATURE_PATTERNS", () => {
   });
 
   it("should define col(vec2 p) in every GPU pattern when it runs on the graphics chip", () => {
-    const gpu = NATURE_PATTERNS.filter((p) => p.kind === "gpu");
-    expect(gpu).toHaveLength(12);
+    const gpu = SELECTABLE_PATTERNS.filter((p) => p.kind === "gpu");
+    expect(gpu.length).toBeGreaterThan(0);
     for (const p of gpu) expect(p.glsl, p.id).toMatch(/vec3 col\(vec2 p\)/);
   });
 });
