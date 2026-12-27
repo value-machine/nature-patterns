@@ -24,4 +24,4 @@ Open **Copy the maths for your own project** in the app and press **Copy the mat
 
 ### Bake once or run every frame?
 
-Run once per area as the world loads (about 1–2 ms for a screen), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.
+Run once per area as the world loads (well under 1 ms for a screen at the start values, up to about 2.5 ms with the smallest room), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.

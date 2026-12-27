@@ -7,6 +7,17 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## fast-first-load — claude/fast-first-load
+
+Thumbnails are painted near view, one at a time in turns; spaced points cost less and stay the same.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | How to fill the area | closed | Keep dart throwing; a fine map of ground already taken refuses most darts with one lookup | loop-plan (agent-pick, tie) | The points stay exactly the same per seed. Alternative: Bridson's method, which gives a different point set and so changes every pattern that reuses it |
+| D2 | Simulation in a thumbnail | closed | Its own `still` copy at the start values, handed to the stage when painted | loop-plan (agent-pick) | With one shared copy, a visitor who picks a pattern early and moves a slider would change the thumbnail. Alternative: warm up twice, which makes choosing the pattern slow |
+| D3 | Order | closed | Page order, the two simulations last | loop-build (agent-pick) | In plain page order a slow simulation held up all quick pictures after it |
+| D4 | Warm-up slices | closed | Steps per turn follow the device: aim at 30 ms of graphics work, checked with a fence without waiting | loop-build (agent-pick) | A fixed number is either slow on fast devices or blocks weak ones |
+
 ## pebble-beach — claude/pebble-beach
 
 A pebble beach from signed distance functions, in one shader pass.

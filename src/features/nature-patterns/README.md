@@ -19,6 +19,7 @@ The playground on `/`: live procedural nature patterns, listed in `services/patt
 - `estimated-cost/api/estimatedCost.ts` — cost of a pattern timed only in a software renderer: scaled by a pattern measured on both, and the sentence that says it is an estimate.
 - `services/patternPainting.ts`, `services/canvasSize.ts`, `services/seededRandom.ts` — painting helpers.
 - `hooks/` — `usePatternPlayground` (selection, its thumbnail group and modes, values per pattern and mode, pause; starts paused with reduced motion), `usePatternAddress` (keeps selection and values in the page address), `usePatternSubjectFilter`, `usePatternStage` (what the stage shows and its cost line), `useVisibleFrames` (the animation loop, only while the canvas is on screen), `usePatternThumbnail`, `usePatternSliders`, `usePatternExport` (format choice and the copy text), `useWebgl2Support`.
+- `thumbnail-painting/` — nested feature: thumbnails painted near view, one at a time; see its README.
 - `components/NaturePatternsView.tsx` and its parts (thumbnail grid, controls, details, code panel).
 
 ## Dependencies
