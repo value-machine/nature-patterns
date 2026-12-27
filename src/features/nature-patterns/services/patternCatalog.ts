@@ -15,6 +15,7 @@ import { differentialGrowthPattern } from "@/features/nature-patterns/differenti
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { crownCanopyPattern } from "@/features/nature-patterns/crown-canopy/api/crownCanopyPattern";
 import { windWavesPattern } from "@/features/nature-patterns/wind-waves/api/windWavesPattern";
+import { windSwayPattern } from "@/features/nature-patterns/wind-sway/api/windSwayPattern";
 import { sandRipplesPattern } from "@/features/nature-patterns/sand-ripples/api/sandRipplesPattern";
 import { skyScatteringPattern } from "@/features/nature-patterns/sky-scattering/api/skyScatteringPattern";
 import { rainRingsPattern } from "@/features/nature-patterns/rain-rings/api/rainRingsPattern";
@@ -45,6 +46,7 @@ export const NATURE_PATTERNS: readonly NaturePattern[] = [
   skyScatteringPattern,
   rainRingsPattern,
   shellGrowthPattern,
+  windSwayPattern,
   diffusionAggregationPattern,
   ridgedMountainsPattern,
   domainWarpPattern,

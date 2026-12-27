@@ -142,6 +142,13 @@ describe("describePatternCost", () => {
     if (waves.kind === "gpu") expect(cost).toContain(`About ${waves.gpuMs.toFixed(1)} thousandths`);
   });
 
+  it("should say the figure is an estimate and how it was made when the meadow pattern is shown", () => {
+    const cost = describePatternCost(findPattern("wind-sway"), null);
+    expect(cost).toContain("That is an estimate");
+    expect(cost).toContain("software renderer");
+    expect(cost).toContain("Not measured on a real graphics chip");
+  });
+
   it("should use the standard measured sentence when a pattern was timed on the graphics chip", () => {
     expect(describePatternCost(findPattern("caustics"), null)).not.toContain("estimate");
   });

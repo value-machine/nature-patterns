@@ -7,6 +7,21 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## wind-meadow — claude/wind-meadow
+
+A meadow in perspective whose separate blades bend in travelling gusts, in one shader pass.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | View | closed | Perspective from standing height, with sky, far hills and a tree line | loop-refine (agent-pick, tie) | Alternative: top-down like the canopy. Blades seen from above read as noise, and depth is asked for |
+| D2 | How blades are drawn | closed | Rows from near to far per pixel, three blades tested per row | loop-plan (clear-winner) | Alternative: blade meshes need a new renderer; a stretched noise surface is the striped look to avoid |
+| D3 | Sliders | closed | A = wind strength (start 0.55), B = gust size in metres (3 to 12, start 5; smaller gusts deform blades, because the wind is read at the pixel) | loop-refine (agent-pick, tie) | Alternative for B: grass height, which says nothing about wind |
+| D4 | Gust speed | closed | Counted in gusts per second, 0.21 | loop-build | Dragging a slider scales the field instead of scrambling it. 0.36 moved thin tips more than a pixel per frame, which read as flicker |
+| D5 | Seed heads and flowers | closed | 7 % of blades carry a seed head, 3.5 % a daisy or buttercup, all maths | loop-build | Without them it read as a lawn or a crop |
+| D6 | Cost wording | closed | From the shared `estimated-cost` module that landed on main during this lap | loop-build | This lap had extracted the same thing on its own; its copy was dropped at the merge |
+| D7 | Cost figure | closed | 2.9, estimated from `curl-flow` | loop-build | Nearest in weight; lighter yardsticks give 1.7 to 4.1 |
+| D8 | Grid place | closed | Between the sea shell and frost | loop-build | No green neighbour and no other sky (jungle-canopy D8) |
+
 ## app-links-grouping — claude/app-links-grouping
 
 The page address carries the pattern or mode and its slider values, a Copy link button, and filter buttons by subject above the thumbnails.
