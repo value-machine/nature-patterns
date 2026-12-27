@@ -4,6 +4,8 @@
 
 One processor pattern of the nature-patterns playground: the outline of a leaf as a few waves added together round its middle, shown as a scatter of 30 varied leaves.
 
+Shown under **Plants** in the grid filter (`subject: "plants"`).
+
 ## Structure
 
 - `api/leafOutline.ts` — the algorithm, with no imports so it copies as it is: `leafRadius(shape, angle)` (the formula), `leafOutline(shape, points)` (the edge as x, y pairs, longest reach 1), `leafVeins`, `randomLeafShape(lobes, lobeDepth, random)` and `scatterLeaves({ width, height, lobes, lobeDepth, random })`.

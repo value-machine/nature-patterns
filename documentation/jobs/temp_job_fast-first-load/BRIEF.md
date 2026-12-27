@@ -37,7 +37,7 @@ S — one feature area and one nested feature.
 
 ## Plan
 
-Acceptance tests: `hooks/usePatternThumbnail.test.tsx`, `poisson-disc/api/poissonDiscPlacement.test.ts`.
+Acceptance tests: `thumbnail-painting/api/thumbnailPainting.test.ts`, `poisson-disc/api/poissonDiscPlacement.test.ts`.
 
 1. Placement: same points, cheaper — gate: tests, comparison with the old file. Done.
 2. Thumbnails: queue, observer, sliced warm-up — gate: tests, browser measurement at 400 and 1280 px. Done.

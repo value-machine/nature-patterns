@@ -4,6 +4,7 @@ import {
   growFoldedLoop,
   type FoldedLoop,
 } from "@/features/nature-patterns/differential-growth/api/differentialGrowth";
+import cellBucketsSource from "@/features/nature-patterns/cell-buckets/api/cellBuckets.ts?raw";
 import algorithmSource from "@/features/nature-patterns/differential-growth/api/differentialGrowth.ts?raw";
 
 /** A smooth closed curve through the middles of the loop's edges (no corners at the points). */
@@ -63,6 +64,7 @@ export const differentialGrowthPattern: CpuPattern<FoldedLoop> = {
   kind: "cpu",
   id: "differential-growth",
   name: "Coral folds, lettuce edges",
+  subject: "animals",
   a: { label: "Fold width", min: 0.035, max: 0.08, initial: 0.05 },
   b: { label: "Growth", min: 0, max: 1, initial: 0.85 },
   text: {
@@ -74,6 +76,7 @@ export const differentialGrowthPattern: CpuPattern<FoldedLoop> = {
   },
   copy: {
     algorithmSource,
+    helperSources: [cellBucketsSource],
     usesRandom: true,
     entry: "growCoral",
     example: ({

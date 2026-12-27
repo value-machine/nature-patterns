@@ -5,6 +5,7 @@ export const voronoiCracksPattern: GpuPattern = {
   kind: "gpu",
   id: "voronoi-cracks",
   name: "Cracked mud, scales, foam",
+  subject: "ground",
   span: 9,
   animated: false,
   gpuMs: 0.39,

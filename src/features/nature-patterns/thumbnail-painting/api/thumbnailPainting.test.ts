@@ -1,7 +1,6 @@
-import { act, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CpuPattern } from "@/features/nature-patterns/types/naturePattern.types";
-import { usePatternThumbnail } from "@/features/nature-patterns/hooks/usePatternThumbnail";
+import { paintThumbnailWhenNear } from "@/features/nature-patterns/thumbnail-painting/api/thumbnailPainting";
 
 const slider = { label: "", min: 0, max: 1, initial: 0 };
 let painted: string[];
@@ -9,6 +8,7 @@ let report: (targets: Element[]) => void;
 
 const patternNamed = (id: string): CpuPattern => ({
   kind: "cpu",
+  subject: "plants",
   id,
   name: id,
   a: slider,
@@ -19,11 +19,7 @@ const patternNamed = (id: string): CpuPattern => ({
   draw: () => painted.push(id),
 });
 
-const Thumbnail = ({ pattern }: { pattern: CpuPattern }) => (
-  <canvas ref={usePatternThumbnail(pattern)} />
-);
-
-describe("usePatternThumbnail", () => {
+describe("paintThumbnailWhenNear", () => {
   beforeEach(() => {
     painted = [];
     vi.useFakeTimers();
@@ -49,24 +45,21 @@ describe("usePatternThumbnail", () => {
         unobserve = vi.fn();
       }
     );
-    const { container } = render(
-      <>
-        {["a", "b", "c"].map((id) => (
-          <Thumbnail key={id} pattern={patternNamed(id)} />
-        ))}
-      </>
-    );
-    const canvases = [...container.querySelectorAll("canvas")];
+    const canvases = ["a", "b", "c"].map((id) => {
+      const canvas = document.createElement("canvas");
+      paintThumbnailWhenNear(canvas, patternNamed(id));
+      return canvas;
+    });
     vi.runAllTimers();
     expect(painted).toEqual([]);
 
-    act(() => report(canvases.slice(0, 2)));
+    report(canvases.slice(0, 2));
     vi.advanceTimersToNextTimer();
     expect(painted).toEqual(["a"]);
     vi.runAllTimers();
     expect(painted).toEqual(["a", "b"]);
 
-    act(() => report([canvases[2]]));
+    report([canvases[2]]);
     vi.runAllTimers();
     expect(painted).toEqual(["a", "b", "c"]);
   });

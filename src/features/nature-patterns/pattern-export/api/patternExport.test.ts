@@ -3,9 +3,11 @@ import ts from "typescript";
 import type {
   CpuPattern,
   NaturePattern,
-  PatternValues,
 } from "@/features/nature-patterns/types/naturePattern.types";
-import { SELECTABLE_PATTERNS } from "@/features/nature-patterns/services/patternCatalog";
+import {
+  SELECTABLE_PATTERNS,
+  startValues,
+} from "@/features/nature-patterns/services/patternCatalog";
 import {
   SHADER_DIVIDER,
   buildPatternExport,
@@ -24,8 +26,6 @@ const GLSL_BUILTINS = new Set(
 
 /** What three.js declares in front of a GLSL3 `ShaderMaterial`'s own code. */
 const THREE_PROVIDED = ["uv", "position", "projectionMatrix", "modelViewMatrix", "gl_FragColor"];
-
-const initialValues = (p: NaturePattern): PatternValues => ({ a: p.a.initial, b: p.b.initial });
 
 function stripComments(glsl: string): string {
   return glsl.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -96,7 +96,7 @@ describe("buildPatternExport, GLSL", () => {
   it.each(gpuPatterns.map((p) => [p.id, p] as const))(
     "should give shaders that stand on their own when %s is copied as GLSL",
     (_id, pattern) => {
-      const code = buildPatternExport(pattern, initialValues(pattern), "glsl");
+      const code = buildPatternExport(pattern, startValues(pattern), "glsl");
       const shaders = code.includes(SHADER_DIVIDER)
         ? code.split(new RegExp(`^${SHADER_DIVIDER}.*$`, "m")).slice(1)
         : [code];
@@ -119,8 +119,7 @@ describe("buildPatternExport, GLSL", () => {
 
   it("should use the same pattern GLSL the app renders when a pattern is copied", () => {
     for (const p of gpuPatterns)
-      if (p.kind === "gpu")
-        expect(buildPatternExport(p, initialValues(p), "glsl")).toContain(p.glsl);
+      if (p.kind === "gpu") expect(buildPatternExport(p, startValues(p), "glsl")).toContain(p.glsl);
   });
 });
 
@@ -128,7 +127,7 @@ describe("buildPatternExport, three.js", () => {
   it.each(gpuPatterns.map((p) => [p.id, p] as const))(
     "should give valid TypeScript with standalone shaders when %s is copied for three.js",
     (_id, pattern) => {
-      const code = buildPatternExport(pattern, initialValues(pattern), "three");
+      const code = buildPatternExport(pattern, startValues(pattern), "three");
       expect(transpile(code).errors).toBe(0);
       const shaders = threeShaders(code);
       expect(shaders.length).toBe(pattern.kind === "gpu" && pattern.simulation ? 3 : 2);
@@ -159,6 +158,24 @@ describe("buildPatternExport, TypeScript", () => {
       expect(copied).toEqual(expected);
     }
   );
+
+  it("should move the copied pieces exactly as the app does when a copied pattern keeps moving", () => {
+    const moving = cpuPatterns.filter((p) => p.motion);
+    expect(moving.length).toBeGreaterThan(0);
+    for (const pattern of moving) {
+      const values = startValues(pattern);
+      const { js } = transpile(buildPatternExport(pattern, values, "typescript"));
+      const exports: Record<string, (...args: unknown[]) => unknown> = {};
+      new Function("exports", js)(exports);
+      const copied = exports[pattern.copy.entry](200, 150);
+      const made = pattern.make(200, 150, values);
+      for (let i = 0; i < 5; i++) {
+        exports[pattern.motion?.entry ?? ""](copied, 1 / 60);
+        pattern.motion?.step(made, values, 1 / 60);
+      }
+      expect(copied, pattern.id).toEqual(made);
+    }
+  });
 
   it("should offer only TypeScript when the pattern is made on the processor", () => {
     for (const p of cpuPatterns)

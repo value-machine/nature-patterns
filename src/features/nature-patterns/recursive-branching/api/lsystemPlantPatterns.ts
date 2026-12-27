@@ -82,6 +82,7 @@ function plantMode(spec: PlantModeSpec): CpuPattern<Plant> {
     id: spec.id,
     modeLabel: spec.modeLabel,
     name: spec.name,
+    subject: "plants",
     a: { label: "Turn angle (°)", min: 8, max: 45, initial: spec.turnInitial, step: 1 },
     b: { label: "Generations", min: 1, ...spec.generations, step: 1 },
     text: spec.text,

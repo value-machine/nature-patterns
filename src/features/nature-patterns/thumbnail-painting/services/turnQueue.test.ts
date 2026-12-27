@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createTurnQueue, type TurnJob } from "@/features/nature-patterns/services/turnQueue";
+import {
+  createTurnQueue,
+  type TurnJob,
+} from "@/features/nature-patterns/thumbnail-painting/services/turnQueue";
 
 describe("createTurnQueue", () => {
   let log: string[];

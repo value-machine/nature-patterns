@@ -41,7 +41,7 @@ export interface Webgl2PatternRenderer {
   draw: (canvas: HTMLCanvasElement, pattern: GpuPattern, uniforms: PatternUniforms) => void;
   /** Advance the pattern's simulation (no-op for patterns without one). */
   stepSimulation: (pattern: GpuPattern, steps: number, values: SimulationValues) => void;
-  /** Put the live simulation back to its start state. */
+  /** Put the live simulation at its start state; it then warms up at the values it is shown with. */
   resetSimulation: (pattern: GpuPattern) => void;
   /** Steps run since the last reset. */
   simulationAge: (pattern: GpuPattern, copy?: SimulationCopy) => number;
@@ -195,9 +195,12 @@ function createSimulationStore(gl: WebGL2RenderingContext) {
       copies[copy].set(id, state);
       return state;
     },
+    /** Also claims the live place, so a thumbnail's copy at the start values is not handed over. */
     reset: ({ id, simulation }: GpuPattern): void => {
       const state = live.get(id);
-      if (simulation && state) uploadSimulation(gl, simulation, state);
+      if (!simulation) return;
+      if (state) uploadSimulation(gl, simulation, state);
+      else live.set(id, createSimulationState(gl, simulation));
     },
     age: ({ id }: GpuPattern, copy: SimulationCopy = "live"): number =>
       copies[copy].get(id)?.age ?? 0,
@@ -311,7 +314,9 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
   return {
     draw,
     stepSimulation,
-    resetSimulation: simulations.reset,
+    resetSimulation: (pattern) => {
+      if (supportsSimulation) simulations.reset(pattern);
+    },
     simulationAge: simulations.age,
     handOverStillSimulation: simulations.handOverStill,
     isBusy: () => gl.isContextLost() || progress.isPending(),
