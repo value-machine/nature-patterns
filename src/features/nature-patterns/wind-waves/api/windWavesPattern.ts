@@ -2,7 +2,7 @@ import type { GpuPattern } from "@/features/nature-patterns/types/naturePattern.
 import { describeEstimatedCost } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
 import { causticsPattern } from "@/features/nature-patterns/caustics/api/causticsPattern";
 import { domainWarpPattern } from "@/features/nature-patterns/domain-warp/api/domainWarpPattern";
-import { ridgedMountainsPattern } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
+import { FIRST_RIDGES_GPU_MS } from "@/features/nature-patterns/ridged-mountains/api/ridgedMountainsPattern";
 
 /** Estimated, not measured on the reference chip (lap wind-waves-pattern D4). */
 const WAVES_GPU_MS = 0.7;
@@ -10,7 +10,7 @@ const WAVES_GPU_MS = 0.7;
 /** The patterns the waves were timed against in a software renderer, and how many times longer the waves took. */
 const WAVES_YARDSTICKS = [
   { name: "light nets", pattern: causticsPattern, timesSlower: 4.8 },
-  { name: "mountain ridges", pattern: ridgedMountainsPattern, timesSlower: 1.9 },
+  { name: "first mountain ridges", pattern: { gpuMs: FIRST_RIDGES_GPU_MS }, timesSlower: 1.9 },
   { name: "swirled stone", pattern: domainWarpPattern, timesSlower: 2.7 },
 ];
 

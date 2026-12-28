@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  estimateReworkedCost,
   describeEstimatedCost,
   scaleSoftwareTiming,
 } from "@/features/nature-patterns/estimated-cost/api/estimatedCost";
@@ -18,5 +19,14 @@ describe("describeEstimatedCost", () => {
     expect(cost).toContain("About 0.8 thousandths");
     expect(cost).toContain("estimate: it was timed against the reference.");
     expect(cost).toContain("Not measured on a real graphics chip or a phone.");
+  });
+});
+
+describe("estimateReworkedCost", () => {
+  it("should scale the old figure and say so when a measured pattern was reworked", () => {
+    const { gpuMs, costNote } = estimateReworkedCost(0.3, 3);
+    expect(gpuMs).toBe(0.9);
+    expect(costNote).toContain("About 0.9 thousandths");
+    expect(costNote).toContain("That is an estimate: an earlier version of this pattern took 0.30");
   });
 });

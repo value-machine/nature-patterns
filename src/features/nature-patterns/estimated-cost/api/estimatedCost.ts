@@ -30,3 +30,19 @@ export function describeEstimatedCost(gpuMs: number, how: string): string {
     `That is an estimate: ${how} Not measured on a real graphics chip or a phone.`
   );
 }
+
+/**
+ * Cost fields of a pattern whose code changed after it was measured on the reference chip: the old
+ * figure times how much longer the new code takes in a software renderer (both timed in one run).
+ */
+export function estimateReworkedCost(
+  measuredBeforeMs: number,
+  timesSlower: number
+): { gpuMs: number; costNote: string } {
+  const gpuMs = Math.round(measuredBeforeMs * timesSlower * 10) / 10;
+  const how = `an earlier version of this pattern took ${measuredBeforeMs.toFixed(2)} on the chip, and this one takes about ${timesSlower.toFixed(1)} times as long in a software renderer.`;
+  return {
+    gpuMs,
+    costNote: `${describeEstimatedCost(gpuMs, how)} Stored as a picture: about 0.04.`,
+  };
+}
