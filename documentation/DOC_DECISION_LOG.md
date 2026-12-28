@@ -7,6 +7,20 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## pebble-beach — claude/pebble-beach
+
+A pebble beach from signed distance functions, in one shader pass.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Stone shape | closed | Smooth maximum of four wide circles at uneven angles, squeezed | loop-plan (clear-winner) | Alternatives: ellipses (all look alike), a smooth minimum of balls (shows the balls, which the owner rejected), rounded Voronoi cells (reads as cracks) |
+| D2 | Sliders | closed | A = Worn round, B = Wetness | loop-plan (agent-pick, tie) | Alternative for A: stone size, but that is only the scale of `p`. Roundness is the smooth maximum itself |
+| D3 | Motion | closed | Still picture, no water | loop-plan (agent-pick, tie) | Alternative: waves washing in and out; more cost, a second subject. The stage then has no pause button |
+| D4 | Hiding the grid | closed | Six layers from 1.1 to 11 cm, each turned, middles pushed up to 0.42 of a cell, some cells empty | loop-build | Stones may be about 1.4 cells long or more, so neighbours overlap |
+| D5 | Wetness between dry and wet | closed | Tops dry first, in patches | loop-build | Alternative: one even blend |
+| D6 | Cost | closed | About 3.4, an estimate: 494 against 254 for the currents in a software renderer. 790 before covered layers were skipped and `cos`/`sin` removed | loop-build | Fewer layers would be cheaper but leave holes between the stones |
+| D7 | Estimate wording | closed | Uses the shared `estimated-cost/api/estimatedCost.ts` | loop-build | This lap had extracted its own; main gained the same extraction first, so this one was dropped |
+
 ## river-network — claude/river-network
 
 A river basin as a processor pattern: equal rain on every cell of a height map, pits filled, flow added up, rivers drawn as smooth lines that widen downstream.
