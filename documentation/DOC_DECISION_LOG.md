@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## improve-weak-patterns — claude/improve-weak-patterns
+
+Mountain ridges, spaced trees and rain rings redrawn; ids, sliders and start values kept.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Which patterns | closed | Mountain ridges, trees that keep their distance, rain rings | loop-refine (agent-pick, tie; owner away) | Next weakest: currents (square eddies at the smallest size, specks at streak length 1) and cracked mud (flat plates) |
+| D2 | Ridges | closed | Gradient noise instead of value noise, ranges bent once per pixel, coast faded over two pixels | loop-build | The square look comes from value noise folding along its grid. Stronger bending (0.38) smeared the slopes; 0.24 kept |
+| D3 | Trees | closed | Tufts of leaves heaped into a dome, painted in `draw`; places and copied code unchanged | loop-build (agent-pick, tie) | Alternative: paint in `make` so the cost includes it; that would change the copy, which is about placement. The app text says painting comes on top |
+| D4 | Rain | closed | A few fine rings per drop, drop sizes vary, a small splash, cloudy sky mirrored in the water | loop-build | Sums of sine waves for the calm water gave diagonal streaks; layered noise did not |
+| D5 | Cost figures | closed | Old measured figure times the software-renderer ratio: ridges 0.3 to 0.9, rain 0.28 to 0.4, marked as estimates | loop-build | `estimateReworkedCost` beside the shared estimate sentence that came from main |
+| D6 | Waves' cost sentence | closed | Its ridges yardstick is pinned to the first version's 0.30 | loop-build | Without it the sentence would have changed to a wrong sum |
+
 ## pebble-beach — claude/pebble-beach
 
 A pebble beach from signed distance functions, in one shader pass.

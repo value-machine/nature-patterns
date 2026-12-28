@@ -4,33 +4,11 @@ import {
   placeSpacedPoints,
   type SpacedPoint,
 } from "@/features/nature-patterns/poisson-disc/api/poissonDiscPlacement";
+import {
+  drawForestFloor,
+  drawTreeCrown,
+} from "@/features/nature-patterns/poisson-disc/api/treeCrownPainting";
 import algorithmSource from "@/features/nature-patterns/poisson-disc/api/poissonDiscPlacement.ts?raw";
-
-/** A round crown seen from above: a shadow and three rings of green. */
-function drawCrown(ctx: CanvasRenderingContext2D, [x, y, r]: SpacedPoint, variant: number): void {
-  const rings: [number, string[]][] = [
-    [1, ["#3f5526", "#49602a", "#35491f"]],
-    [0.74, ["#5d7631", "#6b8439", "#54692d"]],
-    [0.4, ["#8b9d4a", "#9fb257", "#7f9440"]],
-  ];
-  ctx.fillStyle = "rgba(20,30,12,.35)";
-  ctx.beginPath();
-  ctx.arc(x + r * 0.16, y + r * 0.2, r, 0, 7);
-  ctx.fill();
-  for (const [k, colours] of rings) {
-    ctx.fillStyle = colours[variant % 3];
-    ctx.beginPath();
-    for (let i = 0; i <= 22; i++) {
-      const angle = (i / 22) * 6.283;
-      const q = r * k * (0.9 + 0.1 * Math.sin(angle * 7 + variant));
-      ctx.lineTo(
-        x - r * (1 - k) * 0.22 + Math.cos(angle) * q,
-        y - r * (1 - k) * 0.26 + Math.sin(angle) * q
-      );
-    }
-    ctx.fill();
-  }
-}
 
 /** Left half: random places. Right half: the same kind of trees, spaced. */
 interface SpacedTrees {
@@ -51,7 +29,7 @@ export const poissonDiscPattern: CpuPattern<SpacedTrees> = {
     formula: "accept only if distance ≥ room",
     why: "Crowns and roots compete for light and water, so a young tree in the shadow of another dies.",
     goodFor:
-      "Forests, rocks, bushes, camps or villages that keep their distance: close together in good ground, far apart on poor ground.",
+      "Forests, rocks, bushes, camps or villages that keep their distance: close together in good ground, far apart on poor ground. The cost shown is for choosing the places; painting the trees here comes on top.",
   },
   copy: {
     algorithmSource,
@@ -86,18 +64,26 @@ export function placeTrees(width: number, height: number): SpacedPoint[] {
   },
   draw(ctx, { spaced, random }) {
     const { width, height } = ctx.canvas;
-    ctx.fillStyle = "#b59a63";
-    ctx.fillRect(0, 0, width, height);
-    random.forEach((p, i) => drawCrown(ctx, p, i));
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(width / 2, 0, width / 2, height);
-    ctx.clip();
-    ctx.fillStyle = "#b59a63";
-    ctx.fillRect(width / 2, 0, width / 2, height);
-    spaced.forEach((p, i) => drawCrown(ctx, [p[0] + width / 2, p[1], p[2]], i));
-    ctx.restore();
-    ctx.fillStyle = "#f4f6e6";
-    ctx.fillRect(width / 2 - 1, 0, 3, height);
+    // Thousands of tiny shapes: painted on the processor (`willReadFrequently`), then copied over
+    // once. Sent to the graphics chip one by one they took over ten times as long.
+    const sheet = document.createElement("canvas");
+    sheet.width = width;
+    sheet.height = height;
+    const paint = sheet.getContext("2d", { willReadFrequently: true });
+    if (!paint) return;
+    drawForestFloor(paint);
+    const drawHalf = (trees: SpacedPoint[], left: number, firstIndex: number): void => {
+      paint.save();
+      paint.beginPath();
+      paint.rect(left, 0, width / 2, height);
+      paint.clip();
+      trees.forEach(([x, y, r], i) => drawTreeCrown(paint, [x + left, y, r], firstIndex + i));
+      paint.restore();
+    };
+    drawHalf(random, 0, 0);
+    drawHalf(spaced, width / 2, random.length); // its own numbers, so no tree is painted twice
+    paint.fillStyle = "#f4f6e6";
+    paint.fillRect(width / 2 - 1, 0, 3, height);
+    ctx.drawImage(sheet, 0, 0);
   },
 };
