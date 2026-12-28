@@ -14,7 +14,7 @@ Shown under **Water** in the grid filter (`subject: "water"`).
 
 - `@/features/nature-patterns/estimated-cost/api/estimatedCost` — how the estimated cost is worded.
 - `@/features/nature-patterns/types/naturePattern.types` (types only).
-- `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate (for the ridges: the first version, `FIRST_RIDGES_GPU_MS`).
+- `caustics`, `ridged-mountains` and `domain-warp` patterns — their measured costs, the yardsticks of the estimate (for the ridges: the first version, `FIRST_RIDGES_GPU_MS`; `api/windWavesPattern.test.ts` guards that).
 - `@/features/nature-patterns/services/glslNoise` — `hash` and `hash2` give each wave its fixed random direction and phase.
 
 ## The maths

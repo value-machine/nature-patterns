@@ -38,7 +38,7 @@ S. Claim check: read inline in the code and seen in the browser; no subagent.
 
 ## Plan
 
-Acceptance tests: `services/patternCatalog.test.ts` (cost sentences), `poisson-disc/api/treeCrownPainting.test.ts` (trees differ, repeat, stay in place). Look, flicker and cost by browser script: Vitest has no WebGL.
+Acceptance tests: `estimated-cost/api/estimatedCost.test.ts` and `wind-waves/api/windWavesPattern.test.ts` (cost sentences), `poisson-disc/api/treeCrownPainting.test.ts` (trees differ, repeat, stay in place). Look, flicker and cost by browser script: Vitest has no WebGL.
 
 | Phase | Goal | Gate | Status |
 |---|---|---|---|
