@@ -9,6 +9,12 @@ import {
   buildSimulationFragmentShader,
 } from "@/features/nature-patterns/services/patternShaderSource";
 
+/**
+ * Which copy of a pattern's simulation to use: the `live` one the stage plays, or a `still` one
+ * that a thumbnail grows at the start values, so the two never disturb each other.
+ */
+export type SimulationCopy = "live" | "still";
+
 /** What a pattern needs for one picture. */
 export interface PatternUniforms {
   span: number;
@@ -16,6 +22,13 @@ export interface PatternUniforms {
   b: number;
   /** Seconds. */
   time: number;
+  /** Which simulation copy to show; `live` when left out. */
+  copy?: SimulationCopy;
+}
+
+/** Slider values for simulation steps, and the copy to advance (`live` when left out). */
+export interface SimulationValues extends PatternValues {
+  copy?: SimulationCopy;
 }
 
 /**
@@ -27,11 +40,15 @@ export interface Webgl2PatternRenderer {
   /** Paint `pattern` into `canvas` at the canvas's own pixel size. */
   draw: (canvas: HTMLCanvasElement, pattern: GpuPattern, uniforms: PatternUniforms) => void;
   /** Advance the pattern's simulation (no-op for patterns without one). */
-  stepSimulation: (pattern: GpuPattern, steps: number, values: PatternValues) => void;
-  /** Put the simulation back to its start state. */
+  stepSimulation: (pattern: GpuPattern, steps: number, values: SimulationValues) => void;
+  /** Put the live simulation at its start state; it then warms up at the values it is shown with. */
   resetSimulation: (pattern: GpuPattern) => void;
   /** Steps run since the last reset. */
-  simulationAge: (pattern: GpuPattern) => number;
+  simulationAge: (pattern: GpuPattern, copy?: SimulationCopy) => number;
+  /** The still copy is done with: it becomes the live one, or is freed if there is one already. */
+  handOverStillSimulation: (pattern: GpuPattern) => void;
+  /** True while the graphics chip works on a still copy's steps or its context is lost. */
+  isBusy: () => boolean;
   /** False when the device cannot render to float textures (simulations then stay still). */
   supportsSimulation: boolean;
 }
@@ -142,6 +159,13 @@ function createSimulationState(
   return state;
 }
 
+function deleteSimulationState(gl: WebGL2RenderingContext, state: SimulationState): void {
+  for (const { texture, framebuffer } of state.buffers) {
+    gl.deleteFramebuffer(framebuffer);
+    gl.deleteTexture(texture);
+  }
+}
+
 function setPatternUniforms(
   gl: WebGL2RenderingContext,
   { uniform }: Program,
@@ -152,6 +176,56 @@ function setPatternUniforms(
   gl.uniform1f(uniform("T"), u.time);
   gl.uniform1f(uniform("A"), u.a);
   gl.uniform1f(uniform("B"), u.b);
+}
+
+/** Every simulation state: at most one `live` and one `still` copy per pattern. */
+function createSimulationStore(gl: WebGL2RenderingContext) {
+  const live = new Map<string, SimulationState>();
+  const still = new Map<string, SimulationState>();
+  const copies = { live, still };
+  return {
+    clear: (): void => {
+      live.clear();
+      still.clear();
+    },
+    /** The state of this copy, made on first use; null for patterns without a simulation. */
+    obtain: ({ id, simulation }: GpuPattern, copy: SimulationCopy): SimulationState | null => {
+      if (!simulation) return null;
+      const state = copies[copy].get(id) ?? createSimulationState(gl, simulation);
+      copies[copy].set(id, state);
+      return state;
+    },
+    /** Also claims the live place, so a thumbnail's copy at the start values is not handed over. */
+    reset: ({ id, simulation }: GpuPattern): void => {
+      const state = live.get(id);
+      if (!simulation) return;
+      if (state) uploadSimulation(gl, simulation, state);
+      else live.set(id, createSimulationState(gl, simulation));
+    },
+    age: ({ id }: GpuPattern, copy: SimulationCopy = "live"): number =>
+      copies[copy].get(id)?.age ?? 0,
+    handOverStill: ({ id }: GpuPattern): void => {
+      const state = still.get(id);
+      if (!state) return;
+      still.delete(id);
+      if (live.has(id)) deleteSimulationState(gl, state);
+      else live.set(id, state);
+    },
+  };
+}
+
+/** Tells, without waiting, whether the chip has finished the work given before the last `mark`. */
+function createProgressMarker(gl: WebGL2RenderingContext) {
+  let sync: WebGLSync | null = null;
+  return {
+    mark: (): void => {
+      if (sync) gl.deleteSync(sync);
+      sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+    },
+    isPending: (): boolean =>
+      sync !== null && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED,
+  };
 }
 
 /** Creates the shared renderer, or `null` when the browser has no WebGL2. */
@@ -168,7 +242,8 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
     gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float")
   );
   const programs = new Map<string, Program>();
-  const simulations = new Map<string, SimulationState>();
+  const simulations = createSimulationStore(gl);
+  const progress = createProgressMarker(gl);
   // Phones drop the GPU context in the background; after it comes back, rebuild everything.
   hidden.addEventListener("webglcontextlost", (event) => event.preventDefault());
   hidden.addEventListener("webglcontextrestored", () => {
@@ -182,16 +257,13 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
     return found;
   };
 
-  const simulationFor = (pattern: GpuPattern): SimulationState | null => {
-    if (!pattern.simulation || !supportsSimulation) return null;
-    const state = simulations.get(pattern.id) ?? createSimulationState(gl, pattern.simulation);
-    simulations.set(pattern.id, state);
-    return state;
-  };
+  const simulationFor = (pattern: GpuPattern, copy: SimulationCopy): SimulationState | null =>
+    supportsSimulation ? simulations.obtain(pattern, copy) : null;
 
-  const stepSimulation = (pattern: GpuPattern, steps: number, values: PatternValues): void => {
+  const stepSimulation = (pattern: GpuPattern, steps: number, values: SimulationValues): void => {
+    const { copy = "live" } = values;
     const sim = pattern.simulation;
-    const state = simulationFor(pattern);
+    const state = simulationFor(pattern, copy);
     if (!sim || !state) return;
     const { program, uniform } = programFor(`${pattern.id}:step`, () =>
       buildSimulationFragmentShader(sim.stepGlsl)
@@ -204,11 +276,16 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
     gl.uniform1f(uniform("B"), values.b);
     gl.viewport(0, 0, sim.size, sim.size);
     runSimulationSteps(gl, state, steps);
+    if (copy === "still") progress.mark();
   };
 
   /** Binds the latest simulation state, smoothed, for the pattern's `col` to read. */
-  const bindSimulationForDisplay = (pattern: GpuPattern, program: Program): void => {
-    const state = simulationFor(pattern);
+  const bindSimulationForDisplay = (
+    pattern: GpuPattern,
+    program: Program,
+    copy: SimulationCopy
+  ): void => {
+    const state = simulationFor(pattern, copy);
     if (!state) return;
     gl.activeTexture(gl.TEXTURE1);
     setSimulationFilter(gl, state, gl.LINEAR);
@@ -226,7 +303,7 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
     gl.useProgram(program.program);
     gl.viewport(0, 0, width, height);
     setPatternUniforms(gl, program, { ...u, width, height });
-    bindSimulationForDisplay(pattern, program);
+    bindSimulationForDisplay(pattern, program, u.copy ?? "live");
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // WebGL's origin is bottom-left: the picture sits in the bottom rows of the hidden canvas.
     canvas
@@ -238,10 +315,11 @@ export function createWebgl2PatternRenderer(): Webgl2PatternRenderer | null {
     draw,
     stepSimulation,
     resetSimulation: (pattern) => {
-      const state = simulations.get(pattern.id);
-      if (pattern.simulation && state) uploadSimulation(gl, pattern.simulation, state);
+      if (supportsSimulation) simulations.reset(pattern);
     },
-    simulationAge: (pattern) => simulations.get(pattern.id)?.age ?? 0,
+    simulationAge: simulations.age,
+    handOverStillSimulation: simulations.handOverStill,
+    isBusy: () => gl.isContextLost() || progress.isPending(),
     supportsSimulation,
   };
 }

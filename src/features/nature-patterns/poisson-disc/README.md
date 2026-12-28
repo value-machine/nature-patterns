@@ -25,6 +25,6 @@ Open **Copy the maths for your own project** in the app and press **Copy the mat
 
 ### Bake once or run every frame?
 
-Run once per area as the world loads (about 1–2 ms for a screen), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.
+Run once per area as the world loads (well under 1 ms for a screen at the start values, up to about 2.5 ms with the smallest room), ideally in a worker. Place tree, rock or bush meshes at the points. `vary` with `latticeNoise` lets ground quality change the room per tree: swap in your own moisture or slope map.
 
 The cost in the app times the placement only. The picture is painted on a processor-side canvas (`willReadFrequently`) and copied over once: sent to a graphics-backed canvas shape by shape it took over ten times as long. Painting took about 55–160 ms at 824 × 889 and 20–70 ms at 450 × 425 (Chromium without a graphics chip, more for smaller trees), once per slider move or resize. **Not measured:** any phone.
